@@ -8,7 +8,7 @@ export const TWITTER_HANDLE = "@web3afrika";
 export const LOCALE = "en_US";
 
 export const DEFAULT_DESCRIPTION =
-	"Web3 Afrika is a leading non-profit pan-African community empowering 12,500+ Web3 builders via free education and events.";
+	"Web3 Afrika is a leading non-profit pan-African community empowering Web3 builders through free education and hackathons.";
 
 export const FOUNDING_DATE = "2022-04";
 export const CONTACT_EMAIL = "web3afrika@gmail.com";
@@ -28,9 +28,9 @@ export const DISCORD_URL =
 		: DEFAULT_DISCORD_URL;
 
 // 1200x630 social share card (< 300 KB JPEG for X, WhatsApp, LinkedIn & Facebook).
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image-v3.jpg`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image-v4.jpg`;
 export const DEFAULT_OG_IMAGE_ALT =
-	"Web3 Afrika: Empowering 12,500+ African Web3 builders through free education, hackathons, and workshops";
+	"Web3 Afrika: Empowering African Web3 builders through free education, hackathons, and workshops";
 
 // Canonical outbound profiles — reused as schema.org `sameAs` links.
 export const ORG_SAME_AS = [

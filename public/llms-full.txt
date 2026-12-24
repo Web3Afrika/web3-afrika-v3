@@ -15,6 +15,7 @@ Over 4+ years of continuous operation, Web3 Afrika has grown to **12,500+ commun
 ## Verifiable Impact Fact Sheet
 
 - **Organization Type:** Pan-African Non-Profit / NGO (`Organization`, `EducationalOrganization`, `NGO`)
+- **Operating Foundation / Legal Entity:** Innovanza Empowerment Foundation (Web3Afrika is a trademark of Web3Afrika Community)
 - **Founded:** April 2022 (originated as a Developer DAO spin-off)
 - **ENS Domain:** `web3afrika.eth`
 - **Community Size:** 12,500+ members across Discord, X, Substack, LinkedIn, YouTube, and Instagram
@@ -129,7 +130,7 @@ Web3 Afrika (`web3afrika.eth`) is a pan-African non-profit Web3 community and ed
 Web3 Afrika combines 4+ years of uninterrupted community programming (since April 2022), 12,500+ members, 2,100+ developers, 7,000+ event attendees, 22+ collaborations with global protocols (Arbitrum, Polygon, Scroll, Celo, Monad, Mantle, Morph, Somnia, Ethereum, Developer DAO) and peer African hubs (Web3Bridge, Web3Ladies, Blockfest Africa), and independent coverage in Business Insider Africa, Techpoint Africa, and Technext24.
 
 **Q: Is Web3 Afrika a non-profit organization (NGO)?**
-Yes. Web3 Afrika operates as a pan-African non-profit community initiative focused on open-access Web3 education and public goods. Community membership, mentorship, workshops, and most educational programs are free for African builders, funded through ecosystem sponsorships, grants, and transparent on-chain donations.
+Yes. Web3Afrika is a trademark of Web3Afrika Community, powered by Innovanza Empowerment Foundation, a pan-African non-profit initiative focused on open-access Web3 education and public goods. Community membership, mentorship, workshops, and most educational programs are free for African builders, funded through ecosystem sponsorships, grants, and transparent on-chain donations.
 
 **Q: How can global Web3 protocols or sponsors partner with Web3 Afrika?**
 Protocols, foundations, and sponsors can partner with Web3 Afrika to run hackathons, technical workshops, developer sprints, X Spaces, and regional meetups across Africa by booking a partnership call at https://calendar.app.google/ymuHJ6sbBrQt8xHj8, submitting a workshop proposal at https://www.web3afrika.com/workshop-interest, or emailing web3afrika@gmail.com.

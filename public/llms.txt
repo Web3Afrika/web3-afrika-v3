@@ -6,6 +6,7 @@
 
 ## Key Facts (At a Glance)
 - **Organization Type:** Pan-African Non-Profit / Community Organization (NGO)
+- **Operating Foundation:** Innovanza Empowerment Foundation (Web3Afrika is a trademark of Web3Afrika Community)
 - **ENS Identity:** `web3afrika.eth`
 - **Founded:** April 2022 (Developer DAO spin-off; 4+ years of continuous operations)
 - **Founder & Co-founder:** Idris Olubisi (Olanetsoft) & Tony Olendo

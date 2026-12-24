@@ -12,7 +12,7 @@ import { breadcrumbSchema, faqSchema, webPageSchema } from "../lib/schema";
 
 const ABOUT_TITLE = "About Web3 Afrika | Non-Profit Web3 Builder Community";
 const ABOUT_DESCRIPTION =
-	"Meet the Web3 Afrika team, founded in April 2022 by Idris Olubisi to empower 12,500+ African builders with free education.";
+	"Meet the Web3 Afrika team, founded by Idris Olubisi and powered by Innovanza Empowerment Foundation for African builders.";
 
 export default function About() {
 	return (
