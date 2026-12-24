@@ -1,0 +1,176 @@
+import { partnershipHighlights, pressMentions } from "../data/press";
+import CollabButton from "./CollabButton";
+import { FadeIn, FadeInStagger } from "./FadeIn";
+
+/**
+ * Third-party press coverage, community partnership proof, and NGO credibility
+ * showcase. Builds trust with grant committees, protocol partners, and sponsors.
+ */
+const PressAndMedia = ({
+	showPartnerships = false,
+}: {
+	showPartnerships?: boolean;
+}) => {
+	return (
+		<section className="container mx-auto w-11/12 py-14 md:py-20">
+			{/* As Featured In strip */}
+			<div className="mb-10 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] px-5 py-6 dark:border-[#1E1E1E] dark:bg-[#0B0B0B] md:px-8">
+				<p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#666666] dark:text-[#9E9E9E]">
+					Recognized &amp; Featured Across Media and Ecosystems
+				</p>
+				<div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+					{pressMentions.map(item => (
+						<a
+							key={item.url}
+							href={item.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-sm font-semibold tracking-tight text-[#525252] transition-colors hover:text-[#0C6E5F] dark:text-[#BDBDBD] dark:hover:text-[#4FD1B5] md:text-base"
+						>
+							{item.publication}
+						</a>
+					))}
+				</div>
+			</div>
+
+			{/* Press & Media Coverage Grid */}
+			<div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+				<div>
+					<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+						Press, Media &amp; Recognition
+					</p>
+					<h2 className="text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl">
+						Trusted Impact Across Africa&apos;s Web3 Ecosystem
+					</h2>
+					<p className="mt-2 max-w-2xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
+						As a pan-African non-profit community operating since April 2022,
+						our work onboarding and educating African builders has been featured
+						by leading technology media and global developer organizations.
+					</p>
+				</div>
+				<div className="shrink-0">
+					<CollabButton />
+				</div>
+			</div>
+
+			<FadeInStagger className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+				{pressMentions.map(item => (
+					<FadeIn
+						key={item.url}
+						className="flex h-full flex-col justify-between rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-6 transition-colors hover:border-[#0C6E5F]/60 dark:border-[#222222] dark:bg-[#111111] dark:hover:border-[#4FD1B5]/50"
+					>
+						<div>
+							<div className="mb-3 flex items-center justify-between gap-2">
+								<span className="text-xs font-semibold uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
+									{item.publication}
+								</span>
+								<span className="rounded-full border border-[#E5E5E5] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#525252] dark:border-[#2A2A2A] dark:bg-[#1A1A1A] dark:text-[#BDBDBD]">
+									{item.category}
+								</span>
+							</div>
+							<h3 className="mb-2.5 text-base font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-lg">
+								<a
+									href={item.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="transition-colors hover:text-[#0C6E5F] dark:hover:text-[#4FD1B5]"
+								>
+									{item.title}
+								</a>
+							</h3>
+							<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
+								{item.summary}
+							</p>
+						</div>
+						<a
+							href={item.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="mt-5 inline-flex w-fit items-center gap-1 text-sm font-medium text-[#0C6E5F] hover:underline dark:text-[#4FD1B5]"
+						>
+							<span>Read Feature</span>
+							<span aria-hidden="true">&rarr;</span>
+						</a>
+					</FadeIn>
+				))}
+			</FadeInStagger>
+
+			{/* Community & Ecosystem Partnership Proof */}
+			{showPartnerships && (
+				<div className="mt-16">
+					<div className="mb-8">
+						<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+							Proven Delivery &amp; Partnerships
+						</p>
+						<h3 className="text-xl font-semibold text-[#1F1F1F] dark:text-white md:text-3xl">
+							Ecosystem &amp; Community Collaborations
+						</h3>
+						<p className="mt-2 max-w-2xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
+							From global blockchain foundations to grassroots African developer
+							communities, partners trust Web3 Afrika to execute workshops,
+							hackathons, scholarships, and regional builder programs.
+						</p>
+					</div>
+
+					<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+						{partnershipHighlights.map(item => (
+							<a
+								key={item.url}
+								href={item.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group flex flex-col justify-between rounded-xl border border-[#ECECEC] bg-white p-5 transition-colors hover:border-[#0C6E5F] dark:border-[#222222] dark:bg-[#0C0C0C] dark:hover:border-[#4FD1B5]"
+							>
+								<div>
+									<div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+										<span className="text-xs font-semibold text-[#0C6E5F] dark:text-[#4FD1B5]">
+											{item.partner}
+										</span>
+										<span className="text-[11px] text-[#666666] dark:text-[#9E9E9E]">
+											{item.role}
+										</span>
+									</div>
+									<h4 className="mb-1.5 text-base font-semibold text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5]">
+										{item.title}
+									</h4>
+									<p className="text-xs leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-sm">
+										{item.summary}
+									</p>
+								</div>
+								<span className="mt-4 inline-block text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+									View Announcement &rarr;
+								</span>
+							</a>
+						))}
+					</div>
+				</div>
+			)}
+
+			{/* NGO / Public-Good Credibility Bar */}
+			<div className="mt-10 rounded-2xl border border-[#0C6E5F]/30 bg-[#0C6E5F]/5 p-6 dark:border-[#4FD1B5]/25 dark:bg-[#0C6E5F]/10 md:p-8">
+				<div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+					<div className="space-y-1.5">
+						<p className="text-xs font-semibold uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
+							Pan-African Non-Profit Initiative &bull; Since April 2022
+						</p>
+						<h3 className="text-lg font-semibold text-[#1F1F1F] dark:text-white md:text-2xl">
+							Built for Open Access, Public Goods &amp; Measurable Developer
+							Impact
+						</h3>
+						<p className="max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#C4C4C4]">
+							Originating as a Developer DAO spin-off (web3afrika.eth), Web3
+							Afrika keeps education, hackathons, and mentorship free and
+							accessible for African builders—supported by transparent on-chain
+							donations and 22+ ecosystem partners.
+						</p>
+					</div>
+					<div className="flex shrink-0 flex-wrap gap-3">
+						<CollabButton />
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+};
+
+export default PressAndMedia;

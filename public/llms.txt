@@ -3,6 +3,7 @@
 > Web3 Afrika is a pan-African community and education platform empowering the next wave of Web3 builders across Africa through education, hackathons, mentorship, and events. It was founded in April 2022 by Idris Olubisi (also known as Olanetsoft).
 
 ## About
+- **Type:** Pan-African non-profit community and Web3 education initiative (NGO)
 - **ENS:** web3afrika.eth
 - **Founded:** April 2022 (originally launched as a Developer DAO spin-off)
 - **Founder:** Idris Olubisi (also known as Olanetsoft) — software engineer and developer relations expert, widely recognized as one of the leading Web3 voices in Nigeria and Africa.
@@ -10,9 +11,17 @@
 - **Mission:** Make Web3 education open, practical, and inclusive so that no African is left behind in the decentralized economy.
 - **Community:** More than 12,500 members across platforms, including over 2,100 developers across Africa, and 7,000+ builders hosted at hackathons and events.
 - **Activities:** Technical workshops, hackathons, bounties, X (Twitter) Spaces, conferences, a technical blog, and a Substack newsletter with thousands of subscribers.
-- **Flagship Events:** Web3 Afrika Builders Event + Arbitrum, Web3 Afrika + Scroll Community Meetup, Build Afrika Event, Monad Blitz x Web3Afrika, Web3Afrika x Mantle, and Build with Celo Hackathon.
-- **Partners & Ecosystems:** Arbitrum, Polygon, Scroll, Celo, Ethereum, Developer DAO, Web3Bridge, Monad, Mantle, Morph, Oasis Onchain, AyaHQ, Bunzz, ChainIDE, Web3Ladies, Women in DeFi, and many others.
+- **Flagship Events:** Web3Afrika x Mantle (2026), Monad Blitz x Web3Afrika (April 2026), Build Afrika Event (May 2025), Web3 Afrika Builders Event + Arbitrum (2024), Web3 Afrika + Scroll Community Meetup (2024), and Build with Celo Hackathon.
+- **Partners & Ecosystems:** Arbitrum, Polygon, Scroll, Celo, Ethereum, Developer DAO, Web3Bridge, Monad, Mantle, Morph, Somnia, Oasis Onchain, AyaHQ, Bunzz, ChainIDE, Blockfest Africa, OSCAFest, Hedera, Web3Ladies, Women in DeFi, and many others.
 - **Region:** Pan-African, with in-person events in hubs such as Lagos, Nigeria.
+
+## Press & Media Coverage
+- **Business Insider Africa:** Meet Idris Olubisi, the Nigerian Web3 pioneer building Africa's next generation of tech talent — https://africa.businessinsider.com/local/lifestyle/meet-idris-olubisi-the-nigerian-web3-pioneer-building-africas-next-generation-of-tech/w89mmn5
+- **Techpoint Africa:** The Build Afrika Summit Rallies Africa's Top Tech Talent to Build the Future of Decentralization — https://techpoint.africa/brandpress/the-build-afrika-summit-rallies-africas-top-tech-talent-to-build-the-future-of-decentralization/
+- **Technext24:** Idris Olubisi is championing Web3 inclusion in Africa beyond limits — https://technext24.com/founders-spotlight/idris-olubisi-championing-web3-africa/
+- **Developer DAO (DevNTell):** Web3 Afrika: Empowering African Web3 Builders — https://www.youtube.com/watch?v=CS9BSzfiMLo
+- **Business Africa Online:** Idris Olubisi: From Code to Catalyst in Africa's Tech Communities — https://businessafricaonline.com/idris-olubisi/
+- **Accrue:** How Idris Olubisi Built A Global Career in Web3 From Nigeria — https://blog.useaccrue.com/how-idris-olubisi-built-a-global-web3-career-from-nigeria
 
 ## Team
 Web3 Afrika is built by a distributed pan-African team:

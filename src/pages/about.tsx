@@ -2,6 +2,7 @@ import AboutOverview from "../components/AboutOverview";
 import CommunitySection from "../components/Community";
 import Faq from "../components/Faq";
 import JsonLd from "../components/JsonLd";
+import PressAndMedia from "../components/PressAndMedia";
 import PurposeSection from "../components/PurposeSection";
 import Seo from "../components/Seo";
 import Stats from "../components/Stats";
@@ -30,6 +31,7 @@ export default function About() {
 			<Stats />
 			<PurposeSection />
 			<TeamSection />
+			<PressAndMedia showPartnerships />
 			<Faq />
 			<CommunitySection />
 		</>
