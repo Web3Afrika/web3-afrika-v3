@@ -27,3 +27,10 @@
 
 	[headers.values]
 		Cache-Control = "public, max-age=31536000, immutable"
+
+# Social preview cards (X/Twitter, WhatsApp, LinkedIn, Facebook, Discord).
+[[headers]]
+	for = "/og-image*"
+
+	[headers.values]
+		Cache-Control = "public, max-age=86400"

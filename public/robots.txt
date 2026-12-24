@@ -7,6 +7,31 @@
 User-agent: *
 Allow: /
 
+# --- Social card & link preview scrapers (explicitly allowed) ---
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
 # --- AI / LLM search & crawler bots (explicitly allowed) ---
 User-agent: GPTBot
 Allow: /

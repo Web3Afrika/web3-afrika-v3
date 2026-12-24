@@ -2,12 +2,13 @@
 // Used by the <Seo> component and the JSON-LD schema builders.
 
 export const SITE_URL = "https://www.web3afrika.com";
+export const SITE_DOMAIN = "www.web3afrika.com";
 export const SITE_NAME = "Web3 Afrika";
 export const TWITTER_HANDLE = "@web3afrika";
 export const LOCALE = "en_US";
 
 export const DEFAULT_DESCRIPTION =
-	"Web3 Afrika (web3afrika.eth) is one of Africa's largest and most active non-profit Web3 developer communities—empowering 12,500+ builders through free education, hackathons, mentorship, and events. Founded in April 2022 by Idris Olubisi.";
+	"Web3 Afrika is Africa's leading non-profit Web3 builder community — empowering 12,500+ builders through free education, hackathons, and workshops.";
 
 export const FOUNDING_DATE = "2022-04";
 export const CONTACT_EMAIL = "web3afrika@gmail.com";
@@ -26,8 +27,10 @@ export const DISCORD_URL =
 		? rawDiscordUrl.trim()
 		: DEFAULT_DISCORD_URL;
 
-// 1200x630 social share image (see public/og-image.png).
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+// 1200x630 social share card (< 300 KB JPEG for X, WhatsApp, LinkedIn & Facebook).
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image-v2.jpg`;
+export const DEFAULT_OG_IMAGE_ALT =
+	"Web3 Afrika — Empowering 12,500+ African Web3 builders through free education, hackathons, and workshops";
 
 // Canonical outbound profiles — reused as schema.org `sameAs` links.
 export const ORG_SAME_AS = [
