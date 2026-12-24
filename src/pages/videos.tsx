@@ -6,7 +6,6 @@ import Seo from "../components/Seo";
 import { SkeletonImage } from "../components/SkeletonImage";
 import youtubeFeed from "../data/youtube-feed.json";
 import { breadcrumbSchema, webPageSchema } from "../lib/schema";
-import { formatDate } from "../util";
 
 export interface YouTubeVideo {
 	id: string;
@@ -120,7 +119,7 @@ export default function Videos() {
 						href={YOUTUBE_CHANNEL_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="inline-flex w-full shrink-0 items-center justify-center rounded-full bg-[#E4212A] px-6 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#C61A22] sm:w-auto"
+						className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E4212A] px-5 py-2.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#C61A22] sm:w-auto md:px-6 md:py-3"
 					>
 						Subscribe on YouTube &rarr;
 					</a>
@@ -171,9 +170,8 @@ export default function Videos() {
 
 							<div className="flex flex-col justify-between p-5 lg:col-span-4 lg:p-7">
 								<div className="space-y-3">
-									<span className="text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
-										Featured Session &middot;{" "}
-										{formatDate(activeVideo.published)}
+									<span className="inline-block rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-2.5 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
+										Featured Session
 									</span>
 									<h2 className="text-xl font-semibold leading-snug text-[#1F1F1F] dark:text-white">
 										{activeVideo.title}
@@ -184,12 +182,12 @@ export default function Videos() {
 										</p>
 									)}
 								</div>
-								<div className="mt-6 flex flex-wrap gap-3">
+								<div className="mt-6 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
 									{!isPlaying && (
 										<button
 											type="button"
 											onClick={() => setIsPlaying(true)}
-											className="inline-flex items-center justify-center rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+											className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
 										>
 											Play Video
 										</button>
@@ -198,7 +196,7 @@ export default function Videos() {
 										href={activeVideo.link}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
+										className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 									>
 										Watch on YouTube &rarr;
 									</a>
@@ -247,20 +245,15 @@ export default function Videos() {
 								</button>
 
 								<div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-									<div className="space-y-1.5">
-										<span className="text-xs text-[#757575] dark:text-[#8E8E8E]">
-											{formatDate(video.published)}
-										</span>
-										<h3 className="line-clamp-2 text-base font-semibold leading-snug text-[#1F1F1F] dark:text-white">
-											<button
-												type="button"
-												onClick={() => handleSelectVideo(video)}
-												className="text-left transition-colors hover:text-[#0C6E5F] dark:hover:text-[#4FD1B5]"
-											>
-												{video.title}
-											</button>
-										</h3>
-									</div>
+									<h3 className="line-clamp-2 text-base font-semibold leading-snug text-[#1F1F1F] dark:text-white">
+										<button
+											type="button"
+											onClick={() => handleSelectVideo(video)}
+											className="text-left transition-colors hover:text-[#0C6E5F] dark:hover:text-[#4FD1B5]"
+										>
+											{video.title}
+										</button>
+									</h3>
 									<div className="mt-4 flex items-center justify-between border-t border-[#EAEAEA] pt-3 text-xs dark:border-[#1E1E1E]">
 										<button
 											type="button"

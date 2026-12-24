@@ -155,7 +155,7 @@ const NewsPulse = () => {
 					</div>
 					<Link
 						to="/news"
-						className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+						className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
 					>
 						<span>Explore All News</span>
 						<ChevronRight className="size-4" />

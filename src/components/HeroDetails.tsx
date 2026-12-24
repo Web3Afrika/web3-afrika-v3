@@ -70,13 +70,13 @@ const HeroDetails = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 								href={DISCORD_URL}
-								className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-6 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto md:text-base"
+								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto md:px-7 md:py-3 md:text-base"
 							>
 								Join 12,500+ Builders
 							</a>
 							<Link
 								to="/events"
-								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto md:text-base"
+								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto md:px-7 md:py-3 md:text-base"
 							>
 								Explore Events
 							</Link>

@@ -174,7 +174,7 @@ const Modal = ({
 						);
 					})}
 				</div>
-				<div className="mt-6 flex items-center justify-between gap-4">
+				<div className="mt-6 flex items-center justify-between gap-3 border-t border-[#F2F2F2] pt-5 dark:border-gray-800">
 					<DonateButton isText />
 					<CollabButton compact />
 				</div>

@@ -63,7 +63,7 @@ export default function Blog() {
 							href={NEWSLETTER_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex w-fit shrink-0 items-center justify-center rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+							className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-fit"
 						>
 							Subscribe on Substack
 						</a>

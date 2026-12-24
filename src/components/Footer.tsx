@@ -115,7 +115,7 @@ const Footer = () => {
 										/>
 										<button
 											type="submit"
-											className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#0C6E5F] px-4 py-2 text-sm font-medium text-white transition duration-300 hover:bg-[#0A5A4E]"
+											className="absolute right-1.5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#0C6E5F] px-3.5 py-2 text-xs font-medium text-white transition duration-300 hover:bg-[#0A5A4E] sm:px-4 sm:text-sm"
 										>
 											Subscribe
 										</button>

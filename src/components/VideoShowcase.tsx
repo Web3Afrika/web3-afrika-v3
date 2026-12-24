@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import youtubeFeed from "../data/youtube-feed.json";
-import { formatDate } from "../util";
 import { FadeIn } from "./FadeIn";
 import { ChevronRight } from "./icons";
 import { SkeletonImage } from "./SkeletonImage";
@@ -9,7 +8,6 @@ interface VideoItem {
 	id: string;
 	title: string;
 	link: string;
-	published: string;
 	thumbnail: string;
 }
 
@@ -25,7 +23,7 @@ const VideoShowcase = () => {
 	return (
 		<section className="container mx-auto w-11/12 py-10 md:py-16">
 			<FadeIn>
-				<div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+				<div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
 					<div>
 						<p className="mb-2 text-sm font-medium text-[#C81B23] dark:text-[#FF7A80]">
 							YouTube Workshops &amp; Recaps
@@ -38,10 +36,10 @@ const VideoShowcase = () => {
 							and community highlights from our YouTube channel.
 						</p>
 					</div>
-					<div className="flex flex-wrap items-center gap-3">
+					<div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
 						<Link
 							to="/videos"
-							className="inline-flex items-center gap-1.5 rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+							className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
 						>
 							<span>Explore All Videos</span>
 							<ChevronRight className="size-4" />
@@ -50,7 +48,7 @@ const VideoShowcase = () => {
 							href="https://www.youtube.com/@web3afrika"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] px-4 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#E4212A] hover:text-[#E4212A] dark:border-[#333333] dark:text-white dark:hover:border-[#FF7A80] dark:hover:text-[#FF7A80]"
+							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#E4212A] hover:text-[#E4212A] dark:border-[#333333] dark:text-white dark:hover:border-[#FF7A80] dark:hover:text-[#FF7A80] sm:w-auto"
 						>
 							YouTube Channel &rarr;
 						</a>
@@ -85,14 +83,9 @@ const VideoShowcase = () => {
 								</span>
 							</div>
 							<div className="flex flex-1 flex-col justify-between p-5">
-								<div className="space-y-1.5">
-									<span className="text-xs text-[#757575] dark:text-[#8E8E8E]">
-										{formatDate(video.published)}
-									</span>
-									<h3 className="line-clamp-2 text-base font-semibold leading-snug text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5]">
-										{video.title}
-									</h3>
-								</div>
+								<h3 className="line-clamp-2 text-base font-semibold leading-snug text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5]">
+									{video.title}
+								</h3>
 								<span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 									Watch Workshop &rarr;
 								</span>

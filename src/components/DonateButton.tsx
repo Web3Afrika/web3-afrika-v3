@@ -27,7 +27,7 @@ const DonateButton = ({ isText }: { isText?: boolean }) => {
 			) : (
 				<button
 					type="button"
-					className="w-max rounded-full border border-[#0C6E5F] bg-[#0C6E5F] px-8 py-3 font-medium text-white shadow-lg transition duration-300 hover:bg-[#0A5A4E] dark:border-[#4FD1B5] dark:bg-[#0C6E5F] dark:text-white dark:hover:bg-[#108B78]"
+					className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0C6E5F] bg-[#0C6E5F] px-7 py-2.5 text-sm font-medium text-white shadow-lg transition duration-300 hover:bg-[#0A5A4E] dark:border-[#4FD1B5] dark:bg-[#0C6E5F] dark:text-white dark:hover:bg-[#108B78] sm:w-max sm:px-8 sm:py-3 sm:text-base"
 					onClick={() => modalOpenHandler(true)}
 				>
 					Donate
