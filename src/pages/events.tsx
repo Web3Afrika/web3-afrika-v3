@@ -11,19 +11,31 @@ import {
 	breadcrumbSchema,
 	eventsListSchema,
 	upcomingEventSchema,
+	webPageSchema,
 } from "../lib/schema";
 import { DISCORD_URL } from "../lib/site";
+
+const EVENTS_TITLE =
+	"Web3 Afrika Events — Hackathons, Workshops & X Spaces Across Africa";
+const EVENTS_DESCRIPTION =
+	"Explore Web3 Afrika's upcoming X Spaces, hackathons, developer sprints (Mantle, Monad, Arbitrum, Scroll, Build Afrika), and technical workshops empowering African builders.";
 
 export default function Events() {
 	return (
 		<>
 			<Seo
-				title="Web3 Afrika Events — Workshops, Hackathons & Summits"
-				description="Explore Web3 Afrika's hackathons, conferences, workshops, and community events empowering African builders across the continent."
+				title={EVENTS_TITLE}
+				description={EVENTS_DESCRIPTION}
 				path="/events"
 			/>
 			<JsonLd
 				data={[
+					webPageSchema({
+						type: "CollectionPage",
+						title: EVENTS_TITLE,
+						description: EVENTS_DESCRIPTION,
+						path: "/events",
+					}),
 					upcomingEventSchema(),
 					eventsListSchema(),
 					breadcrumbSchema([

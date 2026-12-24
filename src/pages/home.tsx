@@ -8,18 +8,28 @@ import Partners from "../components/Partners";
 import PressAndMedia from "../components/PressAndMedia";
 import Seo from "../components/Seo";
 import UpcomingEventBanner from "../components/UpcomingEventBanner";
-import { breadcrumbSchema, upcomingEventSchema } from "../lib/schema";
+import {
+	breadcrumbSchema,
+	upcomingEventSchema,
+	webPageSchema,
+} from "../lib/schema";
+import { DEFAULT_DESCRIPTION } from "../lib/site";
+
+const HOME_TITLE =
+	"Web3 Afrika — Africa's Leading Non-Profit Web3 Builder Community";
 
 export default function Home() {
 	return (
 		<>
-			<Seo
-				title="Web3 Afrika — Africa's Leading Web3 Builder Community"
-				description="Web3 Afrika is a pan-African community empowering the next wave of Web3 builders through education, hackathons, mentorship, and events. Founded by Idris Olubisi."
-				path="/"
-			/>
+			<Seo title={HOME_TITLE} description={DEFAULT_DESCRIPTION} path="/" />
 			<JsonLd
 				data={[
+					webPageSchema({
+						type: "WebPage",
+						title: HOME_TITLE,
+						description: DEFAULT_DESCRIPTION,
+						path: "/",
+					}),
 					upcomingEventSchema(),
 					breadcrumbSchema([{ name: "Home", path: "/" }]),
 				]}

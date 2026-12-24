@@ -4,22 +4,28 @@ import JsonLd from "../components/JsonLd";
 import Seo from "../components/Seo";
 import blogFeed from "../data/blog-feed.json";
 import newsletterFeed from "../data/newsletter-feed.json";
-import { blogListSchema, breadcrumbSchema } from "../lib/schema";
+import { blogListSchema, breadcrumbSchema, webPageSchema } from "../lib/schema";
 import { NEWSLETTER_URL } from "../lib/site";
 import { formatDate } from "../util";
 
 const latestIssues = newsletterFeed.items.slice(0, 3);
+const BLOG_TITLE =
+	"Web3 Afrika Blog & Newsletter — Web3 & Blockchain Insights for Africa";
+const BLOG_DESCRIPTION =
+	"Tutorials, developer guides, and Substack newsletter issues on Web3, Solidity, blockchain, and smart-contract development from Web3 Afrika.";
 
 export default function Blog() {
 	return (
 		<>
-			<Seo
-				title="Web3 Afrika Blog — Web3 & Blockchain Insights for Africa"
-				description="Tutorials, guides, and insights on Web3, blockchain, and smart-contract development from the Web3 Afrika community."
-				path="/blog"
-			/>
+			<Seo title={BLOG_TITLE} description={BLOG_DESCRIPTION} path="/blog" />
 			<JsonLd
 				data={[
+					webPageSchema({
+						type: "CollectionPage",
+						title: BLOG_TITLE,
+						description: BLOG_DESCRIPTION,
+						path: "/blog",
+					}),
 					blogListSchema(blogFeed.items),
 					breadcrumbSchema([
 						{ name: "Home", path: "/" },
