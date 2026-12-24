@@ -35,7 +35,12 @@ export default async () => {
 		const feed = await parseStringPromise(await response.text());
 		const items: FeedItem[] = feed.rss.channel[0].item ?? [];
 
-		const articles = items.map(item => ({
+		// formatDate in src/util.ts throws on an invalid date, so skip those posts.
+		const dated = items.filter(
+			item => !Number.isNaN(Date.parse(item.pubDate?.[0] ?? "")),
+		);
+
+		const articles = dated.map(item => ({
 			id: getGuid(item) || item.link?.[0] || "#",
 			title: item.title?.[0] || "Untitled Article",
 			link: item.link?.[0] || "#",
