@@ -5,7 +5,7 @@ import { Discord, X } from "./icons";
 
 const CommunitySection = () => {
 	return (
-		<div className="container mx-auto mb-16 px-6 py-4">
+		<div className="container mx-auto w-11/12 py-14 md:py-20">
 			<div className="mb-8 text-left">
 				<AnimatedText
 					el="h2"

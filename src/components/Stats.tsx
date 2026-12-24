@@ -2,7 +2,7 @@ import StatData from "./stat-data";
 
 const Stats = () => {
 	return (
-		<section className="container mx-auto px-6 py-6 md:py-16">
+		<section className="container mx-auto w-11/12 py-12 md:py-20">
 			<div className="mb-8 text-start md:mb-12">
 				<p className="max-w-5xl text-sm text-[#757575] md:text-2xl">
 					We believe Africa and its diaspora hold the key to shaping the future

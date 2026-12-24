@@ -12,7 +12,7 @@ const Partners = () => {
 	const nextRef = useRef<HTMLButtonElement>(null);
 
 	return (
-		<FadeInStagger className="container mx-auto w-11/12 py-16">
+		<FadeInStagger className="container mx-auto w-11/12 py-14 md:py-20">
 			<FadeIn className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
 				<div>
 					<AnimatedText

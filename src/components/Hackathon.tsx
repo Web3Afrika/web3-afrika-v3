@@ -61,7 +61,7 @@ const communityCadence = [
 
 const Hackathon = () => {
 	return (
-		<section className="container mx-auto w-11/12 py-16">
+		<section className="container mx-auto w-11/12 py-14 md:py-20">
 			<div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
 				<div>
 					<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">

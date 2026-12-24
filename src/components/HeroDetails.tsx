@@ -34,61 +34,65 @@ const heroMoments = [
 
 const HeroDetails = () => {
 	return (
-		<section className="relative mt-2 transition-all duration-300 md:mt-14">
-			<div className="container relative mx-auto mb-12 w-11/12 pt-4 md:mb-16 md:pt-12">
-				<FadeIn className="relative z-20 max-w-2xl space-y-5">
-					<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
-						<span
-							className="size-2 animate-pulse rounded-full bg-[#0C6E5F] dark:bg-[#4FD1B5]"
-							aria-hidden="true"
+		<section className="relative mt-4 transition-all duration-300 md:mt-10">
+			<div className="container mx-auto w-11/12">
+				{/* Dedicated hero frame so the 3D Web3 Afrika logo background renders completely unobstructed */}
+				<div className="relative flex min-h-[320px] items-center py-6 md:min-h-[540px] md:py-16 lg:min-h-[600px]">
+					<FadeIn className="relative z-20 max-w-2xl space-y-5">
+						<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
+							<span
+								className="size-2 animate-pulse rounded-full bg-[#0C6E5F] dark:bg-[#4FD1B5]"
+								aria-hidden="true"
+							/>
+							<span>Active Pan-African Community</span>
+						</div>
+
+						<AnimatedText
+							el="h1"
+							text={[
+								"Empowering the next",
+								"generation of African web3",
+								"innovators",
+							]}
+							once
+							className="text-3xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:text-5xl"
 						/>
-						<span>Active Pan-African Community &bull; 12,500+ Builders</span>
-					</div>
 
-					<AnimatedText
-						el="h1"
-						text={[
-							"Empowering the next",
-							"generation of African web3",
-							"innovators",
-						]}
-						once
-						className="text-3xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:text-5xl"
-					/>
+						<p className="max-w-xl text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-lg">
+							Equipping African developers, creators, and founders with open
+							Web3 education, hands-on hackathons, mentorship, and global
+							ecosystem opportunities.
+						</p>
 
-					<p className="max-w-xl text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-lg">
-						Equipping African developers, creators, and founders with open Web3
-						education, hands-on hackathons, mentorship, and global ecosystem
-						opportunities.
-					</p>
+						<div className="flex flex-wrap items-center gap-3 pt-2">
+							<a
+								target="_blank"
+								rel="noopener noreferrer"
+								href={DISCORD_URL}
+								className="inline-flex items-center justify-center rounded-full bg-[#0C6E5F] px-6 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] md:text-base"
+							>
+								Join 12,500+ Builders
+							</a>
+							<Link
+								to="/events"
+								className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] md:text-base"
+							>
+								Explore Events
+							</Link>
+						</div>
+					</FadeIn>
 
-					<div className="flex flex-wrap items-center gap-3 pt-1">
-						<a
-							target="_blank"
-							rel="noopener noreferrer"
-							href={DISCORD_URL}
-							className="inline-flex items-center justify-center rounded-full bg-[#0C6E5F] px-6 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] md:text-base"
-						>
-							Join 12,500+ Builders
-						</a>
-						<Link
-							to="/events"
-							className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] md:text-base"
-						>
-							Explore Events
-						</Link>
-					</div>
-				</FadeIn>
+					<div
+						aria-hidden="true"
+						className={cn(
+							"pointer-events-none absolute inset-y-0 left-[12%] right-0 z-10 hidden bg-contain bg-right bg-no-repeat md:block",
+							"bg-heroLight dark:bg-heroDark",
+						)}
+					></div>
+				</div>
 
-				<div
-					aria-hidden="true"
-					className={cn(
-						"pointer-events-none absolute -top-8 left-[25%] right-0 z-10 hidden h-full rounded-lg bg-contain bg-right bg-no-repeat opacity-70 dark:opacity-100 md:block",
-						"bg-heroLight dark:bg-heroDark",
-					)}
-				></div>
-
-				<div className="relative z-20 mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+				{/* Community photo strip spaced cleanly below the full hero logo */}
+				<div className="relative z-20 mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:mt-20 md:gap-5 lg:grid-cols-4">
 					{heroMoments.map(moment => (
 						<figure
 							key={moment.label}
@@ -108,7 +112,7 @@ const HeroDetails = () => {
 				</div>
 			</div>
 
-			<div className="relative z-20 flex w-full flex-col overflow-hidden">
+			<div className="relative z-20 mt-12 flex w-full flex-col overflow-hidden md:mt-16">
 				<img
 					src={HeroBanner}
 					alt="Web3 Afrika community banner"

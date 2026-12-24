@@ -5,7 +5,7 @@ import { FadeIn } from "./FadeIn";
 
 const AboutOverview = () => {
 	return (
-		<section className="relative mt-4 transition-all duration-300 md:mt-40">
+		<section className="relative mt-6 transition-all duration-300 md:mt-20">
 			<FadeIn className="container mx-auto mb-12 w-11/12 space-y-6 text-start">
 				<AnimatedText
 					el="h1"
