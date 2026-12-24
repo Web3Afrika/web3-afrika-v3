@@ -46,7 +46,7 @@ const XUpdatesSection = () => {
 	return (
 		<section className="container mx-auto w-11/12 py-10 md:py-16">
 			<FadeIn className="rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-5 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-8">
-				<div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+				<div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
 					<div>
 						<p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
 							Live from @web3afrika on X
@@ -55,11 +55,11 @@ const XUpdatesSection = () => {
 							X Spaces &amp; Real-Time Community Updates
 						</h2>
 					</div>
-					<div className="flex flex-wrap items-center gap-3">
+					<div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
 						<button
 							type="button"
 							onClick={() => setShowLiveEmbed(prev => !prev)}
-							className="inline-flex items-center justify-center rounded-full border border-[#0C6E5F] px-4 py-2 text-xs font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:text-sm"
+							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0C6E5F] px-4 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
 						>
 							{showLiveEmbed
 								? "Hide Live X Timeline"
@@ -69,7 +69,7 @@ const XUpdatesSection = () => {
 							href="https://x.com/web3afrika"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center justify-center rounded-full bg-[#1F1F1F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-white dark:text-black dark:hover:bg-[#E5E5E5] sm:text-sm"
+							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1F1F1F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-black dark:bg-white dark:text-black dark:hover:bg-[#E5E5E5] sm:w-auto"
 						>
 							Follow @web3afrika &rarr;
 						</a>

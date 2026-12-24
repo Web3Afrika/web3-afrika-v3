@@ -72,10 +72,10 @@ const Hackathon = () => {
 						Hackathons, Meetups &amp; Builder Programs
 					</h2>
 				</div>
-				<div className="flex flex-wrap items-center gap-4">
+				<div className="flex flex-wrap items-center gap-3 sm:gap-4">
 					<Link
 						to="/events"
-						className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0C6E5F] hover:underline dark:text-[#4FD1B5]"
+						className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#0C6E5F] hover:underline dark:text-[#4FD1B5]"
 					>
 						<span>Explore All Events</span>
 						<ChevronRight className="size-4" />
@@ -84,7 +84,7 @@ const Hackathon = () => {
 						href="/workshop-interest"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="inline-flex items-center justify-center rounded-full border border-[#0C6E5F] px-4 py-2 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
+						className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#0C6E5F] px-4 py-2 text-xs font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:px-5 sm:text-sm"
 					>
 						Host a Workshop
 					</a>
@@ -143,7 +143,7 @@ const Hackathon = () => {
 						href={DISCORD_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="inline-flex w-fit items-center justify-center rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+						className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
 					>
 						Jump Into Discord
 					</a>

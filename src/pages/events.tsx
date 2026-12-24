@@ -88,12 +88,12 @@ export default function Events() {
 								announcements or partner with us to host a workshop.
 							</p>
 						</div>
-						<div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+						<div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
 							<a
 								href={DISCORD_URL}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto sm:px-5 sm:text-sm"
 							>
 								Get Event Alerts
 							</a>
@@ -101,7 +101,7 @@ export default function Events() {
 								href="/workshop-interest"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0C6E5F] px-4 py-2.5 text-xs font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto sm:px-5 sm:text-sm"
 							>
 								Host a Workshop
 							</a>
@@ -109,7 +109,7 @@ export default function Events() {
 								href="https://luma.com/user/usr-mtDoctanOoTM8s7"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-[#E5E4E4] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
+								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-4 py-2.5 text-xs font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-[#E5E4E4] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto sm:px-5 sm:text-sm"
 							>
 								View Event Archive on Luma
 							</a>

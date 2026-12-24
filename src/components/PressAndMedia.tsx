@@ -73,8 +73,8 @@ const PressAndMedia = ({
 						by leading technology media and global developer organizations.
 					</p>
 				</div>
-				<div className="shrink-0">
-					<CollabButton />
+				<div className="w-full shrink-0 sm:w-auto">
+					<CollabButton fullWidthMobile />
 				</div>
 			</div>
 
@@ -221,8 +221,8 @@ const PressAndMedia = ({
 							donations and 22+ ecosystem partners.
 						</p>
 					</div>
-					<div className="flex shrink-0 flex-wrap gap-3">
-						<CollabButton />
+					<div className="flex w-full shrink-0 flex-wrap gap-3 sm:w-auto">
+						<CollabButton fullWidthMobile />
 					</div>
 				</div>
 			</div>
