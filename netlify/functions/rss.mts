@@ -8,13 +8,40 @@ interface FeedItem {
 	link?: string[];
 	pubDate?: string[];
 	description?: unknown[];
+	"content:encoded"?: string[];
 	"dc:creator"?: string[];
+	enclosure?: { $?: { url?: string } }[];
+	"media:content"?: { $?: { url?: string } }[];
+	"media:thumbnail"?: { $?: { url?: string } }[];
 	"hashnode:coverImage"?: string[];
 }
 
 // xml2js returns a plain string for a <guid> that has no attributes.
 const getGuid = ({ guid }: FeedItem) =>
 	typeof guid?.[0] === "string" ? guid[0] : guid?.[0]._;
+
+function stripHtml(value = ""): string {
+	return value
+		.replace(/<[^>]+>/g, "")
+		.replace(/\s+/g, " ")
+		.trim();
+}
+
+function getCoverImage(item: FeedItem): string {
+	const direct =
+		item.enclosure?.[0]?.$?.url ||
+		item["media:content"]?.[0]?.$?.url ||
+		item["media:thumbnail"]?.[0]?.$?.url ||
+		item["hashnode:coverImage"]?.[0];
+	if (direct) return direct;
+
+	const html =
+		(typeof item.description?.[0] === "string" ? item.description[0] : "") ||
+		item["content:encoded"]?.[0] ||
+		"";
+	const imgMatch = html.match(/<img[^>]*src="([^"]+)"/i);
+	return imgMatch?.[1] ?? "";
+}
 
 // Serves the Hashnode feed as JSON for BlogHighlights. Same response shape as
 // api/rss.ts, the Vercel version of this endpoint.
@@ -46,9 +73,11 @@ export default async () => {
 			link: item.link?.[0] || "#",
 			date: item.pubDate?.[0] ?? "",
 			content:
-				typeof item.description?.[0] === "string" ? item.description[0] : "",
-			author: item["dc:creator"]?.[0] ?? "Unknown Author",
-			imageUrl: item["hashnode:coverImage"]?.[0] ?? "",
+				typeof item.description?.[0] === "string"
+					? stripHtml(item.description[0]).slice(0, 220)
+					: "",
+			author: item["dc:creator"]?.[0] ?? "Web3 Afrika",
+			imageUrl: getCoverImage(item),
 		}));
 
 		return Response.json(articles, {

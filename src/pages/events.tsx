@@ -8,6 +8,7 @@ import Seo from "../components/Seo";
 import { majorEventsList, upcomingEvents } from "../constants";
 import Layout from "../layout";
 import { breadcrumbSchema, eventsListSchema } from "../lib/schema";
+import { DISCORD_URL } from "../lib/site";
 
 export default function Events() {
 	return (
@@ -26,33 +27,63 @@ export default function Events() {
 					]),
 				]}
 			/>
-			<section className="container mx-auto mt-4 w-11/12 md:mt-40">
-				<div className="mb-3 space-y-8 text-start md:mb-8 md:px-5">
+			<section className="container mx-auto mt-4 w-11/12 md:mt-24">
+				<div className="mb-8 space-y-6 text-start md:mb-12 md:px-5">
 					<AnimatedText
+						el="h1"
 						text={["Building a Decentralized", "Future Together"]}
 						once
-						className="max-w-xs text-2xl text-[#292929] dark:text-white md:max-w-3xl md:text-5xl"
+						className="max-w-xs text-2xl font-semibold text-[#1F1F1F] dark:text-white md:max-w-3xl md:text-5xl"
 					/>
-					{/* <h2 className="max-w-xs text-2xl text-[#292929] dark:text-white md:max-w-2xl md:text-5xl">
-						Building a Decentralized Future Together
-					</h2> */}
+
+					<div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0D0D0D] md:flex-row md:items-center">
+						<div className="space-y-1">
+							<p className="text-xs font-medium uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
+								Upcoming &amp; Ongoing Programs
+							</p>
+							<p className="max-w-2xl text-sm text-[#525252] dark:text-[#C4C4C4] md:text-base">
+								We run hackathons, technical workshops, X Spaces, and in-person
+								builder meetups across Africa. Join Discord for upcoming event
+								announcements or partner with us to host a workshop.
+							</p>
+						</div>
+						<div className="flex flex-wrap gap-3">
+							<a
+								href={DISCORD_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center justify-center rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+							>
+								Get Event Alerts
+							</a>
+							<a
+								href="/workshop-interest"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center justify-center rounded-full border border-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
+							>
+								Host a Workshop
+							</a>
+						</div>
+					</div>
 
 					<AnimatedText
+						el="h2"
 						text={["Past Events"]}
 						once
-						className="mb-4 text-base text-[#292929] dark:text-[#B0B0B0] md:text-3xl"
+						className="mb-4 text-base font-medium text-[#292929] dark:text-[#E5E4E4] md:text-3xl"
 					/>
 				</div>
 
 				{majorEventsList.map(eventItem => (
 					<FadeIn
 						key={eventItem.id}
-						className="mb-14 bg-[#FAFAFA] p-4 dark:bg-black md:mb-24 md:p-8"
+						className="mb-14 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:mb-20 md:p-8"
 					>
-						<h2 className="mb-2 text-base font-medium text-[#292929] dark:text-white md:text-3xl">
+						<h3 className="mb-2 text-base font-semibold text-[#1F1F1F] dark:text-white md:text-3xl">
 							{eventItem.title}
-						</h2>
-						<p className="max-w-4xl text-sm text-[#5D5D5D] md:text-lg">
+						</h3>
+						<p className="max-w-4xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-lg">
 							{eventItem.description}
 						</p>
 						<div className="mt-4 md:mt-6">
@@ -71,7 +102,9 @@ export default function Events() {
 										<div className="size-48 rounded-sm md:size-72 lg:size-[375px]">
 											<img
 												src={img.src}
-												alt={`Event image ${img.id}`}
+												alt={`${eventItem.title} — photo ${img.id}`}
+												loading="lazy"
+												decoding="async"
 												className="h-full w-full rounded-lg object-cover"
 											/>
 										</div>
@@ -83,6 +116,7 @@ export default function Events() {
 				))}
 				<div>
 					<AnimatedText
+						el="h2"
 						text={["Other Events"]}
 						once
 						className="mb-6 text-base text-[#292929] dark:text-white md:mb-12 md:text-3xl"
@@ -90,19 +124,19 @@ export default function Events() {
 					{/* <h3 className="mb-6 text-base text-[#292929] dark:text-white md:mb-12 md:text-3xl">
 						Other Events
 					</h3> */}
-					<FadeIn className="mb-12 cursor-pointer divide-y divide-[#F2F2F2] border-b border-t border-[#F2F2F2] dark:divide-[#C1C1C1] dark:border-[#C1C1C1] md:divide-[#000000] md:border-[#000000]">
+					<FadeIn className="mb-12 divide-y divide-[#F2F2F2] border-b border-t border-[#F2F2F2] dark:divide-[#272727] dark:border-[#272727] md:divide-[#E5E5E5] md:border-[#E5E5E5]">
 						{upcomingEvents.map(item => (
 							<div
 								key={item.id}
-								className="flex items-center py-4 transition-colors hover:bg-gray-50 md:grid md:grid-cols-4"
+								className="flex items-center px-2 py-4 transition-colors hover:bg-gray-50 dark:hover:bg-[#111111] md:grid md:grid-cols-4"
 							>
-								<div className="col-span-2 flex-1 text-[#292929] dark:text-[#C1C1C1]">
+								<div className="col-span-2 flex-1 text-[#292929] dark:text-[#E5E5E5]">
 									<span>{item.name}</span>
-									<span className="block text-sm text-[#5D5D5D] md:hidden">
+									<span className="block text-sm text-[#525252] dark:text-[#9E9E9E] md:hidden">
 										{item.platform}
 									</span>
 								</div>
-								<div className="hidden text-[#5D5D5D] dark:text-[#C1C1C1] md:block">
+								<div className="hidden text-[#525252] dark:text-[#BDBDBD] md:block">
 									{item.platform}
 								</div>
 								<div className="flex justify-end">
@@ -110,6 +144,7 @@ export default function Events() {
 										href={item.link}
 										target="_blank"
 										rel="noopener noreferrer"
+										aria-label={`View ${item.name} on ${item.platform}`}
 										className="inline-flex items-center text-black dark:text-[#C1C1C1]"
 									>
 										<ArrowRight className="dark:text-[#C1C1C1]" />

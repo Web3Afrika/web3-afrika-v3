@@ -1,65 +1,119 @@
+import { Link } from "react-router-dom";
 import HeroBanner from "../assets/banner.svg";
-// import HeroImage from "../assets/hero.jpeg";
+import BuildAfrikaPhoto from "../assets/events/build-afrika.jpeg";
+import MonadPhoto from "../assets/events/Monad_1.jpg";
+import MantlePhoto from "../assets/events/WEB3AfrikaXMantle-1.jpg";
+import ArbitrumPhoto from "../assets/hackathons/hackathon-1.jpeg";
+import { DISCORD_URL } from "../lib/site";
 import { cn } from "../util";
 import { AnimatedText } from "./animated-text";
 import { FadeIn } from "./FadeIn";
 
+const heroMoments = [
+	{
+		src: BuildAfrikaPhoto,
+		alt: "African developers collaborating at the Build Afrika event",
+		label: "Build Afrika",
+	},
+	{
+		src: MonadPhoto,
+		alt: "Builders hacking together at Monad Blitz x Web3Afrika",
+		label: "Monad Blitz",
+	},
+	{
+		src: ArbitrumPhoto,
+		alt: "Developers at the Web3 Afrika Builders Event with Arbitrum",
+		label: "Arbitrum Builders",
+	},
+	{
+		src: MantlePhoto,
+		alt: "Community session at Web3Afrika x Mantle",
+		label: "Web3Afrika × Mantle",
+	},
+];
+
 const HeroDetails = () => {
 	return (
-		<section className="relative mt-2 transition-all duration-300 md:mt-20">
-			<div className="container mx-auto mb-40 w-11/12 pt-2 md:min-h-[500px] md:pt-20">
-				<FadeIn className="relative z-20 space-y-4">
-					{/* <WordsPullUp
-						text="Empowering the next generation of African web3 innovators"
-						className="max-w-xs text-2xl text-[#292929] dark:text-white md:max-w-xl md:text-5xl"
-					/> */}
+		<section className="relative mt-2 transition-all duration-300 md:mt-14">
+			<div className="container relative mx-auto mb-12 w-11/12 pt-4 md:mb-16 md:pt-12">
+				<FadeIn className="relative z-20 max-w-2xl space-y-5">
+					<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
+						<span
+							className="size-2 animate-pulse rounded-full bg-[#0C6E5F] dark:bg-[#4FD1B5]"
+							aria-hidden="true"
+						/>
+						<span>Active Pan-African Community &bull; 12,500+ Builders</span>
+					</div>
+
 					<AnimatedText
+						el="h1"
 						text={[
 							"Empowering the next",
 							"generation of African web3",
 							"innovators",
 						]}
 						once
-						className="max-w-xs text-2xl text-[#292929] dark:text-white md:max-w-xl md:text-5xl"
+						className="text-3xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:text-5xl"
 					/>
-					<FadeIn className="flex items-center md:max-w-xl">
-						<p className="text-lg text-[#757575]">
-							<span className="hidden md:inline-block">
-								Building communities, fostering diversity, and creating global
-								opportunities in the decentralized future.
-							</span>
-							<span className="inline-block md:hidden">
-								Web3 Afrika is dedicated to equipping African innovators,
-								builders, and creators with access to education, opportunities,
-								and resources in the Web3 space. Our platform champions
-								diversity and inclusion, ensuring African voices lead the global
-								conversation on blockchain, DeFi, NFTs, and beyond.
-							</span>
-						</p>
+
+					<p className="max-w-xl text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-lg">
+						Equipping African developers, creators, and founders with open Web3
+						education, hands-on hackathons, mentorship, and global ecosystem
+						opportunities.
+					</p>
+
+					<div className="flex flex-wrap items-center gap-3 pt-1">
 						<a
 							target="_blank"
-							rel="noreferrer"
-							href={import.meta.env.VITE_DISCORD_URL}
-							className="hidden text-nowrap rounded-full bg-[#0C6E5F] px-6 py-2 text-white transition-colors md:inline-block"
+							rel="noopener noreferrer"
+							href={DISCORD_URL}
+							className="inline-flex items-center justify-center rounded-full bg-[#0C6E5F] px-6 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] md:text-base"
 						>
-							Join Us
+							Join 12,500+ Builders
 						</a>
-					</FadeIn>
+						<Link
+							to="/events"
+							className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] md:text-base"
+						>
+							Explore Events
+						</Link>
+					</div>
 				</FadeIn>
+
 				<div
+					aria-hidden="true"
 					className={cn(
-						"absolute -top-8 left-[15%] right-0 z-10 col-span-1 h-full rounded-lg bg-cover bg-no-repeat",
+						"pointer-events-none absolute -top-8 left-[25%] right-0 z-10 hidden h-full rounded-lg bg-contain bg-right bg-no-repeat opacity-70 dark:opacity-100 md:block",
 						"bg-heroLight dark:bg-heroDark",
 					)}
 				></div>
+
+				<div className="relative z-20 mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+					{heroMoments.map(moment => (
+						<figure
+							key={moment.label}
+							className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#ECECEC] bg-[#F5F5F5] dark:border-[#222222] dark:bg-[#111111]"
+						>
+							<img
+								src={moment.src}
+								alt={moment.alt}
+								decoding="async"
+								className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+							/>
+							<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 py-2 text-xs font-medium text-white md:text-sm">
+								{moment.label}
+							</figcaption>
+						</figure>
+					))}
+				</div>
 			</div>
+
 			<div className="relative z-20 flex w-full flex-col overflow-hidden">
-				<img src={HeroBanner} alt="Banner" className="w-full" />
-				{/* <img
-					src={HeroImage}
-					alt="Web3 Africa Community"
-					className="w-full object-cover"
-				/> */}
+				<img
+					src={HeroBanner}
+					alt="Web3 Afrika community banner"
+					className="w-full"
+				/>
 			</div>
 		</section>
 	);

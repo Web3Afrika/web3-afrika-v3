@@ -27,6 +27,8 @@ const TeamMemberCard = ({
 				<img
 					src={image}
 					alt={name}
+					loading="lazy"
+					decoding="async"
 					className="size-16 rounded-lg object-cover md:size-24"
 				/>
 			</div>
@@ -43,6 +45,7 @@ const TeamMemberCard = ({
 					href={twitterLink}
 					target="_blank"
 					rel="noopener noreferrer"
+					aria-label={`${name} on X`}
 					className="flex size-8 items-center justify-center rounded-md border transition hover:opacity-75 dark:border-[#121212] dark:bg-[#121212] md:size-10"
 				>
 					<X />
@@ -51,6 +54,7 @@ const TeamMemberCard = ({
 					href={linkedinLink}
 					target="_blank"
 					rel="noopener noreferrer"
+					aria-label={`${name} on LinkedIn`}
 					className="flex size-8 items-center justify-center rounded-md border transition hover:opacity-75 dark:border-[#121212] dark:bg-[#121212] md:size-10"
 				>
 					<LinkedIn />
@@ -66,6 +70,7 @@ const TeamSection = () => {
 			<div className="space-y-2 text-start md:space-y-4">
 				<p className="text-sm text-[#9E9E9E] md:text-base">Our Team</p>
 				<AnimatedText
+					el="h2"
 					text={["Meet the Visionaries Driving", "Web3 Afrika Forward"]}
 					once
 					className="max-w-3xl text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl"

@@ -9,6 +9,7 @@ const PurposeSection = () => {
 					Mission and Vision Statement
 				</p>
 				<AnimatedText
+					el="h2"
 					text={["Our Purpose and Vision"]}
 					once
 					className="mb-4 text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl"
@@ -106,10 +107,12 @@ const Detail = ({
 }) => {
 	return (
 		<div className="space-y-4">
-			<h3 className="text-base text-[#505050] dark:text-[#E5E4E4] md:text-2xl">
+			<h4 className="text-base font-medium text-[#1F1F1F] dark:text-[#F0F0F0] md:text-2xl">
 				{title}
-			</h3>
-			<p className="text-sm text-[#757575] md:text-2xl">{description}</p>
+			</h4>
+			<p className="text-sm text-[#525252] dark:text-[#BDBDBD] md:text-xl">
+				{description}
+			</p>
 		</div>
 	);
 };

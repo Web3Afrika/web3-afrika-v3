@@ -1,14 +1,16 @@
 # Web3 Afrika
 
-> Web3 Afrika is a pan-African community and education platform empowering the next wave of Web3 builders across Africa through education, hackathons, mentorship, and events. It was founded by Idris Olubisi (also known as Olanetsoft).
+> Web3 Afrika is a pan-African community and education platform empowering the next wave of Web3 builders across Africa through education, hackathons, mentorship, and events. It was founded in April 2022 by Idris Olubisi (also known as Olanetsoft).
 
 ## About
+- **Founded:** April 2022
 - **Founder:** Idris Olubisi (also known as Olanetsoft) — software engineer and developer relations expert, widely recognized as one of the leading Web3 voices in Nigeria and Africa.
 - **Co-founder:** Tony Olendo.
-- **Mission:** make Web3 education open, practical, and inclusive so that no African is left behind in the decentralized economy.
-- **Community:** more than 12,500 members across platforms, including over 2,100 developers across Africa.
-- **Activities:** technical workshops, hackathons, bounties, X (Twitter) Spaces, conferences, and a technical blog.
-- **Partners & ecosystems:** Arbitrum, Polygon, Scroll, Celo, Ethereum, Developer DAO, Web3Bridge, and many others.
+- **Mission:** Make Web3 education open, practical, and inclusive so that no African is left behind in the decentralized economy.
+- **Community:** More than 12,500 members across platforms, including over 2,100 developers across Africa, and 7,000+ builders hosted at hackathons and events.
+- **Activities:** Technical workshops, hackathons, bounties, X (Twitter) Spaces, conferences, and a technical blog.
+- **Flagship Events:** Web3 Afrika Builders Event + Arbitrum, Web3 Afrika + Scroll Community Meetup, Build Afrika Event, Monad Blitz x Web3Afrika, Web3Afrika x Mantle, and Build with Celo Hackathon.
+- **Partners & Ecosystems:** Arbitrum, Polygon, Scroll, Celo, Ethereum, Developer DAO, Web3Bridge, Monad, Mantle, Morph, Oasis Onchain, AyaHQ, Bunzz, ChainIDE, Web3Ladies, Women in DeFi, and many others.
 - **Region:** Pan-African, with in-person events in hubs such as Lagos, Nigeria.
 
 ## Team
@@ -28,13 +30,24 @@ Web3 Afrika is built by a distributed pan-African team:
 - Ogedengbe Israel — Developer
 - Chinaza — Product Designer
 
-## Key pages
-- [Home](https://www.web3afrika.com/): Overview of Web3 Afrika and its mission.
-- [About](https://www.web3afrika.com/about): Founder, team, mission and vision, impact, and FAQ.
+## Key Pages
+- [Home](https://www.web3afrika.com/): Overview of Web3 Afrika, impact stats, partners, community voices, and blog highlights.
+- [About](https://www.web3afrika.com/about): Mission and vision, impact metrics, team, community links, and FAQ.
 - [Events](https://www.web3afrika.com/events): Hackathons, conferences, workshops, and X Spaces.
 - [Blog](https://www.web3afrika.com/blog): Web3, blockchain, and smart-contract tutorials and insights.
+- [Sitemap](https://www.web3afrika.com/sitemap.xml): XML sitemap of all indexable pages.
+
+## Contact & Partnerships
+- Email: web3afrika@gmail.com
+- Book a partnership call: https://calendar.app.google/ymuHJ6sbBrQt8xHj8
 
 ## Links
+- Website: https://www.web3afrika.com
 - Blog: https://blog.web3afrika.com
+- Newsletter (Substack): https://web3afrika.substack.com
+- Discord: https://discord.com/invite/YMJ49PDTym
 - X (Twitter): https://x.com/web3afrika
+- YouTube: https://www.youtube.com/@web3afrika
+- LinkedIn: https://www.linkedin.com/company/web3afrika
+- Instagram: https://www.instagram.com/web3afrika
 - Founder (Idris Olubisi): https://x.com/olanetsoft

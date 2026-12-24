@@ -15,6 +15,7 @@ const Faq = () => {
 					Frequently Asked Questions
 				</p>
 				<AnimatedText
+					el="h2"
 					text={["What People Ask About", "Web3 Afrika"]}
 					once
 					className="mb-4 text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl"

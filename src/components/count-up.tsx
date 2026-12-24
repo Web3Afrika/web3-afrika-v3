@@ -1,48 +1,56 @@
-import "odometer/themes/odometer-theme-default.css";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-const Odometer = lazy(() => import("react-odometerjs"));
+import { useEffect, useRef, useState } from "react";
 
-const CountUp = ({ limit, format }: { limit: number; format: string }) => {
-	const [value, setValue] = useState(0);
-	const [isVisible, setIsVisible] = useState(false);
+const CountUp = ({ limit }: { limit: number; format?: string }) => {
+	// Render the real target value in SSR and initial paint so crawlers, AI bots,
+	// and non-JS visitors always read the accurate community metrics.
+	const [displayValue, setDisplayValue] = useState(limit);
 	const ref = useRef<HTMLDivElement>(null);
+	const hasAnimated = useRef(false);
 
 	useEffect(() => {
+		const el = ref.current;
+		if (!el || hasAnimated.current) return;
+
+		const prefersReducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		if (prefersReducedMotion) return;
+
+		let rafId = 0;
+
 		const observer = new IntersectionObserver(
 			([entry]) => {
-				if (entry.isIntersecting) {
-					setIsVisible(true);
-					observer.disconnect();
-				}
+				if (!entry.isIntersecting || hasAnimated.current) return;
+				hasAnimated.current = true;
+				observer.disconnect();
+
+				const duration = 900;
+				const start = performance.now();
+				const from = Math.max(1, Math.floor(limit * 0.25));
+
+				const tick = (now: number) => {
+					const progress = Math.min(1, (now - start) / duration);
+					const eased = 1 - Math.pow(1 - progress, 3);
+					setDisplayValue(Math.round(from + (limit - from) * eased));
+					if (progress < 1) {
+						rafId = requestAnimationFrame(tick);
+					}
+				};
+
+				rafId = requestAnimationFrame(tick);
 			},
-			{ threshold: 0.5 },
+			{ threshold: 0.3 },
 		);
 
-		if (ref.current) {
-			observer.observe(ref.current);
-		}
+		observer.observe(el);
 
-		return () => observer.disconnect();
-	}, []);
+		return () => {
+			observer.disconnect();
+			cancelAnimationFrame(rafId);
+		};
+	}, [limit]);
 
-	useEffect(() => {
-		if (isVisible) {
-			const timeoutId = setTimeout(() => setValue(limit), 200);
-			return () => clearTimeout(timeoutId);
-		}
-	}, [isVisible]);
-
-	return (
-		<div ref={ref}>
-			{isVisible ? (
-				<Suspense fallback={<div>{value}</div>}>
-					<Odometer value={value} format={format} />
-				</Suspense>
-			) : (
-				<div>{value}</div>
-			)}
-		</div>
-	);
+	return <div ref={ref}>{displayValue.toLocaleString("en-US")}</div>;
 };
 
 export default CountUp;

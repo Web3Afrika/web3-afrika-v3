@@ -17,7 +17,7 @@ export const faqs: Faq[] = [
 	{
 		question: "Who founded Web3 Afrika?",
 		answer:
-			"Web3 Afrika was founded by Idris Olubisi (also known as Olanetsoft), a software engineer and developer relations expert widely recognized as one of the leading Web3 voices in Nigeria and Africa. It is built alongside co-founder Tony Olendo and a distributed team across the continent.",
+			"Web3 Afrika was founded in April 2022 by Idris Olubisi (also known as Olanetsoft), a software engineer and developer relations expert widely recognized as one of the leading Web3 voices in Nigeria and Africa. It is built alongside co-founder Tony Olendo and a distributed team across the continent.",
 	},
 	{
 		question: "What does Web3 Afrika do?",

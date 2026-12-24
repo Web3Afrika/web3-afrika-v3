@@ -8,6 +8,7 @@ const AboutOverview = () => {
 		<section className="relative mt-4 transition-all duration-300 md:mt-40">
 			<FadeIn className="container mx-auto mb-12 w-11/12 space-y-6 text-start">
 				<AnimatedText
+					el="h1"
 					text={["Building Africa’s Web3", "Future Together"]}
 					once
 					className="max-w-xs text-2xl text-[#292929] dark:text-white md:max-w-xl md:text-5xl"
@@ -28,7 +29,7 @@ const AboutOverview = () => {
 			<div className="mx-auto w-full max-w-[1536px]">
 				<img
 					src={AboutImage}
-					alt="Web3 Africa Community"
+					alt="Web3 Afrika community members"
 					className="object-cover"
 				/>
 			</div>

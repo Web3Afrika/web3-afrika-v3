@@ -63,9 +63,10 @@ falls back to the snapshot if that call fails.
 
 ## ✅ Go-live checklist (manual steps — only you can do these)
 
-0. **Set `VITE_DISCORD_URL`** in the Netlify project's environment variables (see `.env.example`).
-   It is inlined at build time; if it's missing, `/discord` shows a fallback link instead of
-   redirecting. Rebuild after setting it.
+0. **Fix `VITE_DISCORD_URL`** in the Netlify project's environment variables (see `.env.example`).
+   The live site currently has a truncated value (`https://discord.com/inv`). The code now
+   falls back automatically to `https://discord.com/invite/YMJ49PDTym` if the env var is
+   unset or invalid, but updating it in Netlify keeps configuration clean.
 
 1. **Deploy** to Netlify (push to `main`). Confirm these resolve after deploy:
 
@@ -91,13 +92,13 @@ falls back to the snapshot if that call fails.
 
    - Community numbers (currently 12,500+ members, 2,100+ developers, 7K+ at events —
      from [src/components/stat-data.tsx](src/components/stat-data.tsx) and [src/data/faqs.ts](src/data/faqs.ts)).
-   - Founding year (not yet stated — add if you want it in the Organization schema).
+   - Founding date: set to `2022-04` (April 2022) in `Organization` schema, FAQ, and `llms.txt`.
    - Any partner/ecosystem names claimed in [src/data/faqs.ts](src/data/faqs.ts) and [public/llms.txt](public/llms.txt), backed by the partner list in [src/constants.ts](src/constants.ts).
 
 6. **Verify social profiles link back** to `web3afrika.com` (X, LinkedIn company page,
-   YouTube, Discord, Hashnode). Bidirectional links strengthen entity trust. Update
-   `ORG_SAME_AS` in [src/lib/site.ts](src/lib/site.ts) if any handle/URL differs
-   (LinkedIn company page and YouTube URLs are best-guesses — confirm them).
+   YouTube, Instagram, Substack, Discord, Hashnode). Bidirectional links strengthen entity
+   trust. `ORG_SAME_AS` in [src/lib/site.ts](src/lib/site.ts) has been updated with the
+   verified YouTube, Instagram, Substack, and Discord URLs.
 
 7. **Optional, high-leverage:** create a **Wikidata** entry for Web3 Afrika and for
    Idris Olubisi. AI models and Google's knowledge graph lean heavily on Wikidata for
