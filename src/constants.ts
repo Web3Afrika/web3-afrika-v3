@@ -116,14 +116,15 @@ export const QuickLinks = [
 	{ label: "Blog", href: "/blog" },
 	{ label: "Events", href: "/events" },
 	{
+		label: "Newsletter",
+		href: "https://web3afrika.substack.com",
+		external: true,
+	},
+	{
 		label: "Contact Us",
 		href: "https://calendar.app.google/ymuHJ6sbBrQt8xHj8",
 		external: true,
 	},
-	// { label: "Terms of Service", href: "/#" },
-	// { label: "Cookies Settings", href: "/#" },
-	// { label: "Affilate Policy", href: "/#" },
-	// { label: "Privacy Policy", href: "/#" },
 ];
 
 export const teamMembers = [

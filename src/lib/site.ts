@@ -12,6 +12,7 @@ export const DEFAULT_DESCRIPTION =
 export const FOUNDING_DATE = "2022-04";
 export const CONTACT_EMAIL = "web3afrika@gmail.com";
 export const CALENDAR_URL = "https://calendar.app.google/ymuHJ6sbBrQt8xHj8";
+export const NEWSLETTER_URL = "https://web3afrika.substack.com";
 
 // Verified community Discord invite fallback in case VITE_DISCORD_URL is unset
 // or truncated in the hosting environment.
@@ -35,7 +36,7 @@ export const ORG_SAME_AS = [
 	"https://www.youtube.com/@web3afrika",
 	"https://www.instagram.com/web3afrika",
 	"https://blog.web3afrika.com",
-	"https://web3afrika.substack.com",
+	NEWSLETTER_URL,
 	DEFAULT_DISCORD_URL,
 ];
 

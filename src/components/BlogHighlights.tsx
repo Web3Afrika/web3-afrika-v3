@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import blogFeed from "../data/blog-feed.json"; // Build-time RSS snapshot (SSR/SEO)
+import { NEWSLETTER_URL } from "../lib/site";
 import { cn, formatDate } from "../util"; // Assuming cn and formatDate are in util.ts
 import { AnimatedText } from "./animated-text"; // Assuming AnimatedText component
 import { FadeIn, FadeInStagger } from "./FadeIn"; // Assuming FadeIn/FadeInStagger components
@@ -230,13 +231,23 @@ const BlogHighlights = ({
 						Stay informed with the latest news, trends, and stories shaping Web3
 						innovation across Africa and the diaspora.
 					</p>
-					<Link
-						to="/blog"
-						className="mt-4 inline-flex items-center gap-2 font-medium text-[#0C6E5F] transition-colors hover:underline dark:text-[#4FD1B5]"
-					>
-						<span>Enter Blog</span>
-						<ChevronRight className="h-5 w-5" />
-					</Link>
+					<div className="mt-4 flex flex-wrap items-center gap-5">
+						<Link
+							to="/blog"
+							className="inline-flex items-center gap-2 font-medium text-[#0C6E5F] transition-colors hover:underline dark:text-[#4FD1B5]"
+						>
+							<span>Enter Blog</span>
+							<ChevronRight className="h-5 w-5" />
+						</Link>
+						<a
+							href={NEWSLETTER_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center justify-center rounded-full border border-[#0C6E5F] px-4 py-1.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
+						>
+							Read Our Newsletter
+						</a>
+					</div>
 				</div>
 			)}
 

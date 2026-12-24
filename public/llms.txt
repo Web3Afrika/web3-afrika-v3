@@ -8,7 +8,7 @@
 - **Co-founder:** Tony Olendo.
 - **Mission:** Make Web3 education open, practical, and inclusive so that no African is left behind in the decentralized economy.
 - **Community:** More than 12,500 members across platforms, including over 2,100 developers across Africa, and 7,000+ builders hosted at hackathons and events.
-- **Activities:** Technical workshops, hackathons, bounties, X (Twitter) Spaces, conferences, and a technical blog.
+- **Activities:** Technical workshops, hackathons, bounties, X (Twitter) Spaces, conferences, a technical blog, and a Substack newsletter with thousands of subscribers.
 - **Flagship Events:** Web3 Afrika Builders Event + Arbitrum, Web3 Afrika + Scroll Community Meetup, Build Afrika Event, Monad Blitz x Web3Afrika, Web3Afrika x Mantle, and Build with Celo Hackathon.
 - **Partners & Ecosystems:** Arbitrum, Polygon, Scroll, Celo, Ethereum, Developer DAO, Web3Bridge, Monad, Mantle, Morph, Oasis Onchain, AyaHQ, Bunzz, ChainIDE, Web3Ladies, Women in DeFi, and many others.
 - **Region:** Pan-African, with in-person events in hubs such as Lagos, Nigeria.
