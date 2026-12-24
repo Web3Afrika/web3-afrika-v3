@@ -33,14 +33,20 @@ export function SkeletonImage({
 
 	useEffect(() => {
 		setCurrentSrc(src);
-		// If the browser already has this image decoded in cache, reveal right away.
+		// Sync with images that already loaded or failed before React hydrated.
 		const img = imgRef.current;
-		if (img && img.complete && img.naturalWidth > 0) {
-			setLoaded(true);
+		if (img && img.complete) {
+			if (img.naturalWidth > 0) {
+				setLoaded(true);
+			} else if (fallbackSrc && src !== fallbackSrc) {
+				setCurrentSrc(fallbackSrc);
+			} else {
+				setLoaded(true);
+			}
 		} else {
 			setLoaded(false);
 		}
-	}, [src]);
+	}, [src, fallbackSrc]);
 
 	const handleError = () => {
 		if (fallbackSrc && currentSrc !== fallbackSrc) {

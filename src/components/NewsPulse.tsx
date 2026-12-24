@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import newsFeed from "../data/news-feed.json";
 import { cn, formatDate } from "../util";
@@ -67,10 +67,27 @@ function pickBalancedStories(all: NewsItem[]): NewsItem[] {
 const topStories = pickBalancedStories(newsFeed.items as NewsItem[]);
 
 function TeaserCover({ story }: { story: NewsItem }) {
+	const imgRef = useRef<HTMLImageElement>(null);
+	const validImage =
+		story.image && /^https?:\/\//i.test(story.image) ? story.image : "";
 	const [loaded, setLoaded] = useState(false);
-	const [failed, setFailed] = useState(!story.image);
+	const [failed, setFailed] = useState(!validImage);
 
-	if (failed || !story.image) {
+	useEffect(() => {
+		if (!validImage) {
+			setFailed(true);
+			setLoaded(false);
+			return;
+		}
+		setFailed(false);
+		const img = imgRef.current;
+		if (img && img.complete) {
+			if (img.naturalWidth > 0) setLoaded(true);
+			else setFailed(true);
+		}
+	}, [validImage]);
+
+	if (failed || !validImage) {
 		return (
 			<div
 				className={cn(
@@ -97,7 +114,8 @@ function TeaserCover({ story }: { story: NewsItem }) {
 				/>
 			)}
 			<img
-				src={story.image}
+				ref={imgRef}
+				src={validImage}
 				alt={story.title}
 				loading="lazy"
 				decoding="async"
