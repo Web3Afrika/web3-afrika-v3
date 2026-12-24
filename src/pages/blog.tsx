@@ -9,7 +9,7 @@ import { NEWSLETTER_URL } from "../lib/site";
 import { formatDate } from "../util";
 
 const latestIssues = newsletterFeed.items.slice(0, 3);
-const BLOG_TITLE = "Web3 Afrika Blog & Newsletter — Web3 Guides for Africa";
+const BLOG_TITLE = "Web3 Afrika Blog & Newsletter | Web3 Guides for Africa";
 const BLOG_DESCRIPTION =
 	"Read Web3 Afrika tutorials, Solidity guides, and Substack newsletter issues empowering blockchain builders across Africa.";
 

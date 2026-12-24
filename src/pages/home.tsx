@@ -15,7 +15,7 @@ import {
 } from "../lib/schema";
 import { DEFAULT_DESCRIPTION } from "../lib/site";
 
-const HOME_TITLE = "Web3 Afrika — Leading Pan-African Web3 Builder Community";
+const HOME_TITLE = "Web3 Afrika | Leading Pan-African Web3 Builder Community";
 
 export default function Home() {
 	return (

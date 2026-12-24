@@ -30,7 +30,7 @@ export const DISCORD_URL =
 // 1200x630 social share card (< 300 KB JPEG for X, WhatsApp, LinkedIn & Facebook).
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image-v3.jpg`;
 export const DEFAULT_OG_IMAGE_ALT =
-	"Web3 Afrika — Empowering 12,500+ African Web3 builders through free education, hackathons, and workshops";
+	"Web3 Afrika: Empowering 12,500+ African Web3 builders through free education, hackathons, and workshops";
 
 // Canonical outbound profiles — reused as schema.org `sameAs` links.
 export const ORG_SAME_AS = [

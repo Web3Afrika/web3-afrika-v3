@@ -14,7 +14,7 @@ const HomeStats = () => {
 				<p className="text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-lg">
 					Founded in April 2022 as a Developer DAO spin-off, Web3 Afrika is one
 					of Africa&apos;s largest and most active non-profit Web3 builder
-					communities—uniting 12,500+ members, 2,100+ African developers, and
+					communities, uniting 12,500+ members, 2,100+ African developers, and
 					22+ global ecosystem partners through free hackathons, workshops,
 					bounties, and mentorship.
 				</p>

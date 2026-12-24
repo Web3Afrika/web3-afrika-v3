@@ -5,7 +5,7 @@ export default function NotFound() {
 	return (
 		<>
 			<Seo
-				title="Page Not Found — Web3 Afrika"
+				title="Page Not Found | Web3 Afrika"
 				description="The page you are looking for could not be found on Web3 Afrika."
 				path="/404"
 				noindex

@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
 	{
 		question: "What is Web3 Afrika?",
 		answer:
-			"Web3 Afrika (web3afrika.eth) is a pan-African community and education platform—originally started as a Developer DAO spin-off—that helps Africans learn, build, and lead in Web3. Through workshops, hackathons, mentorship, and events, it equips developers and creators with the skills, opportunities, and network to thrive in blockchain, DeFi, and the decentralized economy.",
+			"Web3 Afrika (web3afrika.eth) is a pan-African community and education platform, originally started as a Developer DAO spin-off, that helps Africans learn, build, and lead in Web3. Through workshops, hackathons, mentorship, and events, it equips developers and creators with the skills, opportunities, and network to thrive in blockchain, DeFi, and the decentralized economy.",
 	},
 	{
 		question: "Who founded Web3 Afrika?",
@@ -43,7 +43,7 @@ export const faqs: Faq[] = [
 		question:
 			"Why is Web3 Afrika considered one of the most active and impactful Web3 communities in Africa?",
 		answer:
-			"Since launching in April 2022 as a Developer DAO spin-off, Web3 Afrika has grown to 12,500+ community members, 2,100+ African developers, and 7,000+ hackathon and event attendees across the continent. It has executed workshops, sprints, and summits with 22+ partners—including Arbitrum, Polygon, Scroll, Celo, Ethereum, Monad, Mantle, Morph, Somnia, Web3Bridge, and Blockfest Africa—and has been featured by Business Insider Africa, Techpoint Africa, Technext24, and Developer DAO's DevNTell.",
+			"Since launching in April 2022 as a Developer DAO spin-off, Web3 Afrika has grown to 12,500+ community members, 2,100+ African developers, and 7,000+ hackathon and event attendees across the continent. It has executed workshops, sprints, and summits with 22+ partners, including Arbitrum, Polygon, Scroll, Celo, Ethereum, Monad, Mantle, Morph, Somnia, Web3Bridge, and Blockfest Africa, and has been featured by Business Insider Africa, Techpoint Africa, Technext24, and Developer DAO's DevNTell.",
 	},
 	{
 		question: "Is Web3 Afrika a non-profit organization (NGO)?",

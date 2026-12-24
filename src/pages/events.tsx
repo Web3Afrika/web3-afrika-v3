@@ -15,7 +15,7 @@ import {
 } from "../lib/schema";
 import { DISCORD_URL } from "../lib/site";
 
-const EVENTS_TITLE = "Web3 Afrika Events — Hackathons, Workshops & X Spaces";
+const EVENTS_TITLE = "Web3 Afrika Events | Hackathons, Workshops & X Spaces";
 const EVENTS_DESCRIPTION =
 	"Join Web3 Afrika X Spaces, hackathons, developer sprints (Mantle, Monad, Arbitrum, Scroll), and free workshops in Africa.";
 
@@ -125,7 +125,7 @@ export default function Events() {
 										<div className="size-48 rounded-sm md:size-72 lg:size-[375px]">
 											<img
 												src={img.src}
-												alt={`${eventItem.title} — photo ${img.id}`}
+												alt={`${eventItem.title} photo ${img.id}`}
 												loading="lazy"
 												decoding="async"
 												className="h-full w-full rounded-lg object-cover"

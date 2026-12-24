@@ -58,8 +58,8 @@ const AboutOverview = () => {
 						className="h-full w-full object-cover object-center"
 					/>
 					<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-5 py-4 text-xs font-medium text-white md:px-6 md:text-sm">
-						Build Afrika — Hundreds of African developers, founders, and
-						creators building together in Lagos
+						Build Afrika: Hundreds of African developers, founders, and creators
+						building together in Lagos
 					</figcaption>
 				</figure>
 

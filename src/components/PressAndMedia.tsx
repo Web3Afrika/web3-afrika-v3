@@ -172,7 +172,7 @@ const PressAndMedia = ({
 						<p className="max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#C4C4C4]">
 							Originating as a Developer DAO spin-off (web3afrika.eth), Web3
 							Afrika keeps education, hackathons, and mentorship free and
-							accessible for African builders—supported by transparent on-chain
+							accessible for African builders, supported by transparent on-chain
 							donations and 22+ ecosystem partners.
 						</p>
 					</div>

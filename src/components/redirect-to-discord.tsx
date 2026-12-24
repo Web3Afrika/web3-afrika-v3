@@ -11,7 +11,7 @@ export const RedirectToDiscord = () => {
 	return (
 		<>
 			<Seo
-				title="Redirecting to Discord — Web3 Afrika"
+				title="Redirecting to Discord | Web3 Afrika"
 				description="Join the Web3 Afrika community on Discord."
 				path="/discord"
 				noindex
