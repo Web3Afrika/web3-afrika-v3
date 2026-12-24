@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigation } from "react-router-dom";
 import { navLinks } from "../constants";
 import { DISCORD_URL } from "../lib/site";
 import { cn } from "../util";
@@ -9,10 +9,21 @@ import { ThemeToggle } from "./ThemeToggle";
 import { ChevronRight2, CloseSquare, Logo, ModalTrigger } from "./icons";
 import { useTheme } from "./theme-context";
 
+function normalizePath(path: string): string {
+	if (path === "/") return "/";
+	return path.replace(/\/+$/, "") || "/";
+}
+
 const Navbar = () => {
 	const { darkMode } = useTheme();
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const location = useLocation();
+	const navigation = useNavigation();
+
+	// Reflect the clicked destination immediately if a transition is pending.
+	const activePath = normalizePath(
+		navigation.location?.pathname ?? location.pathname,
+	);
 
 	const modalOpenHandler = (state: boolean) => {
 		setIsModalOpen(state);
@@ -23,25 +34,33 @@ const Navbar = () => {
 			aria-label="Primary navigation"
 			className="container mx-auto flex w-11/12 items-center justify-between py-6 transition-colors duration-200"
 		>
-			<Link to="/" aria-label="Web3 Afrika home" className="flex items-center">
+			<Link
+				to="/"
+				aria-label="Web3 Afrika home"
+				className="flex items-center transition-transform duration-150 active:scale-95"
+			>
 				<Logo className="fill-black dark:fill-white" />
 			</Link>
 
-			<div className="hidden space-x-6 rounded-md bg-[#FAFAFA] px-4 py-2 dark:bg-[#111111] md:flex">
-				{navLinks.map(link => (
-					<Link
-						key={link.href}
-						to={link.href}
-						className={cn(
-							"text-sm transition duration-300",
-							location.pathname === link.href
-								? "text-[#222222] dark:text-white"
-								: "text-[#B8B8B8] hover:text-black dark:hover:text-white",
-						)}
-					>
-						{link.label}
-					</Link>
-				))}
+			<div className="hidden items-center gap-1 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-1.5 dark:border-[#1E1E1E] dark:bg-[#111111] md:flex">
+				{navLinks.map(link => {
+					const isActive = activePath === normalizePath(link.href);
+					return (
+						<Link
+							key={link.href}
+							to={link.href}
+							aria-current={isActive ? "page" : undefined}
+							className={cn(
+								"rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all duration-150 active:scale-95",
+								isActive
+									? "bg-white text-[#1F1F1F] shadow-sm dark:bg-[#222222] dark:text-white"
+									: "text-[#666666] hover:bg-black/5 hover:text-[#1F1F1F] active:bg-[#0C6E5F]/15 dark:text-[#A8A8A8] dark:hover:bg-white/10 dark:hover:text-white",
+							)}
+						>
+							{link.label}
+						</Link>
+					);
+				})}
 			</div>
 
 			<div className="hidden items-center md:flex">
@@ -57,12 +76,13 @@ const Navbar = () => {
 				aria-label="Open navigation menu"
 				aria-expanded={isModalOpen}
 				onClick={() => modalOpenHandler(true)}
-				className="cursor-pointer md:hidden"
+				className="cursor-pointer rounded-lg p-1.5 transition-transform duration-150 active:scale-90 md:hidden"
 			>
 				<ModalTrigger stroke={darkMode ? "#FFFFFF" : "#000000"} />
 			</button>
 			{isModalOpen && (
 				<Modal
+					activePath={activePath}
 					className="bg-opacity-50"
 					modalOpenHandler={() => modalOpenHandler(false)}
 				/>
@@ -72,14 +92,14 @@ const Navbar = () => {
 };
 
 const Modal = ({
+	activePath,
 	className,
 	modalOpenHandler,
 }: {
+	activePath: string;
 	className?: string;
 	modalOpenHandler?: () => void;
 }) => {
-	const location = useLocation();
-
 	return (
 		<div
 			role="dialog"
@@ -104,7 +124,7 @@ const Modal = ({
 							type="button"
 							aria-label="Close navigation menu"
 							onClick={modalOpenHandler}
-							className="cursor-pointer"
+							className="cursor-pointer transition-transform duration-150 active:scale-90"
 						>
 							<CloseSquare />
 						</button>
@@ -115,39 +135,44 @@ const Modal = ({
 					target="_blank"
 					rel="noopener noreferrer"
 					onClick={modalOpenHandler}
-					className="my-6 block w-full rounded-full bg-[#0C6E5F] py-2.5 text-center text-white"
+					className="my-6 block w-full rounded-full bg-[#0C6E5F] py-2.5 text-center font-medium text-white transition-transform duration-150 active:scale-[0.98]"
 				>
 					Join Us
 				</a>
 				<div className="flex flex-col items-center">
-					{navLinks.map((link, index) => (
-						<Link
-							key={link.href}
-							to={link.href}
-							onClick={modalOpenHandler}
-							className={cn(
-								"flex w-full items-center justify-between border-b border-[#F2F2F2] py-4 text-center text-base dark:border-gray-700",
-								index === 0 && "border-t",
-							)}
-						>
-							<span
+					{navLinks.map((link, index) => {
+						const isActive = activePath === normalizePath(link.href);
+						return (
+							<Link
+								key={link.href}
+								to={link.href}
+								aria-current={isActive ? "page" : undefined}
+								onClick={modalOpenHandler}
 								className={cn(
-									location.pathname === link.href
-										? "text-[#222222] dark:text-white"
-										: "text-[#B8B8B8]",
+									"flex w-full items-center justify-between border-b border-[#F2F2F2] px-3 py-4 text-center text-base transition-all duration-150 active:scale-[0.99] active:bg-[#0C6E5F]/10 dark:border-gray-800",
+									index === 0 && "border-t",
+									isActive && "rounded-lg bg-[#0C6E5F]/10 dark:bg-[#4FD1B5]/10",
 								)}
 							>
-								{link.label}
-							</span>
-							<ChevronRight2
-								className={cn(
-									location.pathname === link.href
-										? "stroke-[#222222] dark:stroke-white"
-										: "stroke-[#B8B8B8]",
-								)}
-							/>
-						</Link>
-					))}
+								<span
+									className={cn(
+										isActive
+											? "font-semibold text-[#0C6E5F] dark:text-[#4FD1B5]"
+											: "text-[#525252] dark:text-[#BDBDBD]",
+									)}
+								>
+									{link.label}
+								</span>
+								<ChevronRight2
+									className={cn(
+										isActive
+											? "stroke-[#0C6E5F] dark:stroke-[#4FD1B5]"
+											: "stroke-[#B8B8B8]",
+									)}
+								/>
+							</Link>
+						);
+					})}
 				</div>
 				<div className="mt-6 flex items-center justify-between gap-4">
 					<DonateButton isText />

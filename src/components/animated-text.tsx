@@ -16,13 +16,14 @@ type AnimatedTextProps = {
 const defaultAnimations = {
 	hidden: {
 		opacity: 0,
-		y: 20,
+		y: 12,
 	},
 	visible: {
 		opacity: 1,
 		y: 0,
 		transition: {
-			// duration: 0.1,
+			duration: 0.22,
+			ease: "easeOut",
 		},
 	},
 };
@@ -31,14 +32,14 @@ export const AnimatedText = ({
 	text,
 	el: Wrapper = "p",
 	className,
-	once,
+	once = true,
 	repeatDelay,
 	animation = defaultAnimations,
 }: AnimatedTextProps) => {
 	const controls = useAnimation();
 	const textArray = Array.isArray(text) ? text : [text];
 	const ref = useRef(null);
-	const isInView = useInView(ref, { amount: 0.5, once });
+	const isInView = useInView(ref, { amount: "some", once });
 
 	useEffect(() => {
 		let timeout: NodeJS.Timeout;
@@ -69,7 +70,7 @@ export const AnimatedText = ({
 				initial="hidden"
 				animate={controls}
 				variants={{
-					visible: { transition: { staggerChildren: 0.1 } },
+					visible: { transition: { staggerChildren: 0.035 } },
 					hidden: {},
 				}}
 				aria-hidden
@@ -77,18 +78,13 @@ export const AnimatedText = ({
 				{textArray.map((line, lineIndex) => (
 					<span className="block" key={`${line}-${lineIndex}`}>
 						{line.split(" ").map((word, wordIndex) => (
-							<span className="inline-block" key={`${word}-${wordIndex}`}>
-								{word.split(" ").map((char, charIndex) => (
-									<motion.span
-										key={`${char}-${charIndex}`}
-										className="inline-block"
-										variants={animation}
-									>
-										{char}
-									</motion.span>
-								))}
-								<span className="inline-block">&nbsp;</span>
-							</span>
+							<motion.span
+								className="inline-block"
+								key={`${word}-${wordIndex}`}
+								variants={animation}
+							>
+								{word}&nbsp;
+							</motion.span>
 						))}
 					</span>
 				))}
