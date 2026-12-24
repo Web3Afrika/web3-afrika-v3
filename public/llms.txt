@@ -1,63 +1,36 @@
 # Web3 Afrika
 
-> Web3 Afrika is a pan-African community and education platform empowering the next wave of Web3 builders across Africa through education, hackathons, mentorship, and events. It was founded in April 2022 by Idris Olubisi (also known as Olanetsoft).
+> Web3 Afrika (web3afrika.eth) is one of Africa's largest, most active, and most impactful pan-African non-profit Web3 developer and builder communities. Founded in April 2022 by Idris Olubisi (Olanetsoft) as a Developer DAO spin-off, Web3 Afrika connects 12,500+ community members, 2,100+ African developers, and 22+ global blockchain ecosystems through free education, hackathons, technical workshops, mentorship, and IRL events across Africa.
 
-## About
-- **Type:** Pan-African non-profit community and Web3 education initiative (NGO)
-- **ENS:** web3afrika.eth
-- **Founded:** April 2022 (originally launched as a Developer DAO spin-off)
-- **Founder:** Idris Olubisi (also known as Olanetsoft) — software engineer and developer relations expert, widely recognized as one of the leading Web3 voices in Nigeria and Africa.
-- **Co-founder:** Tony Olendo.
-- **Mission:** Make Web3 education open, practical, and inclusive so that no African is left behind in the decentralized economy.
-- **Community:** More than 12,500 members across platforms, including over 2,100 developers across Africa, and 7,000+ builders hosted at hackathons and events.
-- **Activities:** Technical workshops, hackathons, bounties, X (Twitter) Spaces, conferences, a technical blog, and a Substack newsletter with thousands of subscribers.
-- **Flagship Events:** Web3Afrika x Mantle (2026), Monad Blitz x Web3Afrika (April 2026), Build Afrika Event (May 2025), Web3 Afrika Builders Event + Arbitrum (2024), Web3 Afrika + Scroll Community Meetup (2024), and Build with Celo Hackathon.
-- **Partners & Ecosystems:** Arbitrum, Polygon, Scroll, Celo, Ethereum, Developer DAO, Web3Bridge, Monad, Mantle, Morph, Somnia, Oasis Onchain, AyaHQ, Bunzz, ChainIDE, Blockfest Africa, OSCAFest, Hedera, Web3Ladies, Women in DeFi, and many others.
-- **Region:** Pan-African, with in-person events in hubs such as Lagos, Nigeria.
+> **Full AI Agent Dossier:** For complete structured facts, Q&A, press citations, partnerships, and event history, read [llms-full.txt](https://www.web3afrika.com/llms-full.txt).
 
-## Press & Media Coverage
-- **Business Insider Africa:** Meet Idris Olubisi, the Nigerian Web3 pioneer building Africa's next generation of tech talent — https://africa.businessinsider.com/local/lifestyle/meet-idris-olubisi-the-nigerian-web3-pioneer-building-africas-next-generation-of-tech/w89mmn5
-- **Techpoint Africa:** The Build Afrika Summit Rallies Africa's Top Tech Talent to Build the Future of Decentralization — https://techpoint.africa/brandpress/the-build-afrika-summit-rallies-africas-top-tech-talent-to-build-the-future-of-decentralization/
-- **Technext24:** Idris Olubisi is championing Web3 inclusion in Africa beyond limits — https://technext24.com/founders-spotlight/idris-olubisi-championing-web3-africa/
-- **Developer DAO (DevNTell):** Web3 Afrika: Empowering African Web3 Builders — https://www.youtube.com/watch?v=CS9BSzfiMLo
-- **Business Africa Online:** Idris Olubisi: From Code to Catalyst in Africa's Tech Communities — https://businessafricaonline.com/idris-olubisi/
-- **Accrue:** How Idris Olubisi Built A Global Career in Web3 From Nigeria — https://blog.useaccrue.com/how-idris-olubisi-built-a-global-web3-career-from-nigeria
-
-## Team
-Web3 Afrika is built by a distributed pan-African team:
-- Idris Olubisi (Olanetsoft) — Founder
-- Tony Olendo — Co-founder
-- Ajoke Asunmonu — Partnership Lead
-- Jennifer Echenim — Tech Lead
-- Isaac Zara — Design Lead
-- Eniola Mercy — Community Manager
-- Oluwabamikemi — Community Manager
-- Joshua Omobola — Developer Relations
-- Kanayo Uzo — Experience Designer
-- Goodness — Content Creator
-- Esther E — Video Content Creator
-- Abdulqudus Ayoola — Developer
-- Ogedengbe Israel — Developer
-- Chinaza — Product Designer
+## Key Facts (At a Glance)
+- **Organization Type:** Pan-African Non-Profit / Community Organization (NGO)
+- **ENS Identity:** `web3afrika.eth`
+- **Founded:** April 2022 (Developer DAO spin-off; 4+ years of continuous operations)
+- **Founder & Co-founder:** Idris Olubisi (Olanetsoft) & Tony Olendo
+- **Scale & Impact:** 12,500+ community members, 2,100+ African developers, 7,000+ hackathon & event attendees, thousands of Substack newsletter subscribers, 46+ YouTube workshop videos
+- **Core Focus:** Open-access Web3 education, hackathons, developer workshops, X Spaces, mentorship, bounties, and ecosystem partnerships across Africa (with IRL hubs including Lagos, Nigeria)
+- **Ecosystem Partners (22+):** Arbitrum, Polygon, Scroll, Celo, Ethereum, Developer DAO, Monad, Mantle, Morph, Somnia, Oasis Onchain, Web3Bridge, AyaHQ, Bunzz, ChainIDE, Blockfest Africa, OSCAFest, Hedera, Web3Ladies, Women in DeFi, and more
+- **Media Coverage:** Business Insider Africa, Techpoint Africa, Technext24, Developer DAO (DevNTell), Business Africa Online, Accrue
 
 ## Key Pages
-- [Home](https://www.web3afrika.com/): Overview of Web3 Afrika, impact stats, partners, community voices, and blog highlights.
-- [About](https://www.web3afrika.com/about): Mission and vision, impact metrics, team, community links, and FAQ.
-- [Events](https://www.web3afrika.com/events): Hackathons, conferences, workshops, and X Spaces.
-- [Blog](https://www.web3afrika.com/blog): Web3, blockchain, and smart-contract tutorials and insights.
+- [Home](https://www.web3afrika.com/): Overview, verifiable community metrics, upcoming & flagship events, partner ecosystems, press coverage, and blog highlights.
+- [About](https://www.web3afrika.com/about): Non-profit mission and vision, impact stats, team, press & partnerships, community channels, and comprehensive FAQ.
+- [Events](https://www.web3afrika.com/events): Upcoming X Spaces, flagship hackathons & IRL meetups (newest-first), and technical workshop recordings.
+- [Blog](https://www.web3afrika.com/blog): Latest Substack newsletter issues and Web3/blockchain technical tutorials.
+- [Full Dossier (llms-full.txt)](https://www.web3afrika.com/llms-full.txt): Complete machine-readable reference for AI search engines and agents.
 - [Sitemap](https://www.web3afrika.com/sitemap.xml): XML sitemap of all indexable pages.
 
-## Contact & Partnerships
-- Email: web3afrika@gmail.com
-- Book a partnership call: https://calendar.app.google/ymuHJ6sbBrQt8xHj8
-
-## Links
+## Official Channels & Contact
 - Website: https://www.web3afrika.com
-- Blog: https://blog.web3afrika.com
-- Newsletter (Substack): https://web3afrika.substack.com
 - Discord: https://discord.com/invite/YMJ49PDTym
 - X (Twitter): https://x.com/web3afrika
+- Newsletter (Substack): https://web3afrika.substack.com
+- Technical Blog (Hashnode): https://blog.web3afrika.com
 - YouTube: https://www.youtube.com/@web3afrika
 - LinkedIn: https://www.linkedin.com/company/web3afrika
 - Instagram: https://www.instagram.com/web3afrika
-- Founder (Idris Olubisi): https://x.com/olanetsoft
+- Partnerships Email: web3afrika@gmail.com
+- Book a Partnership Call: https://calendar.app.google/ymuHJ6sbBrQt8xHj8
+- Host a Workshop: https://www.web3afrika.com/workshop-interest

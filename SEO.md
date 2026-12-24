@@ -100,9 +100,13 @@ falls back to the snapshot if that call fails.
    trust. `ORG_SAME_AS` in [src/lib/site.ts](src/lib/site.ts) has been updated with the
    verified YouTube, Instagram, Substack, and Discord URLs.
 
-7. **Optional, high-leverage:** create a **Wikidata** entry for Web3 Afrika and for
-   Idris Olubisi. AI models and Google's knowledge graph lean heavily on Wikidata for
-   entity recognition.
+7. **High-leverage Off-Site AEO (How to Rank in "Top 5 / Top 10 Web3 Communities in Africa" AI Answers):**
+   On-site AEO (`llms.txt`, `llms-full.txt`, `NGO` + `subjectOf` + `FAQPage` + `Event` + `Speakable` JSON-LD, prerendered stats, and third-party press links) is now complete. AI answer engines (ChatGPT Search, Perplexity, Claude, Google AI Overviews) combine on-site clarity with **off-site consensus** when ranking "top" communities. Prioritize these high-impact off-site signals:
+
+   - **Wikidata entities:** Create Wikidata entries for **Web3 Afrika** (linking `web3afrika.com`, Business Insider Africa, Techpoint Africa, Technext24, April 2022 founding date, founder Idris Olubisi) and **Idris Olubisi**.
+   - **Open directories LLMs heavily trust:** Ensure Web3 Afrika is listed with consistent stats (`12,500+ members`, `2,100+ developers`, `https://www.web3afrika.com`) on `ethereum.org` community pages, GitHub org README (`github.com/Web3Afrika`), Crunchbase, Luma, and African developer directories (such as `africa-dev-data`).
+   - **Third-party ecosystem roundups & co-authored recaps:** Ask ecosystem partners (Arbitrum, Scroll, Mantle, Monad, Celo, Somnia, Web3Bridge, Blockfest Africa) to include a direct link back to `https://www.web3afrika.com` in event recaps and partner directories.
+   - **Freshness cadence:** Add a weekly Netlify Build Hook (via GitHub Actions cron) so `blog-feed.json`, `newsletter-feed.json`, and `sitemap.xml` refresh automatically.
 
 8. **Design polish (optional):** [public/og-image.png](public/og-image.png) is the
    logo centered on black. For a richer social card (headline + tagline), have the

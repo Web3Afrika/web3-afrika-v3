@@ -8,18 +8,24 @@ import Seo from "../components/Seo";
 import Stats from "../components/Stats";
 import TeamSection from "../components/Team";
 import { faqs } from "../data/faqs";
-import { breadcrumbSchema, faqSchema } from "../lib/schema";
+import { breadcrumbSchema, faqSchema, webPageSchema } from "../lib/schema";
+
+const ABOUT_TITLE = "About Web3 Afrika — Pan-African Non-Profit Web3 Community";
+const ABOUT_DESCRIPTION =
+	"Meet the team behind Web3 Afrika (web3afrika.eth), founded in April 2022 by Idris Olubisi. Discover our non-profit mission, 12,500+ member impact, media coverage, and ecosystem partnerships across Africa.";
 
 export default function About() {
 	return (
 		<>
-			<Seo
-				title="About Web3 Afrika & Founder Idris Olubisi"
-				description="Meet the team behind Web3 Afrika, led by founder Idris Olubisi. Learn our mission to make Web3 education open, practical, and inclusive across Africa."
-				path="/about"
-			/>
+			<Seo title={ABOUT_TITLE} description={ABOUT_DESCRIPTION} path="/about" />
 			<JsonLd
 				data={[
+					webPageSchema({
+						type: "AboutPage",
+						title: ABOUT_TITLE,
+						description: ABOUT_DESCRIPTION,
+						path: "/about",
+					}),
 					faqSchema(faqs),
 					breadcrumbSchema([
 						{ name: "Home", path: "/" },

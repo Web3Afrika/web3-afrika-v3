@@ -7,7 +7,7 @@ export const TWITTER_HANDLE = "@web3afrika";
 export const LOCALE = "en_US";
 
 export const DEFAULT_DESCRIPTION =
-	"Web3 Afrika is a pan-African community empowering the next wave of Web3 builders through education, hackathons, mentorship, and events. Founded by Idris Olubisi.";
+	"Web3 Afrika (web3afrika.eth) is one of Africa's largest and most active non-profit Web3 developer communities—empowering 12,500+ builders through free education, hackathons, mentorship, and events. Founded in April 2022 by Idris Olubisi.";
 
 export const FOUNDING_DATE = "2022-04";
 export const CONTACT_EMAIL = "web3afrika@gmail.com";

@@ -47,13 +47,22 @@ export function organizationSchema() {
 				availableLanguage: "English",
 			},
 		],
-		areaServed: "Africa",
+		areaServed: {
+			"@type": "Continent",
+			name: "Africa",
+		},
 		knowsAbout: [
-			"Web3",
-			"Blockchain",
+			"Web3 in Africa",
+			"African Blockchain Developer Community",
+			"Web3 Education",
 			"Smart Contracts",
-			"Developer education",
-			"Hackathons",
+			"Solidity",
+			"Blockchain",
+			"DeFi",
+			"Layer 2 Scaling",
+			"Web3 Hackathons in Africa",
+			"Developer Relations",
+			"Open-Source Software",
 		],
 		sameAs: ORG_SAME_AS,
 		subjectOf: pressMentions.map(item => ({
@@ -111,6 +120,36 @@ export function founderSchema() {
 		worksFor: { "@id": ORG_ID },
 		knowsAbout: FOUNDER.knowsAbout,
 		sameAs: FOUNDER.sameAs,
+	};
+}
+
+export function webPageSchema({
+	type = "WebPage",
+	title,
+	description,
+	path,
+}: {
+	type?: "WebPage" | "AboutPage" | "CollectionPage";
+	title: string;
+	description: string;
+	path: string;
+}) {
+	const url = absoluteUrl(path);
+	return {
+		"@context": "https://schema.org",
+		"@type": type,
+		"@id": `${url}#webpage`,
+		url,
+		name: title,
+		description,
+		inLanguage: "en",
+		isPartOf: { "@id": WEBSITE_ID },
+		about: { "@id": ORG_ID },
+		mainEntity: { "@id": ORG_ID },
+		speakable: {
+			"@type": "SpeakableSpecification",
+			cssSelector: ["h1", "h2", "summary"],
+		},
 	};
 }
 
