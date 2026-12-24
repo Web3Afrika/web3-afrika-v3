@@ -5,9 +5,14 @@ import { FadeIn } from "../components/FadeIn";
 import { ArrowRight } from "../components/icons";
 import JsonLd from "../components/JsonLd";
 import Seo from "../components/Seo";
+import UpcomingEventBanner from "../components/UpcomingEventBanner";
 import { majorEventsList, upcomingEvents } from "../constants";
 import Layout from "../layout";
-import { breadcrumbSchema, eventsListSchema } from "../lib/schema";
+import {
+	breadcrumbSchema,
+	eventsListSchema,
+	upcomingEventSchema,
+} from "../lib/schema";
 import { DISCORD_URL } from "../lib/site";
 
 export default function Events() {
@@ -20,6 +25,7 @@ export default function Events() {
 			/>
 			<JsonLd
 				data={[
+					upcomingEventSchema(),
 					eventsListSchema(),
 					breadcrumbSchema([
 						{ name: "Home", path: "/" },
@@ -27,8 +33,8 @@ export default function Events() {
 					]),
 				]}
 			/>
-			<section className="container mx-auto mt-4 w-11/12 md:mt-24">
-				<div className="mb-8 space-y-6 text-start md:mb-12 md:px-5">
+			<section className="container mx-auto mt-6 w-11/12 md:mt-20">
+				<div className="mb-8 space-y-6 text-start md:mb-12">
 					<AnimatedText
 						el="h1"
 						text={["Building a Decentralized", "Future Together"]}
@@ -36,14 +42,16 @@ export default function Events() {
 						className="max-w-xs text-2xl font-semibold text-[#1F1F1F] dark:text-white md:max-w-3xl md:text-5xl"
 					/>
 
+					<UpcomingEventBanner variant="card" />
+
 					<div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0D0D0D] md:flex-row md:items-center">
 						<div className="space-y-1">
 							<p className="text-xs font-medium uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
-								Upcoming &amp; Ongoing Programs
+								Ongoing Programs &amp; Collaborations
 							</p>
 							<p className="max-w-2xl text-sm text-[#525252] dark:text-[#C4C4C4] md:text-base">
 								We run hackathons, technical workshops, X Spaces, and in-person
-								builder meetups across Africa. Join Discord for upcoming event
+								builder meetups across Africa. Join Discord for event
 								announcements or partner with us to host a workshop.
 							</p>
 						</div>
@@ -80,9 +88,14 @@ export default function Events() {
 						key={eventItem.id}
 						className="mb-14 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:mb-20 md:p-8"
 					>
-						<h3 className="mb-2 text-base font-semibold text-[#1F1F1F] dark:text-white md:text-3xl">
-							{eventItem.title}
-						</h3>
+						<div className="mb-2 flex flex-wrap items-center gap-3">
+							<h3 className="text-base font-semibold text-[#1F1F1F] dark:text-white md:text-3xl">
+								{eventItem.title}
+							</h3>
+							<span className="rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
+								{eventItem.date}
+							</span>
+						</div>
 						<p className="max-w-4xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-lg">
 							{eventItem.description}
 						</p>
