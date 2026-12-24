@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
 	{
 		question: "What does Web3 Afrika do?",
 		answer:
-			"Web3 Afrika runs technical workshops, hackathons, bounties, X (Twitter) Spaces, and community events; produces educational content and a blog; and connects African builders with global Web3 ecosystems, partners, and career opportunities.",
+			"Web3 Afrika runs technical workshops, hackathons, bounties, X (Twitter) Spaces, and community events; publishes a technical blog and a Substack newsletter read by thousands of subscribers; and connects African builders with global Web3 ecosystems, partners, and career opportunities.",
 	},
 	{
 		question: "How big is the Web3 Afrika community?",
@@ -42,6 +42,6 @@ export const faqs: Faq[] = [
 	{
 		question: "How can I join Web3 Afrika?",
 		answer:
-			"You can join the Web3 Afrika community on Discord and follow @web3afrika on X (Twitter) to access workshops, hackathons, Spaces, and events. Community participation and most educational content are free and open to everyone.",
+			"You can join the Web3 Afrika community on Discord, subscribe to the Web3 Afrika Newsletter on Substack, and follow @web3afrika on X (Twitter) to access workshops, hackathons, Spaces, and events. Community participation and most educational content are free and open to everyone.",
 	},
 ];

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { QuickLinks } from "../constants";
+import { NEWSLETTER_URL } from "../lib/site";
 import DonateSection from "./Donate";
 import { Logo } from "./icons";
 
@@ -40,7 +41,7 @@ const Footer = () => {
 		const trimmed = email.trim();
 		if (!trimmed) return;
 		window.open(
-			`https://web3afrika.substack.com/subscribe?&email=${encodeURIComponent(trimmed)}`,
+			`${NEWSLETTER_URL}/subscribe?&email=${encodeURIComponent(trimmed)}`,
 			"_blank",
 			"noopener,noreferrer",
 		);
@@ -87,28 +88,40 @@ const Footer = () => {
 								diaspora.
 							</p>
 
-							<form
-								onSubmit={handleSubscribe}
-								className="relative w-full max-w-md"
-							>
-								<div className="relative">
-									<input
-										type="email"
-										aria-label="Email address for newsletter subscription"
-										value={email}
-										onChange={e => setEmail(e.target.value)}
-										placeholder="Enter your email"
-										className="w-full rounded-lg border border-[#DCDCDC] bg-white px-4 py-3.5 pr-[112px] text-sm text-[#1F1F1F] placeholder:text-[#757575] focus:border-[#0C6E5F] focus:outline-none focus:ring-1 focus:ring-[#0C6E5F] dark:border-[#272727] dark:bg-[#0A0A0A] dark:text-white dark:placeholder:text-[#9E9E9E] dark:focus:border-[#4FD1B5] dark:focus:ring-[#4FD1B5]"
-										required
-									/>
-									<button
-										type="submit"
-										className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#0C6E5F] px-4 py-2 text-sm font-medium text-white transition duration-300 hover:bg-[#0A5A4E]"
+							<div className="w-full max-w-md space-y-2.5">
+								<div className="flex items-center justify-between gap-2 text-xs font-medium">
+									<span className="text-[#1F1F1F] dark:text-white">
+										Web3 Afrika Newsletter
+									</span>
+									<a
+										href={NEWSLETTER_URL}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="text-[#0C6E5F] hover:underline dark:text-[#4FD1B5]"
 									>
-										Subscribe
-									</button>
+										Read past issues &rarr;
+									</a>
 								</div>
-							</form>
+								<form onSubmit={handleSubscribe} className="relative w-full">
+									<div className="relative">
+										<input
+											type="email"
+											aria-label="Email address for newsletter subscription"
+											value={email}
+											onChange={e => setEmail(e.target.value)}
+											placeholder="Enter your email"
+											className="w-full rounded-lg border border-[#DCDCDC] bg-white px-4 py-3.5 pr-[112px] text-sm text-[#1F1F1F] placeholder:text-[#757575] focus:border-[#0C6E5F] focus:outline-none focus:ring-1 focus:ring-[#0C6E5F] dark:border-[#272727] dark:bg-[#0A0A0A] dark:text-white dark:placeholder:text-[#9E9E9E] dark:focus:border-[#4FD1B5] dark:focus:ring-[#4FD1B5]"
+											required
+										/>
+										<button
+											type="submit"
+											className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#0C6E5F] px-4 py-2 text-sm font-medium text-white transition duration-300 hover:bg-[#0A5A4E]"
+										>
+											Subscribe
+										</button>
+									</div>
+								</form>
+							</div>
 						</div>
 
 						<div className="grid grid-cols-2 gap-8 md:col-span-3 md:flex md:justify-between lg:col-span-2">
@@ -116,9 +129,7 @@ const Footer = () => {
 								<h4 className="font-semibold text-[#1F1F1F] dark:text-white">
 									Quick Links
 								</h4>
-								<ul className="space-y-3">
-									{QuickLinks.slice(0, 4).map(renderLinkUrl)}
-								</ul>
+								<ul className="space-y-3">{QuickLinks.map(renderLinkUrl)}</ul>
 							</div>
 							<div className="space-y-4">
 								<h4 className="font-semibold text-[#1F1F1F] dark:text-white">
