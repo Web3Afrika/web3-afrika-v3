@@ -5,13 +5,13 @@ import StatData from "./stat-data";
 
 const HomeStats = () => {
 	return (
-		<section className="container mx-auto w-11/12 py-14 md:py-20">
-			<FadeIn className="mb-12 max-w-4xl text-start">
-				<h2 className="mb-4 text-2xl font-medium text-[#1F1F1F] dark:text-white md:text-3xl">
+		<section className="container mx-auto w-11/12 py-10 md:py-20">
+			<FadeIn className="mb-10 max-w-4xl text-start md:mb-12">
+				<h2 className="mb-4 text-balance text-2xl font-medium leading-snug text-[#1F1F1F] dark:text-white md:text-3xl">
 					Web3 Afrika empowers Africans to lead in Web3 through education,
 					opportunities, and community.
 				</h2>
-				<p className="text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-lg">
+				<p className="text-sm leading-relaxed text-[#525252] dark:text-[#C4C4C4] sm:text-base md:text-lg">
 					Founded in April 2022 as a Developer DAO spin-off, Web3 Afrika is one
 					of Africa&apos;s largest and most active non-profit Web3 builder
 					communities, uniting 12,500+ members, 2,100+ African developers, and

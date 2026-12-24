@@ -1,5 +1,5 @@
-import { motion, useAnimation, useInView, Variant } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { motion, useReducedMotion, Variant } from "framer-motion";
+import { cn } from "../util";
 
 type AnimatedTextProps = {
 	text: string | string[];
@@ -13,81 +13,53 @@ type AnimatedTextProps = {
 	};
 };
 
-const defaultAnimations = {
-	hidden: {
-		opacity: 0,
-		y: 12,
-	},
-	visible: {
-		opacity: 1,
-		y: 0,
-		transition: {
-			duration: 0.22,
-			ease: "easeOut",
-		},
-	},
-};
-
+/**
+ * Clean, responsive heading wrapper.
+ * - Renders `<h1>` immediately visible (zero opacity-0 flash, optimal LCP).
+ * - Uses `inline md:block` for multi-line arrays so mobile text wraps naturally
+ *   without awkward orphan words while desktop preserves editorial line breaks.
+ * - Animates secondary headings as a single fast unit instead of word-by-word
+ *   stagger so mobile scroll never shows half-dim text.
+ */
 export const AnimatedText = ({
 	text,
 	el: Wrapper = "p",
 	className,
 	once = true,
-	repeatDelay,
-	animation = defaultAnimations,
 }: AnimatedTextProps) => {
-	const controls = useAnimation();
+	const shouldReduceMotion = useReducedMotion();
 	const textArray = Array.isArray(text) ? text : [text];
-	const ref = useRef(null);
-	const isInView = useInView(ref, { amount: "some", once });
+	const isHeroHeading = Wrapper === "h1";
 
-	useEffect(() => {
-		let timeout: NodeJS.Timeout;
-		const show = () => {
-			controls.start("visible");
-			if (repeatDelay) {
-				timeout = setTimeout(async () => {
-					await controls.start("hidden");
-					controls.start("visible");
-				}, repeatDelay);
-			}
-		};
+	const content = textArray.map((line, lineIndex) => (
+		<span
+			key={`${line}-${lineIndex}`}
+			className={cn(
+				"inline md:block",
+				lineIndex < textArray.length - 1 &&
+					"after:content-['_'] md:after:content-none",
+			)}
+		>
+			{line}
+		</span>
+	));
 
-		if (isInView) {
-			show();
-		} else {
-			controls.start("hidden");
-		}
-
-		return () => clearTimeout(timeout);
-	}, [controls, isInView, repeatDelay]);
+	if (isHeroHeading || shouldReduceMotion) {
+		return (
+			<Wrapper className={cn("text-balance", className)}>{content}</Wrapper>
+		);
+	}
 
 	return (
-		<Wrapper className={className}>
-			<span className="sr-only">{textArray.join(" ")}</span>
+		<Wrapper className={cn("text-balance", className)}>
 			<motion.span
-				ref={ref}
-				initial="hidden"
-				animate={controls}
-				variants={{
-					visible: { transition: { staggerChildren: 0.035 } },
-					hidden: {},
-				}}
-				aria-hidden
+				className="block"
+				initial={{ opacity: 0, y: 10 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once, amount: "some" }}
+				transition={{ duration: 0.22, ease: "easeOut" }}
 			>
-				{textArray.map((line, lineIndex) => (
-					<span className="block" key={`${line}-${lineIndex}`}>
-						{line.split(" ").map((word, wordIndex) => (
-							<motion.span
-								className="inline-block"
-								key={`${word}-${wordIndex}`}
-								variants={animation}
-							>
-								{word}&nbsp;
-							</motion.span>
-						))}
-					</span>
-				))}
+				{content}
 			</motion.span>
 		</Wrapper>
 	);

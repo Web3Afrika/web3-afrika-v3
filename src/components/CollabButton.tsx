@@ -66,7 +66,7 @@ const CollabModal = ({ onClose }: { onClose: () => void }) => {
 				onClick={onClose}
 				aria-hidden="true"
 			/>
-			<div className="relative top-20 z-50 mx-auto w-11/12 max-w-2xl space-y-6 overflow-hidden rounded-2xl border border-[#ECECEC] bg-white p-6 shadow-xl dark:border-[#222222] dark:bg-[#121212] md:p-8">
+			<div className="relative top-12 z-50 mx-auto max-h-[85vh] w-11/12 max-w-2xl space-y-6 overflow-y-auto rounded-2xl border border-[#ECECEC] bg-white p-5 shadow-xl dark:border-[#222222] dark:bg-[#121212] sm:top-20 md:p-8">
 				<div className="flex items-center justify-between">
 					<Logo className="fill-black dark:fill-white" />
 					<button
@@ -155,6 +155,16 @@ const CollabModal = ({ onClose }: { onClose: () => void }) => {
 							<span>Copy</span>
 						</button>
 					</div>
+				</div>
+
+				<div className="flex justify-end pt-1">
+					<button
+						type="button"
+						onClick={onClose}
+						className="w-full rounded-full border border-[#DCDCDC] px-5 py-2 text-sm font-medium text-[#525252] transition-colors hover:border-[#1F1F1F] hover:text-[#1F1F1F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-white dark:hover:text-white sm:w-auto"
+					>
+						Cancel
+					</button>
 				</div>
 			</div>
 		</div>

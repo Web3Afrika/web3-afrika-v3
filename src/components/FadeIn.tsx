@@ -8,7 +8,6 @@ const FadeInStaggerContext = createContext(false);
 const viewport = {
 	once: true,
 	amount: "some" as const,
-	margin: "0px 0px -40px",
 };
 
 export function FadeIn(
@@ -20,10 +19,10 @@ export function FadeIn(
 	return (
 		<motion.div
 			variants={{
-				hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
+				hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 10 },
 				visible: { opacity: 1, y: 0 },
 			}}
-			transition={{ duration: 0.28, ease: "easeOut" }}
+			transition={{ duration: 0.22, ease: "easeOut" }}
 			{...(isInStaggerGroup
 				? {}
 				: {
@@ -46,7 +45,7 @@ export function FadeInStagger({
 				initial="hidden"
 				whileInView="visible"
 				viewport={viewport}
-				transition={{ staggerChildren: faster ? 0.12 : 0.2 }}
+				transition={{ staggerChildren: faster ? 0.03 : 0.045 }}
 				{...props}
 			/>
 		</FadeInStaggerContext.Provider>
