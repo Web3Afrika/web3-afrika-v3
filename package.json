@@ -6,7 +6,8 @@
 	"scripts": {
 		"dev": "vite-react-ssg dev --host",
 		"build": "tsc -b && vite-react-ssg build && node scripts/postbuild-head.mjs",
-		"prebuild": "node scripts/fetch-blog-feed.mjs && node scripts/fetch-newsletter-feed.mjs && node scripts/generate-sitemap.mjs",
+		"prebuild": "node scripts/fetch-blog-feed.mjs && node scripts/fetch-newsletter-feed.mjs && node scripts/fetch-news-feed.mjs && node scripts/fetch-youtube-feed.mjs && node scripts/generate-sitemap.mjs",
+		"generate:og": "node scripts/generate-og-cards.mjs",
 		"lint": "eslint .",
 		"preview": "vite preview --outDir dist",
 		"format": "prettier --write .",

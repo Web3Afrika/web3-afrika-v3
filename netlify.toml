@@ -34,3 +34,9 @@
 
 	[headers.values]
 		Cache-Control = "public, max-age=86400"
+
+[[headers]]
+	for = "/og/*"
+
+	[headers.values]
+		Cache-Control = "public, max-age=86400"

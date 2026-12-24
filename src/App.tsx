@@ -10,7 +10,9 @@ import About from "./pages/about";
 import Blog from "./pages/blog";
 import Events from "./pages/events";
 import Home from "./pages/home";
+import News from "./pages/news";
 import NotFound from "./pages/not-found";
+import Videos from "./pages/videos";
 
 // Root route keeps ThemeProvider, site-wide JSON-LD, and ScrollToTop mounted.
 // Standard site pages share a persistent <Layout> (Navbar + Footer) so menu
@@ -40,8 +42,10 @@ export const routes: RouteRecord[] = [
 				children: [
 					{ index: true, Component: Home },
 					{ path: "about", Component: About },
-					{ path: "blog", Component: Blog },
 					{ path: "events", Component: Events },
+					{ path: "videos", Component: Videos },
+					{ path: "news", Component: News },
+					{ path: "blog", Component: Blog },
 					{ path: "404", Component: NotFound },
 					{ path: "*", Component: NotFound },
 				],

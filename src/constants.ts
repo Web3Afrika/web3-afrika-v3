@@ -81,40 +81,69 @@ import MantleImage7 from "./assets/events/WEB3AfrikaXMantle-7.jpg";
 import MantleImage8 from "./assets/events/WEB3AfrikaXMantle-8.jpg";
 import MantleImage9 from "./assets/events/WEB3AfrikaXMantle-9.jpg";
 
+import AfricaGuild from "./assets/partners/africa-guild.jpg";
 import Akindo from "./assets/partners/akindo.svg";
 import Arbitrum from "./assets/partners/arbitrum.svg";
 import AYA from "./assets/partners/aya.svg";
+import BlockchainLasu from "./assets/partners/blockchain-lasu.jpg";
+import BlockchainUnn from "./assets/partners/blockchain-unn.jpg";
+import BlockfestAfrica from "./assets/partners/blockfest-africa.png";
 import Bunzz from "./assets/partners/Bunzz.png";
 import Celo from "./assets/partners/celo.png";
 import ChainIDE from "./assets/partners/Chain-IDE.jpg";
 import CmFest from "./assets/partners/cmfest.svg";
 import D_D from "./assets/partners/d_d.svg";
+import EthereumNigeria from "./assets/partners/ethereum-nigeria.jpg";
 import Ethereum from "./assets/partners/ethereum.svg";
 import ETHitopia from "./assets/partners/ETHitopia.png";
 import Felbeth from "./assets/partners/Felbeth.png";
+import Gida from "./assets/partners/gida.jpg";
+import Hedera from "./assets/partners/hedera.png";
+import Kaia from "./assets/partners/kaia.png";
 import LagosBlockchainWeek from "./assets/partners/Lagos-Blockchain-Week.png";
+import Mantle from "./assets/partners/mantle.png";
+import Monad from "./assets/partners/monad.png";
 import MorphLayer from "./assets/partners/MorphLayer.jpg";
+import NirvanaAcademy from "./assets/partners/nirvana-academy.png";
 import Oasis from "./assets/partners/oasis.png";
+import Osca from "./assets/partners/osca.jpg";
 import Polygon from "./assets/partners/polygon.svg";
 import Scroll from "./assets/partners/scroll.svg";
+import SheCodeAfrica from "./assets/partners/she-code-africa.jpeg";
+import Somnia from "./assets/partners/somnia.svg";
+import Tcn from "./assets/partners/tcn.jpg";
 import TheMu from "./assets/partners/themu.svg";
 import Web3Bridge from "./assets/partners/web3-bridge.svg";
 import Web3Global from "./assets/partners/web3-global.png";
+import Web3Unilag from "./assets/partners/web3-unilag.jpg";
 import Web3Ladies from "./assets/partners/Web3Ladies.svg";
 import Web3LagosConference from "./assets/partners/Web3LagosConference.jpg";
 import WomenInDefi from "./assets/partners/wid.png";
 
+export interface PartnerItem {
+	id: number;
+	name: string;
+	logo: string;
+	url: string;
+	category: "ecosystem" | "community";
+	darkBg?: boolean;
+}
+
 export const navLinks = [
 	{ href: "/", label: "Home" },
 	{ href: "/about", label: "About Us" },
-	{ href: "/blog", label: "Blog" },
 	{ href: "/events", label: "Events" },
+	{ href: "/videos", label: "Videos" },
+	{ href: "/news", label: "News" },
+	{ href: "/blog", label: "Blog" },
 ];
 
 export const QuickLinks = [
 	{ label: "About Us", href: "/about" },
-	{ label: "Blog", href: "/blog" },
 	{ label: "Events", href: "/events" },
+	{ label: "Videos", href: "/videos" },
+	{ label: "News", href: "/news" },
+	{ label: "Blog", href: "/blog" },
 	{
 		label: "Newsletter",
 		href: "https://web3afrika.substack.com",
@@ -594,88 +623,277 @@ export const majorEventsList = [
 	},
 ];
 
-export const partners = [
-	{ id: 1, name: "Developer DAO", logo: D_D, url: "https://developerdao.com/" },
+export const partners: PartnerItem[] = [
+	// Blockchain Ecosystems, Protocols & Developer Infrastructure
+	{
+		id: 1,
+		name: "Monad",
+		logo: Monad,
+		url: "https://monad.xyz/",
+		category: "ecosystem",
+	},
 	{
 		id: 2,
-		name: "Scroll",
-		logo: Scroll,
-		url: "https://scroll.io/",
+		name: "Mantle",
+		logo: Mantle,
+		url: "https://www.mantle.xyz/",
+		category: "ecosystem",
+		darkBg: true,
 	},
 	{
 		id: 3,
-		name: "Web3Bridge",
-		logo: Web3Bridge,
-		url: "https://www.web3bridgeafrica.com/",
-	},
-	{ id: 4, name: "Bunzz", logo: Bunzz, url: "https://www.bunzz.dev" },
-	{
-		id: 5,
-		name: "Oasis Onchain",
-		logo: Oasis,
-		url: "https://oasisonchain.xyz",
-	},
-	{ id: 6, name: "The Mu", logo: TheMu, url: "https://the-mu.xyz/" },
-	{ id: 7, name: "CMFest Africa", logo: CmFest, url: "https://cmfest.africa/" },
-	{
-		id: 8,
-		name: "Polygon",
-		logo: Polygon,
-		url: "https://polygon.technology/",
-	},
-	{
-		id: 9,
 		name: "Arbitrum",
 		logo: Arbitrum,
 		url: "https://arbitrum.foundation/",
-	},
-	{ id: 10, name: "Celo", logo: Celo, url: "https://celo.org/" },
-	{ id: 11, name: "Akindo", logo: Akindo, url: "https://akindo.io/" },
-	{ id: 12, name: "Felbeth", logo: Felbeth, url: "https://felbeth.com" },
-	{
-		id: 13,
-		name: "ETHiopia",
-		logo: ETHitopia,
-		url: "https://x.com/ETHiopia____",
+		category: "ecosystem",
 	},
 	{
-		id: 14,
-		name: "Web3Ladies",
-		logo: Web3Ladies,
-		url: "https://x.com/web3ladies",
+		id: 4,
+		name: "Ethereum",
+		logo: Ethereum,
+		url: "https://ethereum.org",
+		category: "ecosystem",
 	},
 	{
-		id: 15,
-		name: "Web3Lagos Conference",
-		logo: Web3LagosConference,
-		url: "https://event.web3bridge.com",
+		id: 5,
+		name: "Scroll",
+		logo: Scroll,
+		url: "https://scroll.io/",
+		category: "ecosystem",
 	},
 	{
-		id: 16,
-		name: "Lagos Blockchain Week",
-		logo: LagosBlockchainWeek,
-		url: "https://lagosblockchainweek.io",
-	},
-	{ id: 17, name: "ChainIDE", logo: ChainIDE, url: "https://chainide.com" },
-	{
-		id: 18,
-		name: "Web3 Global Conference",
-		logo: Web3Global,
-		url: "https://web3globalconference.com/",
-	},
-	{ id: 19, name: "Ethereum", logo: Ethereum, url: "https://ethereum.org" },
-	{ id: 20, name: "AyaHQ", logo: AYA, url: "https://www.ayahq.com" },
-	{
-		id: 21,
-		name: "Women in DeFi",
-		logo: WomenInDefi,
-		url: "https://womenindefi.org",
+		id: 6,
+		name: "Polygon",
+		logo: Polygon,
+		url: "https://polygon.technology/",
+		category: "ecosystem",
 	},
 	{
-		id: 22,
+		id: 7,
+		name: "Celo",
+		logo: Celo,
+		url: "https://celo.org/",
+		category: "ecosystem",
+	},
+	{
+		id: 8,
 		name: "Morph",
 		logo: MorphLayer,
 		url: "https://www.morphl2.io",
+		category: "ecosystem",
+	},
+	{
+		id: 9,
+		name: "Somnia",
+		logo: Somnia,
+		url: "https://somnia.network/",
+		category: "ecosystem",
+	},
+	{
+		id: 10,
+		name: "Hedera",
+		logo: Hedera,
+		url: "https://hedera.com/",
+		category: "ecosystem",
+	},
+	{
+		id: 11,
+		name: "Kaia",
+		logo: Kaia,
+		url: "https://kaia.io/",
+		category: "ecosystem",
+	},
+	{
+		id: 12,
+		name: "Developer DAO",
+		logo: D_D,
+		url: "https://developerdao.com/",
+		category: "ecosystem",
+	},
+	{
+		id: 13,
+		name: "Oasis Onchain",
+		logo: Oasis,
+		url: "https://oasisonchain.xyz",
+		category: "ecosystem",
+	},
+	{
+		id: 14,
+		name: "Bunzz",
+		logo: Bunzz,
+		url: "https://www.bunzz.dev",
+		category: "ecosystem",
+	},
+	{
+		id: 15,
+		name: "ChainIDE",
+		logo: ChainIDE,
+		url: "https://chainide.com",
+		category: "ecosystem",
+	},
+	{
+		id: 16,
+		name: "Akindo",
+		logo: Akindo,
+		url: "https://akindo.io/",
+		category: "ecosystem",
+	},
+	{
+		id: 17,
+		name: "Felbeth",
+		logo: Felbeth,
+		url: "https://felbeth.com",
+		category: "ecosystem",
+	},
+	{
+		id: 18,
+		name: "AyaHQ",
+		logo: AYA,
+		url: "https://www.ayahq.com",
+		category: "ecosystem",
+	},
+	{
+		id: 19,
+		name: "The Mu",
+		logo: TheMu,
+		url: "https://the-mu.xyz/",
+		category: "ecosystem",
+	},
+
+	// Pan-African Communities, Conferences & Campus Clubs
+	{
+		id: 20,
+		name: "Web3Bridge",
+		logo: Web3Bridge,
+		url: "https://www.web3bridgeafrica.com/",
+		category: "community",
+	},
+	{
+		id: 21,
+		name: "Blockf3st Africa",
+		logo: BlockfestAfrica,
+		url: "https://blockfestafrica.com/",
+		category: "community",
+		darkBg: true,
+	},
+	{
+		id: 22,
+		name: "Women in DeFi",
+		logo: WomenInDefi,
+		url: "https://womenindefi.org",
+		category: "community",
+	},
+	{
+		id: 23,
+		name: "She Code Africa",
+		logo: SheCodeAfrica,
+		url: "https://shecodeafrica.org/",
+		category: "community",
+	},
+	{
+		id: 24,
+		name: "OSCA",
+		logo: Osca,
+		url: "https://oscafrica.org/",
+		category: "community",
+	},
+	{
+		id: 25,
+		name: "Ethereum Nigeria",
+		logo: EthereumNigeria,
+		url: "https://x.com/EthereumNigeria",
+		category: "community",
+	},
+	{
+		id: 26,
+		name: "GIDA",
+		logo: Gida,
+		url: "https://gida.academy/",
+		category: "community",
+	},
+	{
+		id: 27,
+		name: "Web3Ladies",
+		logo: Web3Ladies,
+		url: "https://x.com/web3ladies",
+		category: "community",
+	},
+	{
+		id: 28,
+		name: "BlockchainUNN",
+		logo: BlockchainUnn,
+		url: "https://blockchainunn.org/",
+		category: "community",
+	},
+	{
+		id: 29,
+		name: "Web3 UNILAG",
+		logo: Web3Unilag,
+		url: "https://x.com/web3unilag",
+		category: "community",
+	},
+	{
+		id: 30,
+		name: "Blockchain Club LASU",
+		logo: BlockchainLasu,
+		url: "https://x.com/BlockchainLASU",
+		category: "community",
+	},
+	{
+		id: 31,
+		name: "Nirvana Academy",
+		logo: NirvanaAcademy,
+		url: "https://x.com/NirvanaAcademy_",
+		category: "community",
+	},
+	{
+		id: 32,
+		name: "TCN",
+		logo: Tcn,
+		url: "https://x.com/web3afrika",
+		category: "community",
+	},
+	{
+		id: 33,
+		name: "Africa Guild",
+		logo: AfricaGuild,
+		url: "https://x.com/web3afrika",
+		category: "community",
+	},
+	{
+		id: 34,
+		name: "Web3Lagos Conference",
+		logo: Web3LagosConference,
+		url: "https://event.web3bridge.com",
+		category: "community",
+	},
+	{
+		id: 35,
+		name: "Lagos Blockchain Week",
+		logo: LagosBlockchainWeek,
+		url: "https://lagosblockchainweek.io",
+		category: "community",
+	},
+	{
+		id: 36,
+		name: "ETHiopia",
+		logo: ETHitopia,
+		url: "https://x.com/ETHiopia____",
+		category: "community",
+	},
+	{
+		id: 37,
+		name: "CMFest Africa",
+		logo: CmFest,
+		url: "https://cmfest.africa/",
+		category: "community",
+	},
+	{
+		id: 38,
+		name: "Web3 Global Conference",
+		logo: Web3Global,
+		url: "https://web3globalconference.com/",
+		category: "community",
 	},
 ];
 

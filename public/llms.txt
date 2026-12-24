@@ -18,7 +18,9 @@
 ## Key Pages
 - [Home](https://www.web3afrika.com/): Overview, verifiable community metrics, upcoming & flagship events, partner ecosystems, press coverage, and blog highlights.
 - [About](https://www.web3afrika.com/about): Non-profit mission and vision, impact stats, team, press & partnerships, community channels, and comprehensive FAQ.
-- [Events](https://www.web3afrika.com/events): Upcoming X Spaces, flagship hackathons & IRL meetups (newest-first), and technical workshop recordings.
+- [Events](https://www.web3afrika.com/events): Upcoming X Spaces, flagship hackathons & IRL meetups (newest-first), co-organized events, and technical workshop recordings.
+- [Videos](https://www.web3afrika.com/videos): Live YouTube workshop library, smart contract sessions, and community event recaps.
+- [News](https://www.web3afrika.com/news): Live curated Blockchain, AI, and African Tech news aggregated from open RSS feeds.
 - [Blog](https://www.web3afrika.com/blog): Latest Substack newsletter issues and Web3/blockchain technical tutorials.
 - [Full Dossier (llms-full.txt)](https://www.web3afrika.com/llms-full.txt): Complete machine-readable reference for AI search engines and agents.
 - [Sitemap](https://www.web3afrika.com/sitemap.xml): XML sitemap of all indexable pages.
