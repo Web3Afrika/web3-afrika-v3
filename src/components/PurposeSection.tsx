@@ -3,8 +3,8 @@ import { FadeIn, FadeInStagger } from "./FadeIn";
 
 const PurposeSection = () => {
 	return (
-		<section className="container mx-auto w-11/12 py-14 md:py-20">
-			<div className="mb-10 text-start md:mb-12">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
+			<div className="mb-6 text-start md:mb-8">
 				<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 					Mission and Vision Statement
 				</p>

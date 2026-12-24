@@ -35,10 +35,10 @@ const heroMoments = [
 
 const HeroDetails = () => {
 	return (
-		<section className="relative mt-4 transition-all duration-300 md:mt-10">
+		<section className="relative mt-4 transition-all duration-300 md:mt-6">
 			<div className="container mx-auto w-11/12">
 				{/* Dedicated hero frame so the 3D Web3 Afrika logo background renders completely unobstructed */}
-				<div className="relative flex min-h-[280px] items-center py-5 md:min-h-[540px] md:py-16 lg:min-h-[600px]">
+				<div className="relative flex min-h-[260px] items-center py-4 md:min-h-[460px] md:py-12 lg:min-h-[520px]">
 					<FadeIn className="relative z-20 max-w-2xl space-y-4 md:space-y-5">
 						<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
 							<span
@@ -93,7 +93,7 @@ const HeroDetails = () => {
 				</div>
 
 				{/* Community photo strip spaced cleanly below the full hero logo */}
-				<div className="relative z-20 mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-20 md:gap-5 lg:grid-cols-4">
+				<div className="relative z-20 mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 md:gap-5 lg:grid-cols-4">
 					{heroMoments.map(moment => (
 						<figure
 							key={moment.label}
@@ -114,7 +114,7 @@ const HeroDetails = () => {
 				</div>
 			</div>
 
-			<div className="relative z-20 mt-12 flex w-full flex-col overflow-hidden md:mt-16">
+			<div className="relative z-20 mt-8 flex w-full flex-col overflow-hidden md:mt-10">
 				<img
 					src={HeroBanner}
 					alt="Web3 Afrika community banner"

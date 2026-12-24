@@ -55,8 +55,8 @@ const communityCadence = [
 
 const Hackathon = () => {
 	return (
-		<section className="container mx-auto w-11/12 py-14 md:py-20">
-			<div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
+			<div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
 				<div>
 					<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 						Community in Action
@@ -122,8 +122,8 @@ const Hackathon = () => {
 				))}
 			</FadeInStagger>
 
-			<div className="mt-10 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-8">
-				<div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-center">
+			<div className="mt-8 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-5 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-7">
+				<div className="mb-5 flex flex-col justify-between gap-3 md:flex-row md:items-center">
 					<div>
 						<h3 className="text-lg font-semibold text-[#1F1F1F] dark:text-white md:text-xl">
 							What Happens Every Week in Web3 Afrika

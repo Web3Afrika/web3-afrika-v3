@@ -5,8 +5,8 @@ import StatData from "./stat-data";
 
 const HomeStats = () => {
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-20">
-			<FadeIn className="mb-10 max-w-4xl text-start md:mb-12">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
+			<FadeIn className="mb-6 max-w-4xl text-start md:mb-8">
 				<h2 className="mb-4 text-balance text-2xl font-medium leading-snug text-[#1F1F1F] dark:text-white md:text-3xl">
 					Web3 Afrika empowers Africans to lead in Web3 through education,
 					opportunities, and community.

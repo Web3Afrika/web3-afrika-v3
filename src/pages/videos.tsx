@@ -90,7 +90,7 @@ export default function Videos() {
 				]}
 			/>
 
-			<section className="container mx-auto mt-6 w-11/12 pb-14 md:mt-20 md:pb-20">
+			<section className="container mx-auto mt-6 w-11/12 pb-8 md:mt-10 md:pb-12">
 				<div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
 					<div className="space-y-3">
 						<div className="inline-flex items-center gap-2 rounded-full border border-[#E4212A]/30 bg-[#E4212A]/10 px-3.5 py-1 text-xs font-medium text-[#C81B23] dark:border-[#FF5B62]/35 dark:bg-[#E4212A]/15 dark:text-[#FF7A80]">

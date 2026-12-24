@@ -13,9 +13,9 @@ const WaysToEngage = () => {
 	return (
 		<section
 			aria-labelledby="ways-to-engage-heading"
-			className="container mx-auto w-11/12 py-10 md:py-16"
+			className="container mx-auto w-11/12 py-8 md:py-12"
 		>
-			<FadeIn className="mb-8 max-w-3xl">
+			<FadeIn className="mb-6 max-w-3xl">
 				<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 					Start Your Journey with Web3 Afrika
 				</p>
@@ -45,7 +45,7 @@ const WaysToEngage = () => {
 							12,500+ builders.
 						</p>
 					</div>
-					<div className="mt-6 space-y-2.5 pt-2">
+					<div className="mt-5 space-y-2.5 pt-1">
 						<a
 							href={DISCORD_URL}
 							target="_blank"
@@ -77,7 +77,7 @@ const WaysToEngage = () => {
 							across Africa.
 						</p>
 					</div>
-					<div className="mt-6 space-y-2.5 pt-2">
+					<div className="mt-5 space-y-2.5 pt-1">
 						<CollabButton
 							label="Partner on an Event"
 							className="w-full px-5 py-2.5 shadow-none"
@@ -107,7 +107,7 @@ const WaysToEngage = () => {
 							impact reporting.
 						</p>
 					</div>
-					<div className="mt-6 space-y-2.5 pt-2">
+					<div className="mt-5 space-y-2.5 pt-1">
 						<CollabButton
 							label="Sponsor a Program"
 							className="w-full border-[#B86A08] px-5 py-2.5 text-[#B86A08] shadow-none hover:bg-[#B86A08] hover:text-white dark:border-[#F6B254] dark:text-[#F6B254] dark:hover:bg-[#F6B254] dark:hover:text-black"
@@ -135,7 +135,7 @@ const WaysToEngage = () => {
 							support.
 						</p>
 					</div>
-					<div className="mt-6 space-y-2.5 pt-2">
+					<div className="mt-5 space-y-2.5 pt-1">
 						<DonateButton
 							label="Donate Now"
 							className="w-full px-5 py-2.5 text-sm shadow-none sm:w-full sm:px-5 sm:py-2.5 sm:text-sm"

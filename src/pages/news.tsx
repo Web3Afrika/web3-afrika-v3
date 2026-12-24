@@ -234,7 +234,7 @@ export default function News() {
 				]}
 			/>
 
-			<section className="container mx-auto mt-6 w-11/12 pb-14 md:mt-20 md:pb-20">
+			<section className="container mx-auto mt-6 w-11/12 pb-8 md:mt-10 md:pb-12">
 				<div className="mb-8 space-y-4 md:mb-10">
 					<div className="inline-flex items-center gap-2 rounded-full border border-[#EB9122]/35 bg-[#EB9122]/10 px-3.5 py-1 text-xs font-medium text-[#B86A08] dark:border-[#EB9122]/35 dark:bg-[#EB9122]/15 dark:text-[#F6B254]">
 						<span

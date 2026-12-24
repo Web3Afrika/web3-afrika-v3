@@ -70,7 +70,7 @@ const TeamSection = () => {
 	const remaining = Math.max(0, teamMembers.length - visibleTeam.length);
 
 	return (
-		<section className="container mx-auto w-11/12 space-y-8 py-10 md:space-y-10 md:py-20">
+		<section className="container mx-auto w-11/12 space-y-6 py-8 md:space-y-8 md:py-12">
 			<div className="space-y-2 text-start">
 				<p className="text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 					Our Team

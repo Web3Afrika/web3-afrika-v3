@@ -55,7 +55,7 @@ const ReviewCard = ({
 
 export function CommunityReview() {
 	return (
-		<FadeIn className="bg-background container relative m-auto mt-6 flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-lg py-4">
+		<FadeIn className="bg-background container relative m-auto mt-5 flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-lg py-2">
 			<Marquee className="[--duration:120s]" pauseOnHover>
 				{firstRow.map(review => (
 					<ReviewCard key={review.id} {...review} />

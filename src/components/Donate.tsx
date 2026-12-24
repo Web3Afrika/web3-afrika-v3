@@ -5,8 +5,8 @@ import { FadeIn } from "./FadeIn";
 
 const DonateSection = () => {
 	return (
-		<FadeIn className="partner container relative mx-auto mb-10 w-11/12 rounded-2xl bg-black bg-contain bg-right bg-no-repeat dark:border dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:top-44 md:mb-0 md:py-12">
-			<div className="p-6 md:px-10 md:py-8">
+		<FadeIn className="partner container relative z-10 mx-auto mb-8 mt-4 w-11/12 rounded-2xl bg-black bg-contain bg-right bg-no-repeat dark:border dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:-mb-24 md:mt-6 md:py-8">
+			<div className="p-6 md:px-10 md:py-6">
 				<div className="col-span-full flex max-w-2xl flex-col justify-center space-y-5 md:col-span-1">
 					<p className="text-xs font-semibold uppercase tracking-wider text-[#4FD1B5]">
 						Partner, Sponsor, Donate, or Build With Us

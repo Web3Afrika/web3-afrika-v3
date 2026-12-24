@@ -26,7 +26,7 @@ const communityGroupPhotos = [
 
 const AboutOverview = () => {
 	return (
-		<section className="relative mt-6 transition-all duration-300 md:mt-16">
+		<section className="relative mt-6 pb-4 transition-all duration-300 md:mt-10 md:pb-6">
 			<FadeIn className="container mx-auto w-11/12 space-y-5 text-start">
 				<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
 					<span>Pan-African Non-Profit &bull; Est. April 2022</span>
@@ -51,7 +51,7 @@ const AboutOverview = () => {
 			</FadeIn>
 
 			{/* Community group photo gallery */}
-			<div className="container mx-auto mt-10 w-11/12 space-y-4">
+			<div className="container mx-auto mt-6 w-11/12 space-y-4 md:mt-8">
 				<figure className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#ECECEC] dark:border-[#222222] md:aspect-[21/10]">
 					<SkeletonImage
 						src={BuildAfrikaGroupPhoto}
