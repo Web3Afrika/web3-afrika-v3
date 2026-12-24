@@ -1,6 +1,7 @@
 // schema.org JSON-LD builders. Kept data-driven from src/constants.ts so the
 // structured data stays in sync with what's rendered on the page.
 import {
+	coOrganizedEvents,
 	featuredUpcomingEvent,
 	majorEventsList,
 	teamMembers,
@@ -208,6 +209,11 @@ export function eventsListSchema() {
 		description: e.description,
 		url: absoluteUrl("/events"),
 	}));
+	const coOrganizedItems = coOrganizedEvents.map(e => ({
+		name: `${e.title} (${e.year})`,
+		description: e.description,
+		url: e.link,
+	}));
 	const workshopItems = upcomingEvents.map(e => ({
 		name: e.name,
 		description: `${e.platform} hosted by Web3 Afrika`,
@@ -218,7 +224,11 @@ export function eventsListSchema() {
 		"@context": "https://schema.org",
 		"@type": "ItemList",
 		name: "Web3 Afrika Events, Workshops & Spaces",
-		itemListElement: [...flagshipItems, ...workshopItems].map((e, i) => ({
+		itemListElement: [
+			...flagshipItems,
+			...coOrganizedItems,
+			...workshopItems,
+		].map((e, i) => ({
 			"@type": "ListItem",
 			position: i + 1,
 			name: e.name,

@@ -8,17 +8,8 @@ import { ChevronRight } from "./icons";
 
 const featuredPrograms = [
 	{
-		title: "Web3Afrika × Mantle",
-		tag: "2026 · L2 Builder Meetup",
-		accent: "bg-[#E4212A] text-white",
-		description:
-			"Onboarding African builders onto Mantle with technical deep dives, builder grants guidance, and live demos.",
-		image: MantlePhoto,
-		alt: "Community session at the Web3Afrika x Mantle event",
-	},
-	{
 		title: "Monad Blitz × Web3Afrika",
-		tag: "Apr 2026 · Ecosystem Sprint",
+		tag: "2026 · Ecosystem Sprint",
 		accent: "bg-[#EB9122] text-white",
 		description:
 			"High-energy developer blitz accelerating smart-contract adoption and collaboration across the Monad ecosystem.",
@@ -26,8 +17,17 @@ const featuredPrograms = [
 		alt: "Participants at the Monad Blitz x Web3Afrika developer event",
 	},
 	{
+		title: "Web3Afrika × Mantle",
+		tag: "2025 · L2 Builder Meetup",
+		accent: "bg-[#E4212A] text-white",
+		description:
+			"Onboarding African builders onto Mantle with technical deep dives, builder grants guidance, and live demos.",
+		image: MantlePhoto,
+		alt: "Community session at the Web3Afrika x Mantle event",
+	},
+	{
 		title: "Build Afrika Event",
-		tag: "May 2025 · Flagship Event",
+		tag: "2025 · Flagship Event",
 		accent: "bg-[#0C6E5F] text-white",
 		description:
 			"Hands-on workshops, mentorship, and networking equipping African developers to ship production Web3 applications.",
