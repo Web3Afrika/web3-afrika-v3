@@ -24,7 +24,7 @@ const DonateSection = () => {
 						<CollabButton
 							label="Partner or Sponsor"
 							fullWidthMobile
-							className="border-white/35 bg-white/10 px-6 py-2.5 text-white shadow-none hover:border-white hover:bg-white hover:text-black dark:border-white/35 dark:bg-white/10 dark:text-white dark:hover:bg-white dark:hover:text-black sm:py-3 sm:text-base"
+							className="border-white/35 bg-white/10 px-6 py-2.5 text-white shadow-none hover:border-white hover:bg-white hover:text-black dark:border-white/35 dark:bg-white/10 dark:text-white dark:hover:bg-white dark:hover:text-black sm:py-3 sm:text-base md:py-3"
 						/>
 						<a
 							href={DISCORD_URL}

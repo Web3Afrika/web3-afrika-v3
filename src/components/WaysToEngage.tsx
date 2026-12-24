@@ -53,7 +53,7 @@ const WaysToEngage = () => {
 							href={DISCORD_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-transparent bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
 						>
 							Join Discord Free
 						</a>
@@ -147,7 +147,7 @@ const WaysToEngage = () => {
 							className="w-full px-5 py-2.5 text-sm shadow-none sm:w-full sm:px-5 sm:py-2.5 sm:text-sm"
 						/>
 						<span className="block text-center text-xs text-[#757575] dark:text-[#8E8E8E]">
-							Powered by Innovanza Empowerment Foundation
+							Transparent on-chain giving
 						</span>
 					</div>
 				</FadeIn>
