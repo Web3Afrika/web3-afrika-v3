@@ -44,14 +44,9 @@ const Partners = () => {
 						once
 						className="mb-2 text-2xl font-semibold text-[#1F1F1F] dark:text-white sm:text-3xl md:text-4xl"
 					/>
-					<p className="max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base md:text-lg">
-						We wouldn&apos;t have gotten this far without{" "}
-						<span className="font-medium text-[#1F1F1F] dark:text-white">
-							our Partners
-						</span>
-						. Global blockchain ecosystems, developer communities, and campus
-						clubs power our workshops, hackathons, and scholarships across
-						Africa.
+					<p className="max-w-2xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base">
+						Global protocols, developer communities, and campus clubs powering
+						our workshops, hackathons, and scholarships across Africa.
 					</p>
 				</div>
 
