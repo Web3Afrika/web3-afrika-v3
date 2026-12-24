@@ -6,8 +6,9 @@ import HomeStats from "../components/HomeStats";
 import JsonLd from "../components/JsonLd";
 import Partners from "../components/Partners";
 import Seo from "../components/Seo";
+import UpcomingEventBanner from "../components/UpcomingEventBanner";
 import Layout from "../layout";
-import { breadcrumbSchema } from "../lib/schema";
+import { breadcrumbSchema, upcomingEventSchema } from "../lib/schema";
 
 export default function Home() {
 	return (
@@ -17,7 +18,13 @@ export default function Home() {
 				description="Web3 Afrika is a pan-African community empowering the next wave of Web3 builders through education, hackathons, mentorship, and events. Founded by Idris Olubisi."
 				path="/"
 			/>
-			<JsonLd data={[breadcrumbSchema([{ name: "Home", path: "/" }])]} />
+			<JsonLd
+				data={[
+					upcomingEventSchema(),
+					breadcrumbSchema([{ name: "Home", path: "/" }]),
+				]}
+			/>
+			<UpcomingEventBanner variant="compact" />
 			<HeroDetails />
 			<HomeStats />
 			<Hackathon />

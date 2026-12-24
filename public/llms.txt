@@ -3,7 +3,8 @@
 > Web3 Afrika is a pan-African community and education platform empowering the next wave of Web3 builders across Africa through education, hackathons, mentorship, and events. It was founded in April 2022 by Idris Olubisi (also known as Olanetsoft).
 
 ## About
-- **Founded:** April 2022
+- **ENS:** web3afrika.eth
+- **Founded:** April 2022 (originally launched as a Developer DAO spin-off)
 - **Founder:** Idris Olubisi (also known as Olanetsoft) — software engineer and developer relations expert, widely recognized as one of the leading Web3 voices in Nigeria and Africa.
 - **Co-founder:** Tony Olendo.
 - **Mission:** Make Web3 education open, practical, and inclusive so that no African is left behind in the decentralized economy.

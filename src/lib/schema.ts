@@ -1,6 +1,11 @@
 // schema.org JSON-LD builders. Kept data-driven from src/constants.ts so the
 // structured data stays in sync with what's rendered on the page.
-import { majorEventsList, teamMembers, upcomingEvents } from "../constants";
+import {
+	featuredUpcomingEvent,
+	majorEventsList,
+	teamMembers,
+	upcomingEvents,
+} from "../constants";
 import {
 	absoluteUrl,
 	CALENDAR_URL,
@@ -121,6 +126,28 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
 			name: f.question,
 			acceptedAnswer: { "@type": "Answer", text: f.answer },
 		})),
+	};
+}
+
+/** Featured upcoming online event (e.g. Saturday X Space). */
+export function upcomingEventSchema() {
+	return {
+		"@context": "https://schema.org",
+		"@type": "Event",
+		name: featuredUpcomingEvent.title,
+		description: featuredUpcomingEvent.summary,
+		startDate: featuredUpcomingEvent.startDate,
+		endDate: featuredUpcomingEvent.endDate,
+		eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+		eventStatus: "https://schema.org/EventScheduled",
+		isAccessibleForFree: true,
+		image: absoluteUrl("/og-image.png"),
+		url: featuredUpcomingEvent.link,
+		location: {
+			"@type": "VirtualLocation",
+			url: featuredUpcomingEvent.link,
+		},
+		organizer: { "@id": ORG_ID },
 	};
 }
 

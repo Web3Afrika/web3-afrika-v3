@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { navLinks } from "../constants";
-import { CONTACT_EMAIL, DISCORD_URL } from "../lib/site";
+import { DISCORD_URL } from "../lib/site";
 import { cn } from "../util";
+import CollabButton from "./CollabButton";
 import DonateButton from "./DonateButton";
 import { ThemeToggle } from "./ThemeToggle";
 import { ChevronRight2, CloseSquare, Logo, ModalTrigger } from "./icons";
@@ -49,12 +50,7 @@ const Navbar = () => {
 					<DonateButton isText />
 				</div>
 				<div className="mx-2 h-10 border-l border-[#F2F2F2] dark:border-gray-700"></div>
-				<a
-					href={`mailto:${CONTACT_EMAIL}`}
-					className="inline-block rounded-3xl border border-[#EE3C22] bg-transparent px-6 py-2 text-[#EE3C22] shadow-primary transition duration-200 hover:bg-[#EE3C22] hover:text-white dark:border-[#FF4D33] dark:bg-black dark:text-[#FF4D33] dark:hover:bg-[#FF4D33] dark:hover:text-white"
-				>
-					Collab with us
-				</a>
+				<CollabButton />
 			</div>
 			<button
 				type="button"
@@ -155,13 +151,7 @@ const Modal = ({
 				</div>
 				<div className="mt-6 flex items-center justify-between gap-4">
 					<DonateButton isText />
-					<a
-						href={`mailto:${CONTACT_EMAIL}`}
-						onClick={modalOpenHandler}
-						className="rounded-3xl border border-[#EE3C22] px-4 py-2 text-sm text-[#EE3C22] dark:border-[#FF4D33] dark:text-[#FF4D33]"
-					>
-						Collab with us
-					</a>
+					<CollabButton compact />
 				</div>
 			</div>
 		</div>

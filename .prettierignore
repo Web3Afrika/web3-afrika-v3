@@ -4,5 +4,6 @@
 /yarn.lock
 /dist
 
-# Generated at build time (scripts/fetch-blog-feed.mjs)
+# Generated at build time (scripts/fetch-blog-feed.mjs, scripts/fetch-newsletter-feed.mjs)
 /src/data/blog-feed.json
+/src/data/newsletter-feed.json

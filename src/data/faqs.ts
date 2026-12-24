@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
 	{
 		question: "What is Web3 Afrika?",
 		answer:
-			"Web3 Afrika is a pan-African community and education platform that helps Africans learn, build, and lead in Web3. Through workshops, hackathons, mentorship, and events, it equips developers and creators with the skills, opportunities, and network to thrive in blockchain, DeFi, and the decentralized economy.",
+			"Web3 Afrika (web3afrika.eth) is a pan-African community and education platform—originally started as a Developer DAO spin-off—that helps Africans learn, build, and lead in Web3. Through workshops, hackathons, mentorship, and events, it equips developers and creators with the skills, opportunities, and network to thrive in blockchain, DeFi, and the decentralized economy.",
 	},
 	{
 		question: "Who founded Web3 Afrika?",
