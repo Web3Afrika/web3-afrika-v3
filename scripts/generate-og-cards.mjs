@@ -115,10 +115,10 @@ const CARDS = [
 		slug: "news",
 		category: "editorial",
 		badge: "Live News Desk",
-		headline: "Latest Blockchain, AI & Tech News",
+		headline: "Blockchain, Stablecoins, AI & Finance",
 		subtitle:
-			"Real-time curated headlines across Web3, artificial intelligence, and African tech ecosystems.",
-		pillars: ["Blockchain News", "AI Updates", "African Tech"],
+			"Real-time curated headlines across Web3, stablecoins, artificial intelligence, tech, and global finance.",
+		pillars: ["Blockchain & Stablecoins", "AI & Tech", "Global Finance"],
 		cta: "Read Live News →",
 	},
 	{
