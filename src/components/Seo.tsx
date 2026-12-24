@@ -1,8 +1,8 @@
 import { Head } from "vite-react-ssg";
+import { type OgCategory, resolveOgImage } from "../lib/og-categories";
 import {
 	absoluteUrl,
 	DEFAULT_DESCRIPTION,
-	DEFAULT_OG_IMAGE,
 	DEFAULT_OG_IMAGE_ALT,
 	LOCALE,
 	SITE_DOMAIN,
@@ -14,9 +14,11 @@ interface SeoProps {
 	/** Full <title> for the page (brand included). */
 	title: string;
 	description?: string;
-	/** Site-relative path, e.g. "/about". Used for canonical + og:url. */
+	/** Site-relative path, e.g. "/about". Used for canonical + og:url + dynamic card lookup. */
 	path: string;
-	/** Absolute or site-relative image URL for social cards. */
+	/** Visual card category so sibling pages share cohesive social card styling. */
+	category?: OgCategory;
+	/** Optional explicit image override for social cards. */
 	image?: string;
 	/** Accessible alt text for Open Graph and Twitter social cards. */
 	imageAlt?: string;
@@ -34,21 +36,21 @@ function inferImageMimeType(url: string): string {
 
 /**
  * Per-page <head> tags: title, description, canonical, Open Graph and Twitter.
- * Rendered via vite-react-ssg's <Head> so the tags are baked into the
- * prerendered HTML (visible to search engines, social scrapers, and AI crawlers
- * without JS).
+ * Dynamically selects a category-consistent social preview card based on the
+ * route and category (`brand`, `editorial`, `programs`).
  */
 export default function Seo({
 	title,
 	description = DEFAULT_DESCRIPTION,
 	path,
-	image = DEFAULT_OG_IMAGE,
+	category = "brand",
+	image,
 	imageAlt = DEFAULT_OG_IMAGE_ALT,
 	type = "website",
 	noindex = false,
 }: SeoProps) {
 	const url = absoluteUrl(path);
-	const ogImage = absoluteUrl(image);
+	const ogImage = resolveOgImage({ path, category, image });
 	const ogImageType = inferImageMimeType(ogImage);
 
 	return (

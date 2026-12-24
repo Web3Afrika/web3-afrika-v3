@@ -31,6 +31,7 @@ export default function Events() {
 				title={EVENTS_TITLE}
 				description={EVENTS_DESCRIPTION}
 				path="/events"
+				category="programs"
 			/>
 			<JsonLd
 				data={[

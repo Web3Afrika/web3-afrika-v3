@@ -1,102 +1,123 @@
-import { useRef } from "react";
-import { Autoplay, Navigation } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { NavigationOptions } from "swiper/types";
-import { partners } from "../constants";
+import { useMemo, useState } from "react";
+import { partners, type PartnerItem } from "../constants";
+import { cn } from "../util";
 import { AnimatedText } from "./animated-text";
-import { FadeIn, FadeInStagger } from "./FadeIn";
-import { ChevronRight } from "./icons";
+import { FadeIn } from "./FadeIn";
+
+type PartnerFilter = "all" | PartnerItem["category"];
+
+const FILTERS: { id: PartnerFilter; label: string }[] = [
+	{ id: "all", label: "All Partners" },
+	{ id: "ecosystem", label: "Ecosystem & Protocols" },
+	{ id: "community", label: "Communities & Campuses" },
+];
 
 const Partners = () => {
-	const prevRef = useRef<HTMLButtonElement>(null);
-	const nextRef = useRef<HTMLButtonElement>(null);
+	const [activeFilter, setActiveFilter] = useState<PartnerFilter>("all");
+
+	const filtered = useMemo(() => {
+		if (activeFilter === "all") return partners;
+		return partners.filter(p => p.category === activeFilter);
+	}, [activeFilter]);
 
 	return (
-		<FadeInStagger className="container mx-auto w-11/12 py-14 md:py-20">
-			<FadeIn className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+		<section className="container mx-auto w-11/12 py-10 md:py-20">
+			<FadeIn className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
 				<div>
+					<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+						Ecosystem &amp; Community Network
+					</p>
 					<AnimatedText
 						el="h2"
 						text={["Our Partners"]}
 						once
-						className="mb-2 text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-3xl"
+						className="mb-2 text-2xl font-semibold text-[#1F1F1F] dark:text-white sm:text-3xl md:text-4xl"
 					/>
-					<div className="max-w-3xl">
-						<p className="text-base text-[#525252] dark:text-[#BDBDBD] md:text-xl">
-							We wouldn&apos;t have gotten this far without{" "}
-							<span className="font-medium text-[#1F1F1F] dark:text-white">
-								our Partners
-							</span>
-							. Our partners are our backbone, providing much-needed support to
-							continue to empower builders across Africa.
-						</p>
-					</div>
+					<p className="max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base md:text-lg">
+						We wouldn&apos;t have gotten this far without{" "}
+						<span className="font-medium text-[#1F1F1F] dark:text-white">
+							our Partners
+						</span>
+						. Global blockchain ecosystems, developer communities, and campus
+						clubs power our workshops, hackathons, and scholarships across
+						Africa.
+					</p>
 				</div>
 
-				<div className="flex items-center gap-3 self-start md:self-end">
-					<button
-						type="button"
-						aria-label="Previous partner"
-						className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#1F1F1F] shadow-sm transition-colors hover:border-[#0C6E5F] dark:border-[#333333] dark:bg-[#141414] dark:text-white dark:hover:border-[#4FD1B5]"
-						ref={prevRef}
-					>
-						<ChevronRight className="rotate-180 transform" />
-					</button>
-					<button
-						type="button"
-						aria-label="Next partner"
-						className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#1F1F1F] shadow-sm transition-colors hover:border-[#0C6E5F] dark:border-[#333333] dark:bg-[#141414] dark:text-white dark:hover:border-[#4FD1B5]"
-						ref={nextRef}
-					>
-						<ChevronRight />
-					</button>
-				</div>
-			</FadeIn>
-
-			<FadeIn className="mt-4 md:mt-6">
-				<Swiper
-					slidesPerView={"auto"}
-					spaceBetween={20}
-					autoplay={{
-						delay: 2500,
-						disableOnInteraction: false,
-					}}
-					modules={[Navigation, Autoplay]}
-					loop={true}
-					onInit={swiper => {
-						(swiper.params.navigation as NavigationOptions).prevEl =
-							prevRef.current;
-						(swiper.params.navigation as NavigationOptions).nextEl =
-							nextRef.current;
-						swiper.navigation.init();
-						swiper.navigation.update();
-					}}
-					className="relative"
+				<div
+					role="tablist"
+					aria-label="Filter partners by category"
+					className="flex flex-wrap gap-2"
 				>
-					{partners.map(partner => (
-						<SwiperSlide key={partner.id} className="w-fit">
-							<a
-								target="_blank"
-								rel="noopener noreferrer"
-								href={partner.url}
-								aria-label={partner.name}
-								className="block flex-shrink-0"
+					{FILTERS.map(tab => {
+						const isActive = activeFilter === tab.id;
+						const count =
+							tab.id === "all"
+								? partners.length
+								: partners.filter(p => p.category === tab.id).length;
+						return (
+							<button
+								key={tab.id}
+								type="button"
+								role="tab"
+								aria-selected={isActive}
+								onClick={() => setActiveFilter(tab.id)}
+								className={cn(
+									"inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm",
+									isActive
+										? "border-[#0C6E5F] bg-[#0C6E5F] text-white dark:border-[#4FD1B5] dark:bg-[#0C6E5F]"
+										: "border-[#E5E5E5] bg-white text-[#525252] hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#262626] dark:bg-[#111111] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]",
+								)}
 							>
-								<div className="flex h-[150px] w-[150px] items-center justify-center rounded-lg border border-[#ECECEC] bg-[#FAFAFA] p-5 transition-transform duration-200 hover:scale-[1.02] sm:h-[180px] sm:w-[180px] md:h-[194px] md:w-[194px]">
-									<img
-										src={partner.logo}
-										alt={`${partner.name} logo`}
-										loading="lazy"
-										decoding="async"
-										className="max-h-[80px] w-3/4 max-w-full object-contain"
-									/>
-								</div>
-							</a>
-						</SwiperSlide>
-					))}
-				</Swiper>
+								<span>{tab.label}</span>
+								<span
+									className={cn(
+										"text-[11px]",
+										isActive
+											? "text-white/80"
+											: "text-[#8A8A8A] dark:text-[#757575]",
+									)}
+								>
+									{count}
+								</span>
+							</button>
+						);
+					})}
+				</div>
 			</FadeIn>
-		</FadeInStagger>
+
+			<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-6">
+				{filtered.map(partner => (
+					<a
+						key={partner.id}
+						target="_blank"
+						rel="noopener noreferrer"
+						href={partner.url}
+						aria-label={partner.name}
+						title={partner.name}
+						className="group flex flex-col items-center justify-between gap-2.5 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0C6E5F] dark:border-[#222222] dark:bg-[#111111] dark:hover:border-[#4FD1B5]"
+					>
+						<div
+							className={cn(
+								"flex h-16 w-full items-center justify-center rounded-lg px-3 py-2",
+								partner.darkBg ? "bg-[#111111] dark:bg-[#0A0A0A]" : "bg-white",
+							)}
+						>
+							<img
+								src={partner.logo}
+								alt={`${partner.name} logo`}
+								loading="lazy"
+								decoding="async"
+								className="max-h-12 w-auto max-w-[110px] rounded object-contain transition-transform duration-200 group-hover:scale-105"
+							/>
+						</div>
+						<span className="line-clamp-1 text-center text-xs font-medium text-[#525252] transition-colors group-hover:text-[#0C6E5F] dark:text-[#BDBDBD] dark:group-hover:text-[#4FD1B5]">
+							{partner.name}
+						</span>
+					</a>
+				))}
+			</div>
+		</section>
 	);
 };
 

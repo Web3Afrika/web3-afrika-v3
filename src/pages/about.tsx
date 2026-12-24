@@ -17,7 +17,12 @@ const ABOUT_DESCRIPTION =
 export default function About() {
 	return (
 		<>
-			<Seo title={ABOUT_TITLE} description={ABOUT_DESCRIPTION} path="/about" />
+			<Seo
+				title={ABOUT_TITLE}
+				description={ABOUT_DESCRIPTION}
+				path="/about"
+				category="brand"
+			/>
 			<JsonLd
 				data={[
 					webPageSchema({

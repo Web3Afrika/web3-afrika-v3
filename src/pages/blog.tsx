@@ -16,7 +16,12 @@ const BLOG_DESCRIPTION =
 export default function Blog() {
 	return (
 		<>
-			<Seo title={BLOG_TITLE} description={BLOG_DESCRIPTION} path="/blog" />
+			<Seo
+				title={BLOG_TITLE}
+				description={BLOG_DESCRIPTION}
+				path="/blog"
+				category="editorial"
+			/>
 			<JsonLd
 				data={[
 					webPageSchema({
