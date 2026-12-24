@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { partnershipHighlights, pressMentions } from "../data/press";
 import { cn } from "../util";
 import CollabButton from "./CollabButton";
 import { FadeIn, FadeInStagger } from "./FadeIn";
+
+const INITIAL_PRESS = 3;
+const INITIAL_PARTNERSHIPS = 3;
 
 /**
  * Third-party press coverage, community partnership proof, and NGO credibility
@@ -12,6 +16,15 @@ const PressAndMedia = ({
 }: {
 	showPartnerships?: boolean;
 }) => {
+	const [showAllPress, setShowAllPress] = useState(false);
+	const [showAllPartnerships, setShowAllPartnerships] = useState(false);
+
+	const visiblePress = showAllPress
+		? pressMentions
+		: pressMentions.slice(0, INITIAL_PRESS);
+	const visiblePartnerships = showAllPartnerships
+		? partnershipHighlights
+		: partnershipHighlights.slice(0, INITIAL_PARTNERSHIPS);
 	return (
 		<section className="container mx-auto w-11/12 py-10 md:py-20">
 			{/* As Featured In logo strip */}
@@ -66,7 +79,7 @@ const PressAndMedia = ({
 			</div>
 
 			<FadeInStagger className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-				{pressMentions.map(item => (
+				{visiblePress.map(item => (
 					<FadeIn
 						key={item.url}
 						className="flex h-full flex-col justify-between rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-6 transition-colors hover:border-[#0C6E5F]/60 dark:border-[#222222] dark:bg-[#111111] dark:hover:border-[#4FD1B5]/50"
@@ -107,6 +120,20 @@ const PressAndMedia = ({
 				))}
 			</FadeInStagger>
 
+			{pressMentions.length > INITIAL_PRESS && (
+				<div className="mt-6 flex justify-center">
+					<button
+						type="button"
+						onClick={() => setShowAllPress(prev => !prev)}
+						className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+					>
+						{showAllPress
+							? "Show Less Press"
+							: `Load More Press (${pressMentions.length - INITIAL_PRESS} more)`}
+					</button>
+				</div>
+			)}
+
 			{/* Community & Ecosystem Partnership Proof */}
 			{showPartnerships && (
 				<div className="mt-16">
@@ -125,7 +152,7 @@ const PressAndMedia = ({
 					</div>
 
 					<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-						{partnershipHighlights.map(item => (
+						{visiblePartnerships.map(item => (
 							<a
 								key={item.url}
 								href={item.url}
@@ -155,6 +182,20 @@ const PressAndMedia = ({
 							</a>
 						))}
 					</div>
+
+					{partnershipHighlights.length > INITIAL_PARTNERSHIPS && (
+						<div className="mt-6 flex justify-center">
+							<button
+								type="button"
+								onClick={() => setShowAllPartnerships(prev => !prev)}
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+							>
+								{showAllPartnerships
+									? "Show Less Partnerships"
+									: `Load More Partnerships (${partnershipHighlights.length - INITIAL_PARTNERSHIPS} more)`}
+							</button>
+						</div>
+					)}
 				</div>
 			)}
 

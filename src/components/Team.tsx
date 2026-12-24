@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { teamMembers } from "../constants";
 import { AnimatedText } from "./animated-text";
 import { FadeIn, FadeInStagger } from "./FadeIn";
 import { LinkedIn, X } from "./icons";
 import { SkeletonImage } from "./SkeletonImage";
+
+const INITIAL_TEAM = 8;
 
 const TeamMemberCard = ({
 	image,
@@ -60,8 +63,14 @@ const TeamMemberCard = ({
 };
 
 const TeamSection = () => {
+	const [showAll, setShowAll] = useState(false);
+	const visibleTeam = showAll
+		? teamMembers
+		: teamMembers.slice(0, INITIAL_TEAM);
+	const remaining = Math.max(0, teamMembers.length - visibleTeam.length);
+
 	return (
-		<section className="container mx-auto w-11/12 space-y-8 py-14 md:space-y-10 md:py-20">
+		<section className="container mx-auto w-11/12 space-y-8 py-10 md:space-y-10 md:py-20">
 			<div className="space-y-2 text-start">
 				<p className="text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 					Our Team
@@ -74,7 +83,7 @@ const TeamSection = () => {
 				/>
 			</div>
 			<FadeInStagger className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
-				{teamMembers.map(member => (
+				{visibleTeam.map(member => (
 					<TeamMemberCard
 						key={member.name}
 						name={member.name}
@@ -85,6 +94,20 @@ const TeamSection = () => {
 					/>
 				))}
 			</FadeInStagger>
+			{teamMembers.length > INITIAL_TEAM && (
+				<div className="flex flex-col items-center justify-center gap-2 pt-2 text-center">
+					<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
+						Showing {visibleTeam.length} of {teamMembers.length} team members
+					</p>
+					<button
+						type="button"
+						onClick={() => setShowAll(prev => !prev)}
+						className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+					>
+						{showAll ? "Show Less" : `Load More Team (${remaining} more)`}
+					</button>
+				</div>
+			)}
 		</section>
 	);
 };
