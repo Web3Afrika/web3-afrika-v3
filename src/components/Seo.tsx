@@ -3,7 +3,9 @@ import {
 	absoluteUrl,
 	DEFAULT_DESCRIPTION,
 	DEFAULT_OG_IMAGE,
+	DEFAULT_OG_IMAGE_ALT,
 	LOCALE,
+	SITE_DOMAIN,
 	SITE_NAME,
 	TWITTER_HANDLE,
 } from "../lib/site";
@@ -16,26 +18,38 @@ interface SeoProps {
 	path: string;
 	/** Absolute or site-relative image URL for social cards. */
 	image?: string;
+	/** Accessible alt text for Open Graph and Twitter social cards. */
+	imageAlt?: string;
 	type?: "website" | "article" | "profile";
 	/** Keep the page out of search indexes (e.g. redirect stubs). */
 	noindex?: boolean;
 }
 
+function inferImageMimeType(url: string): string {
+	const clean = url.split("?")[0].toLowerCase();
+	if (clean.endsWith(".jpg") || clean.endsWith(".jpeg")) return "image/jpeg";
+	if (clean.endsWith(".webp")) return "image/webp";
+	return "image/png";
+}
+
 /**
  * Per-page <head> tags: title, description, canonical, Open Graph and Twitter.
  * Rendered via vite-react-ssg's <Head> so the tags are baked into the
- * prerendered HTML (visible to search engines and AI crawlers without JS).
+ * prerendered HTML (visible to search engines, social scrapers, and AI crawlers
+ * without JS).
  */
 export default function Seo({
 	title,
 	description = DEFAULT_DESCRIPTION,
 	path,
 	image = DEFAULT_OG_IMAGE,
+	imageAlt = DEFAULT_OG_IMAGE_ALT,
 	type = "website",
 	noindex = false,
 }: SeoProps) {
 	const url = absoluteUrl(path);
 	const ogImage = absoluteUrl(image);
+	const ogImageType = inferImageMimeType(ogImage);
 
 	return (
 		<Head>
@@ -44,7 +58,7 @@ export default function Seo({
 			<link rel="canonical" href={url} />
 			{noindex && <meta name="robots" content="noindex, follow" />}
 
-			{/* Open Graph */}
+			{/* Open Graph (Facebook, LinkedIn, WhatsApp, Discord, Slack, Telegram) */}
 			<meta property="og:type" content={type} />
 			<meta property="og:site_name" content={SITE_NAME} />
 			<meta property="og:locale" content={LOCALE} />
@@ -52,16 +66,23 @@ export default function Seo({
 			<meta property="og:description" content={description} />
 			<meta property="og:url" content={url} />
 			<meta property="og:image" content={ogImage} />
+			<meta property="og:image:secure_url" content={ogImage} />
+			<meta property="og:image:type" content={ogImageType} />
 			<meta property="og:image:width" content="1200" />
 			<meta property="og:image:height" content="630" />
+			<meta property="og:image:alt" content={imageAlt} />
 
-			{/* Twitter */}
+			{/* Twitter / X Cards */}
 			<meta name="twitter:card" content="summary_large_image" />
+			<meta name="twitter:domain" content={SITE_DOMAIN} />
+			<meta name="twitter:url" content={url} />
 			<meta name="twitter:site" content={TWITTER_HANDLE} />
 			<meta name="twitter:creator" content={TWITTER_HANDLE} />
 			<meta name="twitter:title" content={title} />
 			<meta name="twitter:description" content={description} />
 			<meta name="twitter:image" content={ogImage} />
+			<meta name="twitter:image:src" content={ogImage} />
+			<meta name="twitter:image:alt" content={imageAlt} />
 		</Head>
 	);
 }
