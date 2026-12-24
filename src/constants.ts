@@ -229,7 +229,7 @@ export const teamMembers = [
 ];
 
 export const featuredUpcomingEvent = {
-	title: "Web3 Afrika End-of-Year Hangout — Open Mic",
+	title: "Web3 Afrika End-of-Year Hangout: Open Mic",
 	subtitle: "End of the Year Party Wrap Up",
 	dateLabel: "Saturday, Dec 26, 2026 · 7:00 PM WAT",
 	startDate: "2026-12-26T18:00:00Z",
@@ -243,7 +243,7 @@ export const featuredUpcomingEvent = {
 export const upcomingEvents = [
 	{
 		id: 1,
-		name: "Web3 Afrika End-of-Year Hangout — Open Mic (Sat, Dec 26 · 7:00 PM WAT)",
+		name: "Web3 Afrika End-of-Year Hangout: Open Mic (Sat, Dec 26 · 7:00 PM WAT)",
 		platform: "Upcoming X Space",
 		link: "https://x.com/i/spaces/1MELggolmervLy",
 	},
@@ -291,7 +291,7 @@ export const upcomingEvents = [
 	},
 	{
 		id: 9,
-		name: "A Career Path in Web3 as a Developer — Idris Olubisi",
+		name: "A Career Path in Web3 as a Developer with Idris Olubisi",
 		platform: "YouTube Workshop",
 		link: "https://www.youtube.com/watch?v=zKS0DYVOGEA",
 	},
