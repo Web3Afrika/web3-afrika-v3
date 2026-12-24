@@ -138,9 +138,9 @@ const NewsPulse = () => {
 	if (topStories.length === 0) return null;
 
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-16">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
 			<FadeIn>
-				<div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+				<div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
 					<div>
 						<p className="mb-2 text-sm font-medium text-[#B86A08] dark:text-[#F6B254]">
 							Live News Desk

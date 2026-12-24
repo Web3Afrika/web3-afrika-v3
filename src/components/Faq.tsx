@@ -15,7 +15,7 @@ const Faq = () => {
 	const remaining = Math.max(0, faqs.length - visibleFaqs.length);
 
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-20">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
 			<div className="mb-8 text-start md:mb-10">
 				<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 					Frequently Asked Questions

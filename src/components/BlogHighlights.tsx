@@ -117,7 +117,10 @@ const BlogHighlights = ({
 			<section
 				aria-busy="true"
 				aria-label="Loading blog articles"
-				className="container mx-auto w-11/12 py-10 md:py-20"
+				className={cn(
+					"container mx-auto w-11/12",
+					noDescription ? "pb-8 pt-6 md:pb-12 md:pt-8" : "py-8 md:py-12",
+				)}
 			>
 				{!noDescription && (
 					<div className="mb-8 space-y-3 text-start">
@@ -247,9 +250,14 @@ const BlogHighlights = ({
 	const remainingBlog = Math.max(0, articles.length - displayArticles.length);
 
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-20">
+		<section
+			className={cn(
+				"container mx-auto w-11/12",
+				noDescription ? "pb-8 pt-6 md:pb-12 md:pt-8" : "py-8 md:py-12",
+			)}
+		>
 			{!noDescription && (
-				<div className="mb-8 text-start">
+				<div className="mb-6 text-start">
 					<AnimatedText
 						el="h2"
 						text={["Insights and Updates"]}

@@ -66,8 +66,8 @@ export default function Events() {
 					]),
 				]}
 			/>
-			<section className="container mx-auto mt-6 w-11/12 md:mt-20">
-				<div className="mb-8 space-y-6 text-start md:mb-12">
+			<section className="container mx-auto mt-6 w-11/12 pb-8 md:mt-10 md:pb-12">
+				<div className="mb-6 space-y-5 text-start md:mb-8">
 					<AnimatedText
 						el="h1"
 						text={["Building a Decentralized", "Future Together"]}
@@ -127,7 +127,7 @@ export default function Events() {
 				{majorEventsList.map(eventItem => (
 					<FadeIn
 						key={eventItem.id}
-						className="mb-14 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:mb-20 md:p-8"
+						className="mb-8 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:mb-10 md:p-7"
 					>
 						<div className="mb-2 flex items-start justify-between gap-3">
 							<h3 className="text-lg font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-3xl">
@@ -169,8 +169,8 @@ export default function Events() {
 					</FadeIn>
 				))}
 				{/* Co-Organized, Satellite & Ecosystem Partner Events */}
-				<div className="mb-16 md:mb-20">
-					<div className="mb-6 flex flex-col justify-between gap-2 md:mb-10 md:flex-row md:items-end">
+				<div className="mb-10 md:mb-12">
+					<div className="mb-5 flex flex-col justify-between gap-2 md:mb-6 md:flex-row md:items-end">
 						<div>
 							<p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
 								Co-Hosted &amp; Partner Programs
@@ -235,7 +235,7 @@ export default function Events() {
 						el="h2"
 						text={["Workshops, X Spaces & Community Sessions"]}
 						once
-						className="mb-6 text-base text-[#292929] dark:text-white md:mb-12 md:text-3xl"
+						className="mb-5 text-base text-[#292929] dark:text-white md:mb-6 md:text-3xl"
 					/>
 					<FadeIn className="mb-6 divide-y divide-[#F2F2F2] border-b border-t border-[#F2F2F2] dark:divide-[#272727] dark:border-[#272727] md:divide-[#E5E5E5] md:border-[#E5E5E5]">
 						{visibleSessions.map(item => (
@@ -267,7 +267,7 @@ export default function Events() {
 						))}
 					</FadeIn>
 					{upcomingEvents.length > INITIAL_SESSIONS && (
-						<div className="mb-12 flex flex-col items-center justify-center gap-2 text-center">
+						<div className="mb-4 flex flex-col items-center justify-center gap-2 text-center">
 							<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
 								Showing {visibleSessions.length} of {upcomingEvents.length}{" "}
 								sessions

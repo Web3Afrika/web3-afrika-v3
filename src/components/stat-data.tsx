@@ -21,8 +21,8 @@ const StatCard = ({
 	description: string;
 	descriptionWidth: keyof typeof descriptionWidths;
 }) => (
-	<div className="rounded-xl border border-[#ECECEC] bg-[#FAFAFA] px-4 py-10 dark:border-[#222222] dark:bg-[#111111] md:py-12">
-		<h3 className="mb-4 flex h-12 items-center justify-center overflow-clip text-5xl font-semibold text-[#1F1F1F] dark:text-white md:h-20 md:text-7xl">
+	<div className="rounded-xl border border-[#ECECEC] bg-[#FAFAFA] px-4 py-7 dark:border-[#222222] dark:bg-[#111111] md:py-9">
+		<h3 className="mb-3 flex h-12 items-center justify-center overflow-clip text-5xl font-semibold text-[#1F1F1F] dark:text-white md:h-20 md:text-7xl">
 			{prefix}
 			{value}
 			{suffix}

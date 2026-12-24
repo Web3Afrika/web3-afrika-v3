@@ -28,9 +28,9 @@ const PressAndMedia = ({
 		? partnershipHighlights
 		: partnershipHighlights.slice(0, INITIAL_PARTNERSHIPS);
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-20">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
 			{/* As Featured In logo strip */}
-			<div className="mb-12 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] px-5 py-7 dark:border-[#1E1E1E] dark:bg-[#0B0B0B] md:px-8 md:py-8">
+			<div className="mb-8 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] px-5 py-6 dark:border-[#1E1E1E] dark:bg-[#0B0B0B] md:mb-10 md:px-7 md:py-7">
 				<p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#666666] dark:text-[#9E9E9E]">
 					Recognized &amp; Featured Across Media and Ecosystems
 				</p>
@@ -61,7 +61,7 @@ const PressAndMedia = ({
 			</div>
 
 			{/* Press & Media Coverage Grid */}
-			<div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+			<div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
 				<div>
 					<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 						Press, Media &amp; Recognition
@@ -140,8 +140,8 @@ const PressAndMedia = ({
 
 			{/* Community & Ecosystem Partnership Proof */}
 			{showPartnerships && (
-				<div className="mt-16">
-					<div className="mb-8">
+				<div className="mt-10 md:mt-12">
+					<div className="mb-6">
 						<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 							Proven Delivery &amp; Partnerships
 						</p>
@@ -206,7 +206,7 @@ const PressAndMedia = ({
 			)}
 
 			{/* NGO / Public-Good Credibility Bar */}
-			<div className="mt-10 rounded-2xl border border-[#0C6E5F]/30 bg-[#0C6E5F]/5 p-6 dark:border-[#4FD1B5]/25 dark:bg-[#0C6E5F]/10 md:p-8">
+			<div className="mt-8 rounded-2xl border border-[#0C6E5F]/30 bg-[#0C6E5F]/5 p-5 dark:border-[#4FD1B5]/25 dark:bg-[#0C6E5F]/10 md:mt-10 md:p-7">
 				<div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
 					<div className="space-y-1.5">
 						<p className="text-xs font-semibold uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">

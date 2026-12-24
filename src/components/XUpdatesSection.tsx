@@ -44,8 +44,8 @@ const XUpdatesSection = () => {
 	}, [showLiveEmbed]);
 
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-16">
-			<FadeIn className="rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-5 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-8">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
+			<FadeIn className="rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-5 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-7">
 				<div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
 					<div>
 						<p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">

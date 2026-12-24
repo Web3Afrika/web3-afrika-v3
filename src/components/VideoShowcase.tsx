@@ -21,9 +21,9 @@ const VideoShowcase = () => {
 	if (latestVideos.length === 0) return null;
 
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-16">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
 			<FadeIn>
-				<div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+				<div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
 					<div>
 						<p className="mb-2 text-sm font-medium text-[#C81B23] dark:text-[#FF7A80]">
 							YouTube Workshops &amp; Recaps

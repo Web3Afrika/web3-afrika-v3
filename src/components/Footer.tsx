@@ -77,8 +77,8 @@ const Footer = () => {
 	return (
 		<div className="relative">
 			<DonateSection />
-			<div className="border-t border-[#ECECEC] bg-[#FBFBFB] dark:border-[#1A1A1A] dark:bg-black md:border-t-0 md:pt-56">
-				<footer className="container mx-auto w-11/12 py-12 md:py-16">
+			<div className="border-t border-[#ECECEC] bg-[#FBFBFB] dark:border-[#1A1A1A] dark:bg-black md:border-t-0 md:pt-32">
+				<footer className="container mx-auto w-11/12 py-10 md:py-12">
 					<div className="grid grid-cols-1 gap-10 md:grid-cols-7 md:gap-12">
 						<div className="space-y-6 md:col-span-4 lg:col-span-5">
 							<Logo className="fill-black dark:fill-white" />

@@ -32,8 +32,8 @@ const Partners = () => {
 	const remaining = Math.max(0, filtered.length - visiblePartners.length);
 
 	return (
-		<section className="container mx-auto w-11/12 py-10 md:py-20">
-			<FadeIn className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+		<section className="container mx-auto w-11/12 py-8 md:py-12">
+			<FadeIn className="mb-6 flex flex-col justify-between gap-5 md:flex-row md:items-end">
 				<div>
 					<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 						Ecosystem &amp; Community Network
@@ -125,7 +125,7 @@ const Partners = () => {
 			</div>
 
 			{filtered.length > INITIAL_PARTNERS && (
-				<div className="mt-8 flex flex-col items-center justify-center gap-2 text-center">
+				<div className="mt-6 flex flex-col items-center justify-center gap-2 text-center">
 					<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
 						Showing {visiblePartners.length} of {filtered.length} partners
 					</p>
