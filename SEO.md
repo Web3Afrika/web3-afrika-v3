@@ -12,7 +12,7 @@ real static HTML for every route at build time. Previously, crawlers and AI bots
 
 - Entry/routes: [src/main.tsx](src/main.tsx), [src/App.tsx](src/App.tsx)
 - React Router pinned to v6 (vite-react-ssg requirement; app uses only v6-compatible APIs)
-- Vercel serves per-page HTML with clean URLs: [vercel.json](vercel.json)
+- Netlify serves per-page HTML with clean URLs; build, redirects and headers are in [netlify.toml](netlify.toml)
 
 **Per-page metadata.** Unique title, description, canonical URL, Open Graph and
 Twitter tags per route.
@@ -57,17 +57,17 @@ falls back to the snapshot if that call fails.
 4. `vite-react-ssg build` — prerender all routes to `dist/`
 
 `npm run dev` uses `vite-react-ssg dev`. `npm run preview` serves the built `dist/`.
-(Note: the `/api/rss` function runs in dev and on Vercel, not in `vite preview`.)
+(Note: `/api/rss` is a Netlify Function, [netlify/functions/rss.mts](netlify/functions/rss.mts). It doesn't run in `vite preview`.)
 
 ---
 
 ## ✅ Go-live checklist (manual steps — only you can do these)
 
-0. **Set `VITE_DISCORD_URL`** in the Vercel project's build environment (see `.env.example`).
+0. **Set `VITE_DISCORD_URL`** in the Netlify project's environment variables (see `.env.example`).
    It is inlined at build time; if it's missing, `/discord` shows a fallback link instead of
    redirecting. Rebuild after setting it.
 
-1. **Deploy** to Vercel (push to `main`). Confirm these resolve after deploy:
+1. **Deploy** to Netlify (push to `main`). Confirm these resolve after deploy:
 
    - `https://www.web3afrika.com/robots.txt`
    - `https://www.web3afrika.com/sitemap.xml`

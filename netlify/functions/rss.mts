@@ -1,0 +1,62 @@
+import { parseStringPromise } from "xml2js";
+
+const FEED_URL = "https://blog.web3afrika.com/rss.xml";
+
+interface FeedItem {
+	guid: { _: string }[];
+	title?: string[];
+	link?: string[];
+	pubDate: string[];
+	description?: string[];
+	"dc:creator"?: string[];
+	"hashnode:coverImage"?: string[];
+}
+
+// Serves the Hashnode feed as JSON for BlogHighlights. Same response shape as
+// api/rss.ts, the Vercel version of this endpoint.
+export default async () => {
+	try {
+		const response = await fetch(FEED_URL, {
+			headers: {
+				Accept: "application/xml, application/rss+xml, text/xml",
+				"User-Agent": "Web3Afrika-Website-RSS-Fetcher/1.0",
+			},
+			signal: AbortSignal.timeout(8000),
+		});
+
+		if (!response.ok) {
+			throw new Error(`Failed to fetch RSS feed: Status ${response.status}`);
+		}
+
+		const feed = await parseStringPromise(await response.text());
+		const items: FeedItem[] = feed.rss.channel[0].item ?? [];
+
+		const articles = items.map(item => ({
+			id: item.guid[0]._,
+			title: item.title?.[0] || "Untitled Article",
+			link: item.link?.[0] || "#",
+			date: item.pubDate[0],
+			content: item.description?.[0] ?? "",
+			author: item["dc:creator"]?.[0] ?? "Unknown Author",
+			imageUrl: item["hashnode:coverImage"]?.[0] ?? "",
+		}));
+
+		return Response.json(articles, {
+			headers: {
+				"Cache-Control": "public, max-age=0, must-revalidate",
+				// Share one cached copy across Netlify's CDN for 10 minutes, so most
+				// visits don't run the function.
+				"Netlify-CDN-Cache-Control":
+					"public, durable, s-maxage=600, stale-while-revalidate=1800",
+			},
+		});
+	} catch (error) {
+		console.error("RSS feed error:", error);
+		return Response.json(
+			{ message: "Failed to fetch RSS feed" },
+			{ status: 502 },
+		);
+	}
+};
+
+export const config = { path: "/api/rss" };
