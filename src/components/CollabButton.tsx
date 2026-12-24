@@ -6,10 +6,14 @@ import { CloseSquare, Copy, Logo } from "./icons";
 const CollabButton = ({
 	compact = false,
 	fullWidthMobile = false,
+	label = "Collab with us",
+	className,
 	onOpen,
 }: {
 	compact?: boolean;
 	fullWidthMobile?: boolean;
+	label?: string;
+	className?: string;
 	onOpen?: () => void;
 }) => {
 	const [isOpen, setIsOpen] = useState(false);
@@ -30,9 +34,10 @@ const CollabButton = ({
 						? "px-4 py-2 text-sm"
 						: "px-5 py-2 text-sm shadow-primary md:px-6 md:py-2.5",
 					fullWidthMobile && "w-full sm:w-auto",
+					className,
 				)}
 			>
-				Collab with us
+				{label}
 			</button>
 			{isOpen && <CollabModal onClose={() => setIsOpen(false)} />}
 		</>
@@ -94,7 +99,8 @@ const CollabModal = ({ onClose }: { onClose: () => void }) => {
 					</h2>
 					<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
 						Reach 12,500+ members and 2,100+ African Web3 developers through
-						hackathons, technical workshops, X Spaces, and ecosystem campaigns.
+						hackathons, sponsorships, technical workshops, X Spaces, and
+						ecosystem campaigns.
 					</p>
 				</div>
 

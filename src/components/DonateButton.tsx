@@ -7,7 +7,15 @@ import EthLogo from "../assets/brands/ethereum.png";
 import Optimism from "../assets/brands/optimism.svg";
 import Scroll from "../assets/brands/scroll.svg";
 
-const DonateButton = ({ isText }: { isText?: boolean }) => {
+const DonateButton = ({
+	isText,
+	label = "Donate",
+	className,
+}: {
+	isText?: boolean;
+	label?: string;
+	className?: string;
+}) => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
 	const modalOpenHandler = (state: boolean) => {
@@ -19,18 +27,24 @@ const DonateButton = ({ isText }: { isText?: boolean }) => {
 			{isText ? (
 				<button
 					type="button"
-					className="cursor-pointer bg-transparent text-sm font-medium text-[#525252] transition duration-300 hover:text-[#0C6E5F] dark:text-gray-300 dark:hover:text-[#4FD1B5]"
+					className={cn(
+						"cursor-pointer bg-transparent text-sm font-medium text-[#525252] transition duration-300 hover:text-[#0C6E5F] dark:text-gray-300 dark:hover:text-[#4FD1B5]",
+						className,
+					)}
 					onClick={() => modalOpenHandler(true)}
 				>
-					Donate
+					{label}
 				</button>
 			) : (
 				<button
 					type="button"
-					className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0C6E5F] bg-[#0C6E5F] px-7 py-2.5 text-sm font-medium text-white shadow-lg transition duration-300 hover:bg-[#0A5A4E] dark:border-[#4FD1B5] dark:bg-[#0C6E5F] dark:text-white dark:hover:bg-[#108B78] sm:w-max sm:px-8 sm:py-3 sm:text-base"
+					className={cn(
+						"inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0C6E5F] bg-[#0C6E5F] px-7 py-2.5 text-sm font-medium text-white shadow-lg transition duration-300 hover:bg-[#0A5A4E] dark:border-[#4FD1B5] dark:bg-[#0C6E5F] dark:text-white dark:hover:bg-[#108B78] sm:w-max sm:px-8 sm:py-3 sm:text-base",
+						className,
+					)}
 					onClick={() => modalOpenHandler(true)}
 				>
-					Donate
+					{label}
 				</button>
 			)}
 			{isModalOpen && (

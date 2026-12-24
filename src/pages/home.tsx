@@ -10,6 +10,7 @@ import PressAndMedia from "../components/PressAndMedia";
 import Seo from "../components/Seo";
 import UpcomingEventBanner from "../components/UpcomingEventBanner";
 import VideoShowcase from "../components/VideoShowcase";
+import WaysToEngage from "../components/WaysToEngage";
 import XUpdatesSection from "../components/XUpdatesSection";
 import {
 	breadcrumbSchema,
@@ -41,17 +42,31 @@ export default function Home() {
 					breadcrumbSchema([{ name: "Home", path: "/" }]),
 				]}
 			/>
+			{/* 1. Live Pulse & First Impression */}
 			<UpcomingEventBanner variant="compact" />
 			<HeroDetails />
+
+			{/* 2. Who We Are & Measurable Impact */}
 			<HomeStats />
+
+			{/* 3. Choose Your Path: Join, Partner on Events, Sponsor, or Donate */}
+			<WaysToEngage />
+
+			{/* 4. Proof of Execution: Flagship Events & Weekly Cadence */}
 			<Hackathon />
-			<VideoShowcase />
-			<XUpdatesSection />
+
+			{/* 5. Ecosystem & Institutional Credibility */}
 			<Partners />
 			<PressAndMedia showPartnerships />
-			<NewsPulse />
+
+			{/* 6. Human Social Proof from Real Builders */}
 			<CommunityVoice />
+
+			{/* 7. Ongoing Activity & Ecosystem Pulse */}
+			<VideoShowcase />
+			<XUpdatesSection />
 			<BlogHighlights partial />
+			<NewsPulse />
 		</>
 	);
 }

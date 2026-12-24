@@ -238,7 +238,7 @@ const BlogHighlights = ({
 
 	// --- Render Articles ---
 	const displayArticles = partial
-		? articles.slice(0, 5)
+		? articles.slice(0, 3)
 		: articles.slice(0, visibleCount);
 	const featuredArticle =
 		displayArticles.length > 0 ? displayArticles[0] : null;
