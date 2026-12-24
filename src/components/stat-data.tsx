@@ -41,7 +41,7 @@ const StatCard = ({
 const StatData = () => {
 	return (
 		<FadeInStagger>
-			<div className="grid w-full grid-cols-1 gap-8 text-center md:mb-16 md:grid-cols-3">
+			<div className="grid w-full grid-cols-1 gap-6 text-center md:grid-cols-3 md:gap-8">
 				<FadeIn>
 					<StatCard
 						// prefix="$"

@@ -217,7 +217,7 @@ const BlogHighlights = ({
 	const otherArticles = displayArticles.slice(1);
 
 	return (
-		<section className="container mx-auto w-11/12 py-8">
+		<section className="container mx-auto w-11/12 py-14 md:py-20">
 			{!noDescription && (
 				<div className="mb-8 text-start">
 					<AnimatedText

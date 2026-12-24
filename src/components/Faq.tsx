@@ -9,7 +9,7 @@ import { FadeIn, FadeInStagger } from "./FadeIn";
  */
 const Faq = () => {
 	return (
-		<section className="container mx-auto px-6 py-16">
+		<section className="container mx-auto w-11/12 py-14 md:py-20">
 			<div className="mb-8 text-start md:mb-12">
 				<p className="text-sm text-[#9E9E9E] md:mb-4 md:text-base">
 					Frequently Asked Questions
@@ -22,7 +22,7 @@ const Faq = () => {
 				/>
 			</div>
 
-			<FadeInStagger className="mx-auto max-w-4xl space-y-4">
+			<FadeInStagger className="max-w-4xl space-y-4">
 				{faqs.map(faq => (
 					<FadeIn key={faq.question}>
 						<details className="group rounded-lg border-[1.5px] border-[#F2F2F2] p-6 dark:border-[#272727] dark:bg-[#090909]">

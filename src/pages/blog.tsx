@@ -23,7 +23,7 @@ export default function Blog() {
 					]),
 				]}
 			/>
-			<section className="container mx-auto mt-4 w-11/12 transition-all duration-300 md:mt-40">
+			<section className="container mx-auto mt-6 w-11/12 transition-all duration-300 md:mt-20">
 				<div className="text-start">
 					<AnimatedText
 						el="h1"

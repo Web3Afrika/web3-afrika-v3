@@ -66,7 +66,7 @@ const TeamMemberCard = ({
 
 const TeamSection = () => {
 	return (
-		<div className="container mx-auto space-y-6 px-6 py-16 md:space-y-12">
+		<div className="container mx-auto w-11/12 space-y-6 py-14 md:space-y-12 md:py-20">
 			<div className="space-y-2 text-start md:space-y-4">
 				<p className="text-sm text-[#9E9E9E] md:text-base">Our Team</p>
 				<AnimatedText
@@ -79,7 +79,7 @@ const TeamSection = () => {
 					Meet the Visionaries Driving Web3 Afrika Forward
 				</h2> */}
 			</div>
-			<FadeInStagger className="grid max-w-7xl grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
+			<FadeInStagger className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
 				{teamMembers.map((member, index) => (
 					<TeamMemberCard
 						key={index}
