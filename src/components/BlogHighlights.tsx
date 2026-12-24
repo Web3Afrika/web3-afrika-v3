@@ -40,6 +40,9 @@ const snapshotImageByLink = new Map(
 		.map(a => [a.link, a.imageUrl as string]),
 );
 
+const INITIAL_BLOG_COUNT = 7;
+const BLOG_LOAD_STEP = 6;
+
 const BlogHighlights = ({
 	noDescription,
 	partial,
@@ -48,6 +51,7 @@ const BlogHighlights = ({
 	partial?: boolean;
 }) => {
 	const [articles, setArticles] = useState<RSSItem[]>(snapshotArticles);
+	const [visibleCount, setVisibleCount] = useState(INITIAL_BLOG_COUNT);
 	const [isLoading, setIsLoading] = useState(snapshotArticles.length === 0);
 	const [error, setError] = useState<string | null>(null);
 
@@ -233,10 +237,14 @@ const BlogHighlights = ({
 	}
 
 	// --- Render Articles ---
-	const displayArticles = partial ? articles.slice(0, 5) : articles;
+	const displayArticles = partial
+		? articles.slice(0, 5)
+		: articles.slice(0, visibleCount);
 	const featuredArticle =
 		displayArticles.length > 0 ? displayArticles[0] : null;
 	const otherArticles = displayArticles.slice(1);
+	const hasMoreBlog = !partial && visibleCount < articles.length;
+	const remainingBlog = Math.max(0, articles.length - displayArticles.length);
 
 	return (
 		<section className="container mx-auto w-11/12 py-10 md:py-20">
@@ -314,7 +322,7 @@ const BlogHighlights = ({
 					</FadeIn>
 				)}
 				{otherArticles.length > 0 && (
-					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-3 md:grid-cols-1 lg:grid-cols-2">
+					<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:col-span-3 md:gap-6">
 						{otherArticles.map(article => (
 							<FadeIn
 								key={article.id}
@@ -366,6 +374,31 @@ const BlogHighlights = ({
 					</div>
 				)}
 			</FadeInStagger>
+
+			{!partial && articles.length > INITIAL_BLOG_COUNT && (
+				<div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
+					<p className="text-xs text-[#757575] dark:text-[#8E8E8E] sm:text-sm">
+						Showing {displayArticles.length} of {articles.length} articles
+					</p>
+					{hasMoreBlog ? (
+						<button
+							type="button"
+							onClick={() => setVisibleCount(prev => prev + BLOG_LOAD_STEP)}
+							className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-7 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+						>
+							Load More Articles ({remainingBlog} more)
+						</button>
+					) : (
+						<button
+							type="button"
+							onClick={() => setVisibleCount(INITIAL_BLOG_COUNT)}
+							className="inline-flex items-center justify-center rounded-full border border-[#DCDCDC] px-5 py-2 text-xs font-medium text-[#525252] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
+						>
+							Show Less
+						</button>
+					)}
+				</div>
+			)}
 		</section>
 	);
 };

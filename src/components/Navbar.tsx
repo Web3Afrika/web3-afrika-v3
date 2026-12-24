@@ -42,7 +42,7 @@ const Navbar = () => {
 				<Logo className="fill-black dark:fill-white" />
 			</Link>
 
-			<div className="hidden items-center gap-1 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-1.5 dark:border-[#1E1E1E] dark:bg-[#111111] md:flex">
+			<div className="hidden items-center gap-1 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-1.5 dark:border-[#1E1E1E] dark:bg-[#111111] lg:flex">
 				{navLinks.map(link => {
 					const isActive = activePath === normalizePath(link.href);
 					return (
@@ -51,7 +51,7 @@ const Navbar = () => {
 							to={link.href}
 							aria-current={isActive ? "page" : undefined}
 							className={cn(
-								"rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all duration-150 active:scale-95",
+								"whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150 active:scale-95",
 								isActive
 									? "bg-white text-[#1F1F1F] shadow-sm dark:bg-[#222222] dark:text-white"
 									: "text-[#666666] hover:bg-black/5 hover:text-[#1F1F1F] active:bg-[#0C6E5F]/15 dark:text-[#A8A8A8] dark:hover:bg-white/10 dark:hover:text-white",
@@ -63,7 +63,7 @@ const Navbar = () => {
 				})}
 			</div>
 
-			<div className="hidden items-center md:flex">
+			<div className="hidden items-center lg:flex">
 				<div className="flex items-center gap-4">
 					<ThemeToggle />
 					<DonateButton isText />
@@ -76,7 +76,7 @@ const Navbar = () => {
 				aria-label="Open navigation menu"
 				aria-expanded={isModalOpen}
 				onClick={() => modalOpenHandler(true)}
-				className="cursor-pointer rounded-lg p-1.5 transition-transform duration-150 active:scale-90 md:hidden"
+				className="cursor-pointer rounded-lg p-1.5 transition-transform duration-150 active:scale-90 lg:hidden"
 			>
 				<ModalTrigger stroke={darkMode ? "#FFFFFF" : "#000000"} />
 			</button>
@@ -115,7 +115,7 @@ const Modal = ({
 				onClick={modalOpenHandler}
 				aria-hidden="true"
 			></div>
-			<div className="container relative top-24 z-50 mx-auto w-11/12 overflow-hidden rounded-2xl bg-white p-6 shadow-lg dark:bg-[#121212]">
+			<div className="container relative top-12 z-50 mx-auto max-h-[85vh] w-11/12 max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-lg dark:bg-[#121212] sm:top-20">
 				<div className="flex items-center justify-between">
 					<Logo className="fill-black dark:fill-white" />
 					<div className="flex items-center gap-3">

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { AnimatedText } from "../components/animated-text";
@@ -24,7 +25,23 @@ const EVENTS_TITLE = "Web3 Afrika Events | Hackathons, Workshops & X Spaces";
 const EVENTS_DESCRIPTION =
 	"Join Web3 Afrika X Spaces, hackathons, developer sprints (Mantle, Monad, Arbitrum, Scroll), and free workshops in Africa.";
 
+const INITIAL_CO_ORGANIZED = 6;
+const INITIAL_SESSIONS = 8;
+
 export default function Events() {
+	const [showAllCoOrganized, setShowAllCoOrganized] = useState(false);
+	const [visibleSessionsCount, setVisibleSessionsCount] =
+		useState(INITIAL_SESSIONS);
+
+	const visibleCoOrganized = showAllCoOrganized
+		? coOrganizedEvents
+		: coOrganizedEvents.slice(0, INITIAL_CO_ORGANIZED);
+	const visibleSessions = upcomingEvents.slice(0, visibleSessionsCount);
+	const remainingSessions = Math.max(
+		0,
+		upcomingEvents.length - visibleSessions.length,
+	);
+
 	return (
 		<>
 			<Seo
@@ -167,7 +184,7 @@ export default function Events() {
 						</div>
 					</div>
 					<FadeIn className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-						{coOrganizedEvents.map(event => (
+						{visibleCoOrganized.map(event => (
 							<a
 								key={event.id}
 								href={event.link}
@@ -198,6 +215,19 @@ export default function Events() {
 							</a>
 						))}
 					</FadeIn>
+					{coOrganizedEvents.length > INITIAL_CO_ORGANIZED && (
+						<div className="mt-6 flex justify-center">
+							<button
+								type="button"
+								onClick={() => setShowAllCoOrganized(prev => !prev)}
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+							>
+								{showAllCoOrganized
+									? "Show Less"
+									: `Load More Events (${coOrganizedEvents.length - INITIAL_CO_ORGANIZED} more)`}
+							</button>
+						</div>
+					)}
 				</div>
 
 				<div>
@@ -207,25 +237,22 @@ export default function Events() {
 						once
 						className="mb-6 text-base text-[#292929] dark:text-white md:mb-12 md:text-3xl"
 					/>
-					{/* <h3 className="mb-6 text-base text-[#292929] dark:text-white md:mb-12 md:text-3xl">
-						Other Events
-					</h3> */}
-					<FadeIn className="mb-12 divide-y divide-[#F2F2F2] border-b border-t border-[#F2F2F2] dark:divide-[#272727] dark:border-[#272727] md:divide-[#E5E5E5] md:border-[#E5E5E5]">
-						{upcomingEvents.map(item => (
+					<FadeIn className="mb-6 divide-y divide-[#F2F2F2] border-b border-t border-[#F2F2F2] dark:divide-[#272727] dark:border-[#272727] md:divide-[#E5E5E5] md:border-[#E5E5E5]">
+						{visibleSessions.map(item => (
 							<div
 								key={item.id}
-								className="flex items-center px-2 py-4 transition-colors hover:bg-gray-50 dark:hover:bg-[#111111] md:grid md:grid-cols-4"
+								className="flex items-center gap-3 px-2 py-4 transition-colors hover:bg-gray-50 dark:hover:bg-[#111111] md:grid md:grid-cols-4"
 							>
-								<div className="col-span-2 flex-1 text-[#292929] dark:text-[#E5E5E5]">
+								<div className="col-span-2 flex-1 text-sm text-[#292929] dark:text-[#E5E5E5] sm:text-base">
 									<span>{item.name}</span>
-									<span className="block text-sm text-[#525252] dark:text-[#9E9E9E] md:hidden">
+									<span className="mt-0.5 block text-xs text-[#525252] dark:text-[#9E9E9E] md:hidden">
 										{item.platform}
 									</span>
 								</div>
-								<div className="hidden text-[#525252] dark:text-[#BDBDBD] md:block">
+								<div className="hidden text-sm text-[#525252] dark:text-[#BDBDBD] md:block">
 									{item.platform}
 								</div>
-								<div className="flex justify-end">
+								<div className="flex shrink-0 justify-end">
 									<a
 										href={item.link}
 										target="_blank"
@@ -239,6 +266,31 @@ export default function Events() {
 							</div>
 						))}
 					</FadeIn>
+					{upcomingEvents.length > INITIAL_SESSIONS && (
+						<div className="mb-12 flex flex-col items-center justify-center gap-2 text-center">
+							<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
+								Showing {visibleSessions.length} of {upcomingEvents.length}{" "}
+								sessions
+							</p>
+							{remainingSessions > 0 ? (
+								<button
+									type="button"
+									onClick={() => setVisibleSessionsCount(prev => prev + 10)}
+									className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+								>
+									Load More Sessions ({remainingSessions} more)
+								</button>
+							) : (
+								<button
+									type="button"
+									onClick={() => setVisibleSessionsCount(INITIAL_SESSIONS)}
+									className="inline-flex items-center justify-center rounded-full border border-[#DCDCDC] px-5 py-2 text-xs font-medium text-[#525252] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
+								>
+									Show Less
+								</button>
+							)}
+						</div>
+					)}
 				</div>
 			</section>
 		</>

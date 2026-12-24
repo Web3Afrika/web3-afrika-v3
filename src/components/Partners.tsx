@@ -12,13 +12,24 @@ const FILTERS: { id: PartnerFilter; label: string }[] = [
 	{ id: "community", label: "Communities & Campuses" },
 ];
 
+const INITIAL_PARTNERS = 12;
+
 const Partners = () => {
 	const [activeFilter, setActiveFilter] = useState<PartnerFilter>("all");
+	const [visibleCount, setVisibleCount] = useState(INITIAL_PARTNERS);
 
 	const filtered = useMemo(() => {
 		if (activeFilter === "all") return partners;
 		return partners.filter(p => p.category === activeFilter);
 	}, [activeFilter]);
+
+	const handleFilterChange = (filter: PartnerFilter) => {
+		setActiveFilter(filter);
+		setVisibleCount(INITIAL_PARTNERS);
+	};
+
+	const visiblePartners = filtered.slice(0, visibleCount);
+	const remaining = Math.max(0, filtered.length - visiblePartners.length);
 
 	return (
 		<section className="container mx-auto w-11/12 py-10 md:py-20">
@@ -61,7 +72,7 @@ const Partners = () => {
 								type="button"
 								role="tab"
 								aria-selected={isActive}
-								onClick={() => setActiveFilter(tab.id)}
+								onClick={() => handleFilterChange(tab.id)}
 								className={cn(
 									"inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm",
 									isActive
@@ -87,7 +98,7 @@ const Partners = () => {
 			</FadeIn>
 
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-6">
-				{filtered.map(partner => (
+				{visiblePartners.map(partner => (
 					<a
 						key={partner.id}
 						target="_blank"
@@ -117,6 +128,31 @@ const Partners = () => {
 					</a>
 				))}
 			</div>
+
+			{filtered.length > INITIAL_PARTNERS && (
+				<div className="mt-8 flex flex-col items-center justify-center gap-2 text-center">
+					<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
+						Showing {visiblePartners.length} of {filtered.length} partners
+					</p>
+					{remaining > 0 ? (
+						<button
+							type="button"
+							onClick={() => setVisibleCount(filtered.length)}
+							className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+						>
+							<span>Load More Partners ({remaining} more)</span>
+						</button>
+					) : (
+						<button
+							type="button"
+							onClick={() => setVisibleCount(INITIAL_PARTNERS)}
+							className="inline-flex items-center justify-center rounded-full border border-[#DCDCDC] px-5 py-2 text-xs font-medium text-[#525252] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
+						>
+							Show Less
+						</button>
+					)}
+				</div>
+			)}
 		</section>
 	);
 };

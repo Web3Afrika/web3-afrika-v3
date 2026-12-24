@@ -23,10 +23,14 @@ const VIDEOS_TITLE = "Web3 Afrika Videos | Web3 Workshops, Talks & Recaps";
 const VIDEOS_DESCRIPTION =
 	"Watch Web3 Afrika technical workshops, smart contract talks, and community event recaps directly from our YouTube channel.";
 
+const INITIAL_VIDEOS = 6;
+const LOAD_MORE_VIDEOS = 6;
+
 const snapshotVideos = youtubeFeed.items as YouTubeVideo[];
 
 export default function Videos() {
 	const [videos, setVideos] = useState<YouTubeVideo[]>(snapshotVideos);
+	const [visibleCount, setVisibleCount] = useState(INITIAL_VIDEOS);
 	const [activeVideo, setActiveVideo] = useState<YouTubeVideo | null>(
 		snapshotVideos[0] ?? null,
 	);
@@ -205,7 +209,7 @@ export default function Videos() {
 				)}
 
 				<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-					{videos.map(video => {
+					{videos.slice(0, visibleCount).map(video => {
 						const isSelected = activeVideo?.id === video.id;
 						return (
 							<article
@@ -279,6 +283,33 @@ export default function Videos() {
 						);
 					})}
 				</div>
+
+				{videos.length > INITIAL_VIDEOS && (
+					<div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
+						<p className="text-xs text-[#757575] dark:text-[#8E8E8E] sm:text-sm">
+							Showing {Math.min(visibleCount, videos.length)} of {videos.length}{" "}
+							videos
+						</p>
+						{visibleCount < videos.length ? (
+							<button
+								type="button"
+								onClick={() => setVisibleCount(prev => prev + LOAD_MORE_VIDEOS)}
+								className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-7 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+							>
+								Load More Videos ({videos.length - visibleCount} more)
+							</button>
+						) : (
+							<a
+								href={YOUTUBE_CHANNEL_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#E4212A] px-6 py-2.5 text-sm font-medium text-[#E4212A] transition-colors hover:bg-[#E4212A] hover:text-white dark:border-[#FF7A80] dark:text-[#FF7A80] dark:hover:bg-[#E4212A] dark:hover:text-white sm:w-auto"
+							>
+								Watch All Videos on YouTube &rarr;
+							</a>
+						)}
+					</div>
+				)}
 			</section>
 		</>
 	);
