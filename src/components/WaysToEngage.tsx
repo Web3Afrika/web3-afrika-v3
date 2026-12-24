@@ -25,10 +25,8 @@ const WaysToEngage = () => {
 				>
 					How You Can Build, Partner, or Support Us
 				</h2>
-				<p className="mt-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base">
-					Whether you are an African developer ready to ship, a protocol team
-					launching regional events, a brand sponsoring education, or a public
-					goods donor, pick your path below.
+				<p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base">
+					Pick your path as a builder, protocol partner, sponsor, or donor.
 				</p>
 			</FadeIn>
 
@@ -43,9 +41,8 @@ const WaysToEngage = () => {
 							Join the Community
 						</h3>
 						<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
-							Get free Solidity and Web3 training, daily code support,
-							mentorship, hackathons, bounties, and global job leads alongside
-							12,500+ African builders.
+							Free Web3 training, mentorship, bounties, and global jobs with
+							12,500+ builders.
 						</p>
 					</div>
 					<div className="mt-6 space-y-2.5 pt-2">
@@ -76,9 +73,8 @@ const WaysToEngage = () => {
 							Partner on Events
 						</h3>
 						<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
-							Co-host high-energy developer blitzes, hackathons, technical
-							workshops, X Spaces, and campus activations directly with 2,100+
-							active African developers.
+							Co-host hackathons, developer blitzes, workshops, and X Spaces
+							across Africa.
 						</p>
 					</div>
 					<div className="mt-6 space-y-2.5 pt-2">
@@ -107,9 +103,8 @@ const WaysToEngage = () => {
 							Sponsor Programs
 						</h3>
 						<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
-							Fund flagship hackathons, developer fellowships, scholarships, and
-							regional builder tracks through our registered non-profit arm with
-							transparent impact reporting.
+							Fund hackathons, fellowships, and builder tracks with transparent
+							impact reporting.
 						</p>
 					</div>
 					<div className="mt-6 space-y-2.5 pt-2">
@@ -136,9 +131,8 @@ const WaysToEngage = () => {
 							Donate to the Mission
 						</h3>
 						<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
-							Help keep Web3 education, workshops, and community access 100%
-							free across Africa via transparent on-chain donations on Ethereum,
-							Arbitrum, Optimism, and Scroll.
+							Keep Web3 education free across Africa via transparent on-chain
+							support.
 						</p>
 					</div>
 					<div className="mt-6 space-y-2.5 pt-2">

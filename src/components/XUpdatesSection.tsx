@@ -97,11 +97,8 @@ const XUpdatesSection = () => {
 								<h3 className="text-base font-semibold leading-snug text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5]">
 									{post.title}
 								</h3>
-								<p className="text-xs leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-sm">
-									{post.body}
-								</p>
 							</div>
-							<div className="mt-4 flex items-center justify-between pt-2 text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+							<div className="mt-5 flex items-center justify-between pt-2 text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 								<span>@web3afrika</span>
 								<span>Open on X &rarr;</span>
 							</div>

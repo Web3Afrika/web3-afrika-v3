@@ -256,9 +256,8 @@ const BlogHighlights = ({
 						once
 						className="text-2xl font-semibold text-[#292929] dark:text-white sm:text-3xl md:text-4xl"
 					/>
-					<p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base md:mt-4 md:text-xl">
-						Stay informed with the latest news, trends, and stories shaping Web3
-						innovation across Africa and the diaspora.
+					<p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base">
+						Stories, tutorials, and Web3 updates from Africa and the diaspora.
 					</p>
 					<div className="mt-4 flex flex-wrap items-center gap-4">
 						<Link
@@ -304,7 +303,12 @@ const BlogHighlights = ({
 									{featuredArticle.title}
 								</a>
 							</h2>
-							<p className="mb-4 line-clamp-3 text-sm text-[#9E9E9E] md:text-base">
+							<p
+								className={cn(
+									"mb-4 text-sm text-[#9E9E9E] md:text-base",
+									partial ? "line-clamp-2" : "line-clamp-3",
+								)}
+							>
 								{featuredArticle.content}
 							</p>
 							<span className="mb-5 block text-xs text-[#5D5D5D] dark:text-gray-400 md:text-sm">
@@ -352,9 +356,11 @@ const BlogHighlights = ({
 												{article.title}
 											</a>
 										</h2>
-										<p className="mb-3 line-clamp-2 text-xs text-[#9E9E9E] md:text-sm">
-											{article.content}
-										</p>
+										{!partial && (
+											<p className="mb-3 line-clamp-2 text-xs text-[#9E9E9E] md:text-sm">
+												{article.content}
+											</p>
+										)}
 									</div>
 
 									<span className="mb-4 mt-auto block text-xs text-[#5D5D5D] dark:text-gray-400 md:text-sm">

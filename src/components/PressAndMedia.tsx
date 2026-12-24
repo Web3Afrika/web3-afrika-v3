@@ -13,8 +13,10 @@ const INITIAL_PARTNERSHIPS = 3;
  */
 const PressAndMedia = ({
 	showPartnerships = false,
+	compact = false,
 }: {
 	showPartnerships?: boolean;
+	compact?: boolean;
 }) => {
 	const [showAllPress, setShowAllPress] = useState(false);
 	const [showAllPartnerships, setShowAllPartnerships] = useState(false);
@@ -68,9 +70,9 @@ const PressAndMedia = ({
 						Trusted Impact Across Africa&apos;s Web3 Ecosystem
 					</h2>
 					<p className="mt-2 max-w-2xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
-						As a pan-African non-profit community operating since April 2022,
-						our work onboarding and educating African builders has been featured
-						by leading technology media and global developer organizations.
+						{compact
+							? "Featured by leading tech media and global developer ecosystems."
+							: "As a pan-African non-profit community operating since April 2022, our work onboarding and educating African builders has been featured by leading technology media and global developer organizations."}
 					</p>
 				</div>
 				<div className="w-full shrink-0 sm:w-auto">
@@ -93,7 +95,7 @@ const PressAndMedia = ({
 									{item.category}
 								</span>
 							</div>
-							<h3 className="mb-2.5 text-base font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-lg">
+							<h3 className="text-base font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-lg">
 								<a
 									href={item.url}
 									target="_blank"
@@ -103,9 +105,11 @@ const PressAndMedia = ({
 									{item.title}
 								</a>
 							</h3>
-							<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
-								{item.summary}
-							</p>
+							{!compact && (
+								<p className="mt-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
+									{item.summary}
+								</p>
+							)}
 						</div>
 						<a
 							href={item.url}
@@ -145,9 +149,9 @@ const PressAndMedia = ({
 							Ecosystem &amp; Community Collaborations
 						</h3>
 						<p className="mt-2 max-w-2xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
-							From global blockchain foundations to grassroots African developer
-							communities, partners trust Web3 Afrika to execute workshops,
-							hackathons, scholarships, and regional builder programs.
+							{compact
+								? "Global protocols and grassroots communities partnering with Web3 Afrika."
+								: "From global blockchain foundations to grassroots African developer communities, partners trust Web3 Afrika to execute workshops, hackathons, scholarships, and regional builder programs."}
 						</p>
 					</div>
 
@@ -169,12 +173,14 @@ const PressAndMedia = ({
 											{item.role}
 										</span>
 									</div>
-									<h4 className="mb-1.5 text-base font-semibold text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5]">
+									<h4 className="text-base font-semibold text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5]">
 										{item.title}
 									</h4>
-									<p className="text-xs leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-sm">
-										{item.summary}
-									</p>
+									{!compact && (
+										<p className="mt-1.5 text-xs leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-sm">
+											{item.summary}
+										</p>
+									)}
 								</div>
 								<span className="mt-4 inline-block text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 									View Announcement &rarr;
@@ -211,14 +217,12 @@ const PressAndMedia = ({
 							Impact
 						</h3>
 						<p className="max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#C4C4C4]">
-							Originating as a Developer DAO spin-off (web3afrika.eth) and
-							powered by{" "}
+							Powered by{" "}
 							<strong className="font-medium text-[#1F1F1F] dark:text-white">
 								Innovanza Empowerment Foundation
 							</strong>
-							, Web3 Afrika keeps education, hackathons, and mentorship free and
-							accessible for African builders, supported by transparent on-chain
-							donations and 22+ ecosystem partners.
+							, Web3 Afrika keeps education, hackathons, and mentorship free for
+							African builders.
 						</p>
 					</div>
 					<div className="flex w-full shrink-0 flex-wrap gap-3 sm:w-auto">

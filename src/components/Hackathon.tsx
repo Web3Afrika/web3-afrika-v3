@@ -12,8 +12,7 @@ const featuredPrograms = [
 		title: "Monad Blitz × Web3Afrika",
 		tag: "2026 · Ecosystem Sprint",
 		accent: "bg-[#EB9122] text-white",
-		description:
-			"High-energy developer blitz accelerating smart-contract adoption and collaboration across the Monad ecosystem.",
+		description: "Smart-contract developer sprint across the Monad ecosystem.",
 		image: MonadPhoto,
 		alt: "Participants at the Monad Blitz x Web3Afrika developer event",
 	},
@@ -21,8 +20,7 @@ const featuredPrograms = [
 		title: "Web3Afrika × Mantle",
 		tag: "2025 · L2 Builder Meetup",
 		accent: "bg-[#E4212A] text-white",
-		description:
-			"Onboarding African builders onto Mantle with technical deep dives, builder grants guidance, and live demos.",
+		description: "Technical deep dives, builder grants, and live demos.",
 		image: MantlePhoto,
 		alt: "Community session at the Web3Afrika x Mantle event",
 	},
@@ -30,8 +28,7 @@ const featuredPrograms = [
 		title: "Build Afrika Event",
 		tag: "2025 · Flagship Event",
 		accent: "bg-[#0C6E5F] text-white",
-		description:
-			"Hands-on workshops, mentorship, and networking equipping African developers to ship production Web3 applications.",
+		description: "Flagship workshops, mentorship, and live product demos.",
 		image: BuildAfrikaPhoto,
 		alt: "Developers building together at the Build Afrika event",
 	},
@@ -40,23 +37,19 @@ const featuredPrograms = [
 const communityCadence = [
 	{
 		title: "Discord Builder Channels",
-		detail:
-			"Daily Solidity/Web3 help, code reviews, bounties, and ecosystem job leads.",
+		detail: "Daily Solidity help, code reviews, and bounties.",
 	},
 	{
 		title: "Technical Workshops",
-		detail:
-			"Practical sessions covering smart contracts, L2s, ZK, and account abstraction.",
+		detail: "Hands-on smart contracts, L2s, and ZK sessions.",
 	},
 	{
 		title: "X (Twitter) Spaces",
-		detail:
-			"Live conversations with African founders, protocol teams, and DevRel leaders.",
+		detail: "Live talks with founders and DevRel leaders.",
 	},
 	{
 		title: "In-Person Hackathons",
-		detail:
-			"Hands-on meetups and builder events across Lagos and pan-African hubs.",
+		detail: "Meetups and hackathons across African hubs.",
 	},
 ];
 

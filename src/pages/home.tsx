@@ -57,7 +57,7 @@ export default function Home() {
 
 			{/* 5. Ecosystem & Institutional Credibility */}
 			<Partners />
-			<PressAndMedia showPartnerships />
+			<PressAndMedia showPartnerships compact />
 
 			{/* 6. Human Social Proof from Real Builders */}
 			<CommunityVoice />

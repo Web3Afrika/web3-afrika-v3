@@ -14,10 +14,9 @@ const DonateSection = () => {
 					<h2 className="max-w-lg text-2xl font-semibold leading-snug text-white md:text-4xl">
 						Ready to Shape Africa&apos;s Web3 Future Together?
 					</h2>
-					<p className="max-w-lg text-sm leading-relaxed text-[#E6E6E6] sm:text-base">
-						Co-host developer events, sponsor free builder programs, donate to
-						keep Web3 education accessible, or join 12,500+ African builders in
-						our community.
+					<p className="max-w-md text-sm leading-relaxed text-[#E6E6E6] sm:text-base">
+						Co-host events, sponsor builder programs, donate to free Web3
+						education, or join 12,500+ African builders.
 					</p>
 					<div className="grid grid-cols-1 gap-3 pt-1 sm:flex sm:flex-wrap sm:items-center">
 						<DonateButton label="Donate Now" />
