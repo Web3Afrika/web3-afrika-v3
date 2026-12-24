@@ -221,17 +221,18 @@ const BlogHighlights = ({
 			{!noDescription && (
 				<div className="mb-8 text-start">
 					<AnimatedText
+						el="h2"
 						text={["Insights and Updates"]}
 						once
 						className="text-4xl font-semibold text-[#292929] dark:text-white"
 					/>
-					<p className="mt-4 max-w-3xl text-xl text-[#9E9E9E]">
+					<p className="mt-4 max-w-3xl text-base text-[#525252] dark:text-[#BDBDBD] md:text-xl">
 						Stay informed with the latest news, trends, and stories shaping Web3
 						innovation across Africa and the diaspora.
 					</p>
 					<Link
 						to="/blog"
-						className="mt-4 inline-flex items-center gap-2 text-[#141414] transition-colors hover:text-[#0C6E5F] dark:text-white dark:hover:text-[#469F92]"
+						className="mt-4 inline-flex items-center gap-2 font-medium text-[#0C6E5F] transition-colors hover:underline dark:text-[#4FD1B5]"
 					>
 						<span>Enter Blog</span>
 						<ChevronRight className="h-5 w-5" />
@@ -244,19 +245,16 @@ const BlogHighlights = ({
 					<FadeIn className="grid grid-cols-1 gap-6 rounded-lg bg-[#FAFAFA] p-6 dark:bg-[#121212] md:col-span-3 md:grid-cols-9 md:gap-8 md:p-8">
 						<div className="flex aspect-video items-center justify-center overflow-hidden rounded-lg md:col-span-5 md:aspect-auto">
 							<img
-								src={
-									featuredArticle.imageUrl ||
-									"https://via.placeholder.com/600x400?text=Web3+Afrika"
-								}
+								src={featuredArticle.imageUrl || "/og-image.png"}
 								alt={featuredArticle.title}
 								className="h-full w-full object-cover"
 								loading="lazy"
+								decoding="async"
 								onError={e => {
-									const target = e.target as HTMLImageElement;
-									target.src =
-										"https://via.placeholder.com/600x400?text=Image+Error";
-									target.alt =
-										"Error loading image for " + featuredArticle.title;
+									const target = e.currentTarget;
+									if (target.dataset.fallbackApplied) return;
+									target.dataset.fallbackApplied = "true";
+									target.src = "/og-image.png";
 								}}
 							/>
 						</div>
@@ -284,7 +282,7 @@ const BlogHighlights = ({
 								target="_blank"
 								rel="noopener noreferrer"
 								href={featuredArticle.link}
-								className="inline-block w-fit rounded-full border border-[#0C6E5F] px-5 py-2 text-sm font-medium text-[#0C6E5F] shadow-md shadow-[#469F92]/20 transition-all duration-200 hover:bg-[#0C6E5F] hover:text-white hover:shadow-lg active:scale-95"
+								className="inline-block w-fit rounded-full border border-[#0C6E5F] px-5 py-2 text-sm font-medium text-[#0C6E5F] shadow-md shadow-[#469F92]/20 transition-all duration-200 hover:bg-[#0C6E5F] hover:text-white hover:shadow-lg active:scale-95 dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
 							>
 								Read Article
 							</a>
@@ -304,18 +302,16 @@ const BlogHighlights = ({
 									)}
 								>
 									<img
-										src={
-											article.imageUrl ||
-											"https://via.placeholder.com/400x225?text=Web3+Afrika"
-										}
+										src={article.imageUrl || "/og-image.png"}
 										alt={article.title}
 										className="absolute left-0 top-0 h-full w-full object-cover"
 										loading="lazy"
+										decoding="async"
 										onError={e => {
-											const target = e.target as HTMLImageElement;
-											target.src =
-												"https://via.placeholder.com/400x225?text=Image+Error";
-											target.alt = "Error loading image for " + article.title;
+											const target = e.currentTarget;
+											if (target.dataset.fallbackApplied) return;
+											target.dataset.fallbackApplied = "true";
+											target.src = "/og-image.png";
 										}}
 									/>
 								</div>
@@ -348,7 +344,7 @@ const BlogHighlights = ({
 										target="_blank"
 										rel="noopener noreferrer"
 										href={article.link}
-										className="mt-auto inline-block w-fit rounded-full border border-[#0C6E5F] px-5 py-2 text-sm font-medium text-[#0C6E5F] shadow-md shadow-[#469F92]/20 transition-all duration-200 hover:bg-[#0C6E5F] hover:text-white hover:shadow-lg active:scale-95"
+										className="mt-auto inline-block w-fit rounded-full border border-[#0C6E5F] px-5 py-2 text-sm font-medium text-[#0C6E5F] shadow-md shadow-[#469F92]/20 transition-all duration-200 hover:bg-[#0C6E5F] hover:text-white hover:shadow-lg active:scale-95 dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
 									>
 										Read Article
 									</a>

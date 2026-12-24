@@ -1,12 +1,6 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Switcher } from "./icons";
-
-const ThemeContext = createContext({
-	darkMode: false,
-	toggleDarkMode: () => {},
-});
-
-export const useTheme = () => useContext(ThemeContext);
+import { ThemeContext, useTheme } from "./theme-context";
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
 	// Deterministic initial value: matches the server render AND the inline

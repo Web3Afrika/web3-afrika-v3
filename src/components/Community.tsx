@@ -1,3 +1,4 @@
+import { DISCORD_URL } from "../lib/site";
 import { AnimatedText } from "./animated-text";
 import { FadeIn, FadeInStagger } from "./FadeIn";
 import { Discord, X } from "./icons";
@@ -7,53 +8,53 @@ const CommunitySection = () => {
 		<div className="container mx-auto mb-16 px-6 py-4">
 			<div className="mb-8 text-left">
 				<AnimatedText
+					el="h2"
 					text={["Join Our Community"]}
 					once
-					className="mb-4 text-4xl text-[#292929] dark:text-white"
+					className="mb-4 text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
 				/>
-				{/* <h2 className="mb-4 text-4xl text-[#292929] dark:text-white">
-					Join Our Community
-				</h2> */}
-				<FadeIn className="max-w-2xl text-[#757575]">
-					Empowering African builders through hackathons, bounties, and
-					opportunities to lead in the Web3 revolution
+				<FadeIn className="max-w-2xl text-[#525252] dark:text-[#BDBDBD]">
+					Connect with 12,500+ African developers, designers, and founders
+					shipping Web3 products together.
 				</FadeIn>
 			</div>
 
 			<FadeInStagger className="grid gap-8 md:grid-cols-2">
-				<FadeIn className="flex flex-col items-center space-y-2 rounded-xl p-8 text-center shadow-md dark:bg-[#0A0A0A]">
-					<X className="my-6 size-8 md:size-16" />
-					<h3 className="text-base font-medium text-[#292929] md:text-2xl">
+				<FadeIn className="flex flex-col items-center space-y-3 rounded-xl border border-[#ECECEC] bg-white p-8 text-center shadow-sm dark:border-[#222222] dark:bg-[#0A0A0A]">
+					<X className="my-4 size-8 md:size-14" />
+					<h3 className="text-lg font-semibold text-[#1F1F1F] dark:text-white md:text-2xl">
 						X (Formerly Twitter)
 					</h3>
-					<p className="p-2 text-[#9E9E9E]">
-						Empowering African builders through hackathons, bounties, and
-						opportunities to lead in the Web3 revolution
-					</p>
-					<a
-						href="https://x.com/web3afrika"
-						className="rounded-full border border-[#0C6E5F] px-6 py-2 text-[#0C6E5F] shadow-xl shadow-[#469F9214] transition duration-300 hover:bg-[#0A5A4E] hover:text-white"
-					>
-						Join Community
-					</a>
-				</FadeIn>
-
-				<FadeIn className="flex flex-col items-center space-y-2 rounded-xl p-8 text-center shadow-md dark:bg-[#0A0A0A]">
-					<Discord className="my-6 size-8 md:size-16" />
-					<h3 className="text-base font-medium text-[#292929] md:text-2xl">
-						Discord
-					</h3>
-					<p className="p-2 text-[#9E9E9E]">
-						Empowering African builders through hackathons, bounties, and
-						opportunities to lead in the Web3 revolution
+					<p className="max-w-md p-2 text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-base">
+						Tune in to weekly X Spaces, live event coverage, ecosystem
+						announcements, and spotlights on African Web3 builders.
 					</p>
 					<a
 						target="_blank"
-						rel="noreferrer"
-						href={import.meta.env.VITE_DISCORD_URL}
-						className="rounded-full border border-[#0C6E5F] px-6 py-2 text-[#0C6E5F] shadow-xl shadow-[#469F9214] transition duration-300 hover:bg-[#0A5A4E] hover:text-white"
+						rel="noopener noreferrer"
+						href="https://x.com/web3afrika"
+						className="rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition duration-300 hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
 					>
-						Join Community
+						Follow @web3afrika
+					</a>
+				</FadeIn>
+
+				<FadeIn className="flex flex-col items-center space-y-3 rounded-xl border border-[#ECECEC] bg-white p-8 text-center shadow-sm dark:border-[#222222] dark:bg-[#0A0A0A]">
+					<Discord className="my-4 size-8 md:size-14" />
+					<h3 className="text-lg font-semibold text-[#1F1F1F] dark:text-white md:text-2xl">
+						Discord
+					</h3>
+					<p className="max-w-md p-2 text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-base">
+						Get hands-on developer help, team up for hackathons, access
+						bounties, mentorship, and Web3 job opportunities across Africa.
+					</p>
+					<a
+						target="_blank"
+						rel="noopener noreferrer"
+						href={DISCORD_URL}
+						className="rounded-full bg-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-white transition duration-300 hover:bg-[#0A5A4E]"
+					>
+						Join Discord Server
 					</a>
 				</FadeIn>
 			</FadeInStagger>

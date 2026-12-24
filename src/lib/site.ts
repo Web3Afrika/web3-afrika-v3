@@ -9,16 +9,34 @@ export const LOCALE = "en_US";
 export const DEFAULT_DESCRIPTION =
 	"Web3 Afrika is a pan-African community empowering the next wave of Web3 builders through education, hackathons, mentorship, and events. Founded by Idris Olubisi.";
 
+export const FOUNDING_DATE = "2022-04";
+export const CONTACT_EMAIL = "web3afrika@gmail.com";
+export const CALENDAR_URL = "https://calendar.app.google/ymuHJ6sbBrQt8xHj8";
+
+// Verified community Discord invite fallback in case VITE_DISCORD_URL is unset
+// or truncated in the hosting environment.
+export const DEFAULT_DISCORD_URL = "https://discord.com/invite/YMJ49PDTym";
+const rawDiscordUrl = import.meta.env.VITE_DISCORD_URL as string | undefined;
+export const DISCORD_URL =
+	rawDiscordUrl &&
+	/^https:\/\/(discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]+/.test(
+		rawDiscordUrl.trim(),
+	)
+		? rawDiscordUrl.trim()
+		: DEFAULT_DISCORD_URL;
+
 // 1200x630 social share image (see public/og-image.png).
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 // Canonical outbound profiles — reused as schema.org `sameAs` links.
 export const ORG_SAME_AS = [
 	"https://x.com/web3afrika",
-	"https://twitter.com/web3afrika",
 	"https://www.linkedin.com/company/web3afrika",
-	"https://blog.web3afrika.com",
 	"https://www.youtube.com/@web3afrika",
+	"https://www.instagram.com/web3afrika",
+	"https://blog.web3afrika.com",
+	"https://web3afrika.substack.com",
+	DEFAULT_DISCORD_URL,
 ];
 
 export const FOUNDER = {

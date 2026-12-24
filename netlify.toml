@@ -11,6 +11,15 @@
 	status = 301
 	force = true
 
+[[headers]]
+	for = "/*"
+
+	[headers.values]
+		X-Content-Type-Options = "nosniff"
+		X-Frame-Options = "SAMEORIGIN"
+		Referrer-Policy = "strict-origin-when-cross-origin"
+		Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
 # Vite puts a content hash in every filename under /assets, so browsers can
 # keep these files for good. A changed file gets a new name.
 [[headers]]

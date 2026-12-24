@@ -59,7 +59,7 @@ export const AnimatedText = ({
 		}
 
 		return () => clearTimeout(timeout);
-	}, [isInView]);
+	}, [controls, isInView, repeatDelay]);
 
 	return (
 		<Wrapper className={className}>

@@ -9,6 +9,7 @@ import About from "./pages/about";
 import Blog from "./pages/blog";
 import Events from "./pages/events";
 import Home from "./pages/home";
+import NotFound from "./pages/not-found";
 
 // Root layout route: providers + scroll behaviour wrap every page.
 // Each page renders its own <Layout> (Navbar/Footer) inside the <Outlet />.
@@ -33,6 +34,8 @@ export const routes: RouteRecord[] = [
 			{ path: "blog", Component: Blog },
 			{ path: "events", Component: Events },
 			{ path: "discord", Component: RedirectToDiscord },
+			{ path: "404", Component: NotFound },
+			{ path: "*", Component: NotFound },
 		],
 	},
 ];

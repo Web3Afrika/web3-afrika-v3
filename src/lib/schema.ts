@@ -1,10 +1,13 @@
 // schema.org JSON-LD builders. Kept data-driven from src/constants.ts so the
 // structured data stays in sync with what's rendered on the page.
-import { teamMembers, upcomingEvents } from "../constants";
+import { majorEventsList, teamMembers, upcomingEvents } from "../constants";
 import {
 	absoluteUrl,
+	CALENDAR_URL,
+	CONTACT_EMAIL,
 	DEFAULT_DESCRIPTION,
 	FOUNDER,
+	FOUNDING_DATE,
 	ORG_SAME_AS,
 	SITE_NAME,
 	SITE_URL,
@@ -27,6 +30,17 @@ export function organizationSchema() {
 		image: absoluteUrl("/og-image.png"),
 		description: DEFAULT_DESCRIPTION,
 		slogan: "Empowering African Web3 Builders",
+		foundingDate: FOUNDING_DATE,
+		email: CONTACT_EMAIL,
+		contactPoint: [
+			{
+				"@type": "ContactPoint",
+				contactType: "partnerships",
+				email: CONTACT_EMAIL,
+				url: CALENDAR_URL,
+				availableLanguage: "English",
+			},
+		],
 		areaServed: "Africa",
 		knowsAbout: [
 			"Web3",
@@ -60,6 +74,7 @@ export function websiteSchema() {
 		"@id": WEBSITE_ID,
 		name: SITE_NAME,
 		url: SITE_URL,
+		description: DEFAULT_DESCRIPTION,
 		inLanguage: "en",
 		publisher: { "@id": ORG_ID },
 	};
@@ -109,32 +124,69 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
 	};
 }
 
-/** Events page: a valid ItemList of workshops/spaces (no invented dates). */
+/** Events page: ItemList covering flagship community events and recorded workshops/spaces. */
 export function eventsListSchema() {
+	const flagshipItems = majorEventsList.map(e => ({
+		name: e.title,
+		description: e.description,
+		url: absoluteUrl("/events"),
+	}));
+	const workshopItems = upcomingEvents.map(e => ({
+		name: e.name,
+		description: `${e.platform} hosted by Web3 Afrika`,
+		url: e.link,
+	}));
+
 	return {
 		"@context": "https://schema.org",
 		"@type": "ItemList",
 		name: "Web3 Afrika Events, Workshops & Spaces",
-		itemListElement: upcomingEvents.map((e, i) => ({
+		itemListElement: [...flagshipItems, ...workshopItems].map((e, i) => ({
 			"@type": "ListItem",
 			position: i + 1,
 			name: e.name,
-			url: e.link,
+			description: e.description,
+			url: e.url,
 		})),
 	};
 }
 
-/** Blog page: an ItemList of the latest posts, linking to Hashnode. */
-export function blogListSchema(posts: { title: string; link: string }[]) {
+interface BlogSchemaPost {
+	title: string;
+	link: string;
+	pubDate?: string;
+	author?: string;
+	description?: string;
+	image?: string;
+}
+
+/** Blog page: an ItemList of BlogPosting entries linking to Hashnode. */
+export function blogListSchema(posts: BlogSchemaPost[]) {
 	return {
 		"@context": "https://schema.org",
 		"@type": "ItemList",
 		name: "Web3 Afrika Blog",
-		itemListElement: posts.map((p, i) => ({
-			"@type": "ListItem",
-			position: i + 1,
-			name: p.title,
-			url: p.link,
-		})),
+		itemListElement: posts.map((p, i) => {
+			const parsedDate = p.pubDate ? Date.parse(p.pubDate) : Number.NaN;
+			return {
+				"@type": "ListItem",
+				position: i + 1,
+				item: {
+					"@type": "BlogPosting",
+					headline: p.title,
+					url: p.link,
+					...(p.description ? { description: p.description } : {}),
+					...(p.image ? { image: p.image } : {}),
+					...(!Number.isNaN(parsedDate)
+						? { datePublished: new Date(parsedDate).toISOString() }
+						: {}),
+					author: {
+						"@type": "Person",
+						name: p.author || SITE_NAME,
+					},
+					publisher: { "@id": ORG_ID },
+				},
+			};
+		}),
 	};
 }

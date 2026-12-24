@@ -7,19 +7,19 @@ const HomeStats = () => {
 	return (
 		<section className="container mx-auto px-6 py-16">
 			<FadeIn className="mb-12 max-w-4xl text-start">
-				<h2 className="mb-4 text-3xl text-[#5D5D5D] dark:text-white">
+				<h2 className="mb-4 text-2xl font-medium text-[#1F1F1F] dark:text-white md:text-3xl">
 					Web3 Afrika empowers Africans to lead in Web3 through education,
 					opportunities, and community.
 				</h2>
-				<p className="text-lg text-[#5D5D5D] dark:text-[#C0C0C0]">
+				<p className="text-base text-[#525252] dark:text-[#C4C4C4] md:text-lg">
 					Empowering African builders through hackathons, bounties, and
 					opportunities.
 				</p>
 				<Link
 					to="/about"
-					className="mt-4 flex items-center gap-2 text-[#141414] dark:text-[#666666]"
+					className="mt-4 inline-flex items-center gap-2 font-medium text-[#0C6E5F] transition-colors hover:underline dark:text-[#4FD1B5]"
 				>
-					<span>Mission and Vision Statement </span>
+					<span>Mission and Vision Statement</span>
 					<ChevronRight />
 				</Link>
 			</FadeIn>
