@@ -243,105 +243,239 @@ export const featuredUpcomingEvent = {
 export const upcomingEvents = [
 	{
 		id: 1,
-		name: "Web3 Afrika End-of-Year Hangout: Open Mic (Sat, Dec 26 · 7:00 PM WAT)",
-		platform: "Upcoming X Space",
+		name: "Web3 Afrika End-of-Year Hangout: Open Mic",
+		platform: "Upcoming X Space · 2026",
 		link: "https://x.com/i/spaces/1MELggolmervLy",
 	},
 	{
 		id: 2,
 		name: "Web3 Afrika Turns 4: Building Web3 for Africans, by Africans",
-		platform: "X Thread · May 2026",
+		platform: "X Thread · 2026",
 		link: "https://x.com/web3afrika/status/2056343227066692075",
 	},
 	{
 		id: 3,
-		name: "Monad Blitz & March 2026 Community Recap",
-		platform: "Newsletter Recap · Apr 2026",
+		name: "Monad Blitz & Community Recap",
+		platform: "Newsletter Recap · 2026",
 		link: "https://web3afrika.substack.com/p/web3-afrika-monad-blitz-and-everything",
 	},
 	{
 		id: 4,
-		name: "Web3 Afrika End-of-Year Party 2025",
-		platform: "YouTube · Dec 2025",
+		name: "Web3 Afrika End-of-Year Party",
+		platform: "YouTube · 2025",
 		link: "https://www.youtube.com/watch?v=zEiZCthA0uE",
 	},
 	{
 		id: 5,
-		name: "Somnia DevCircle Lagos Meetup & Nigeria's Web3 Developer Survey",
-		platform: "Community Meetup · Dec 2025",
-		link: "https://web3afrika.substack.com/p/builders-link-up-somnia-devcircle",
+		name: "Introduction to Sui & Move w/ Goodness Ukeje",
+		platform: "Technical Workshop · 2025",
+		link: "https://luma.com/6uz3jpeb",
 	},
 	{
 		id: 6,
-		name: "Web3 Afrika Workshop: Introduction to Sui & Move w/ Goodness Ukeje",
-		platform: "Technical Workshop · Nov 2025",
-		link: "https://web3afrika.substack.com/p/web3-afrika-workshop-introduction",
+		name: "Web3 Builders Office Hours",
+		platform: "YouTube Workshop · 2025",
+		link: "https://luma.com/j7tipawq",
 	},
 	{
 		id: 7,
-		name: "Web3 Afrika Workshop: Verifying AI Agents on the Blockchain w/ Attest Protocol",
-		platform: "Technical Workshop · Oct 2025",
-		link: "https://web3afrika.substack.com/p/web3-afrika-workshop-verifying-ai",
+		name: "Verifying AI Agents on the Blockchain w/ Attest Protocol",
+		platform: "Technical Workshop · 2025",
+		link: "https://luma.com/de12yv6a",
 	},
 	{
 		id: 8,
-		name: "Web3 Afrika Builders Event | Hackathon | Oasis Onchain",
-		platform: "YouTube Recap",
-		link: "https://www.youtube.com/watch?v=XkHN60oAaso",
+		name: "Build a WhatsApp Crypto Bot w/ Bread",
+		platform: "YouTube Workshop · 2025",
+		link: "https://luma.com/0999r0vb",
 	},
 	{
 		id: 9,
+		name: "Postman for Smart Contracts w/ Bonadocs",
+		platform: "YouTube Workshop · 2025",
+		link: "https://luma.com/awsppmmi",
+	},
+	{
+		id: 10,
+		name: "Accepting Stablecoin Payments in Your App w/ Blockradar",
+		platform: "YouTube Workshop · 2025",
+		link: "https://luma.com/ud26lor2",
+	},
+	{
+		id: 11,
+		name: "Build and Deploy a Crypto AI Agent",
+		platform: "Virtual Workshop · 2025",
+		link: "https://luma.com/98ghsiz1",
+	},
+	{
+		id: 12,
+		name: "Deploying and Interacting with EVM Contracts",
+		platform: "Technical Workshop · 2025",
+		link: "https://web3afrika.substack.com/p/deploying-and-interacting-with-evm",
+	},
+	{
+		id: 13,
+		name: "Building Technical Documentation from Scratch w/ Goodness",
+		platform: "Virtual Workshop · 2025",
+		link: "https://luma.com/icnp0a1k",
+	},
+	{
+		id: 14,
+		name: "Web3 Afrika Builders Event | Hackathon | Oasis Onchain",
+		platform: "YouTube Recap · 2024",
+		link: "https://www.youtube.com/watch?v=XkHN60oAaso",
+	},
+	{
+		id: 15,
+		name: "Visualizing Blockchain Transactions Using Shapes and Lines",
+		platform: "YouTube Workshop · 2024",
+		link: "https://youtu.be/wapHkvdmi88?si=pVUzMxlE82kRvT2z",
+	},
+	{
+		id: 16,
+		name: "Onboard DApp Users on Kaia with Social Logins",
+		platform: "Virtual Workshop · 2024",
+		link: "https://luma.com/rgyh1s5x",
+	},
+	{
+		id: 17,
+		name: "Contributing to Layer 1 Chains",
+		platform: "YouTube Workshop · 2024",
+		link: "https://youtu.be/-3vYWOqr1SM?si=mTgb5Gfs5A2D6e6_",
+	},
+	{
+		id: 18,
+		name: "Open Source on the Blockchain: How to Contribute",
+		platform: "YouTube Workshop · 2024",
+		link: "https://youtu.be/CzePrvko9Q0?si=AMUysHCtcQ7fNLqg",
+	},
+	{
+		id: 19,
+		name: "Build with ZK in Your Next.js App w/ Raza",
+		platform: "Virtual Workshop · 2024",
+		link: "https://luma.com/wdqbvlyh",
+	},
+	{
+		id: 20,
+		name: "Getting Started with Account Abstraction w/ Rahat",
+		platform: "YouTube Workshop · 2024",
+		link: "https://youtu.be/XeKgfaTucmw?si=fVs1axg-19bbKgvV",
+	},
+	{
+		id: 21,
 		name: "A Career Path in Web3 as a Developer with Idris Olubisi",
 		platform: "YouTube Workshop",
 		link: "https://www.youtube.com/watch?v=zKS0DYVOGEA",
 	},
 	{
-		id: 10,
+		id: 22,
 		name: "Web3 Jobs: How to Position Yourself for Opportunities",
 		platform: "X Space",
 		link: "https://x.com/web3afrika/status/1881647442107719727",
 	},
 	{
-		id: 11,
+		id: 23,
 		name: "Decentralized Exchanges or Centralized Exchanges",
 		platform: "X Space",
 		link: "https://x.com/i/spaces/1YpKklaXRLwGj",
 	},
 	{
-		id: 12,
+		id: 24,
 		name: "API and Their Roles in Backend Development",
 		platform: "X Space",
 		link: "https://x.com/i/spaces/1kvJpmEznOoxE",
 	},
 	{
-		id: 13,
-		name: "Visualizing Blockchain Transactions Using Shapes and Lines",
-		platform: "YouTube Workshop",
-		link: "https://youtu.be/wapHkvdmi88?si=pVUzMxlE82kRvT2z",
-	},
-	{
-		id: 14,
-		name: "Contributing to Layer 1 Chains",
-		platform: "YouTube Workshop",
-		link: "https://youtu.be/-3vYWOqr1SM?si=mTgb5Gfs5A2D6e6_",
-	},
-	{
-		id: 15,
-		name: "Open Source on the Blockchain: How to Contribute",
-		platform: "YouTube Workshop",
-		link: "https://youtu.be/CzePrvko9Q0?si=AMUysHCtcQ7fNLqg",
-	},
-	{
-		id: 16,
-		name: "Getting Started with Account Abstraction",
-		platform: "YouTube Workshop",
-		link: "https://youtu.be/XeKgfaTucmw?si=fVs1axg-19bbKgvV",
-	},
-	{
-		id: 17,
+		id: 25,
 		name: "A Deep Dive into Zero Knowledge",
 		platform: "YouTube Workshop",
 		link: "https://youtu.be/qnSerQo8jp8?si=_cQKc2p081Y4YAwa",
+	},
+];
+
+// Additional organized, co-organized, and official community partner events
+// verified from Web3 Afrika's Luma profile, Substack, LinkedIn, and press.
+export const coOrganizedEvents = [
+	{
+		id: 1,
+		title: "Monad Foundation × Web3 Afrika: Founder Mixer Dinner",
+		year: "2026",
+		role: "Co-Hosted In-Person Event · Lagos",
+		description:
+			"An invite-only evening co-hosted with Monad Foundation uniting 50 African Web3 founders, builders, and investors in Lagos ahead of Monad Blitz.",
+		link: "https://luma.com/spk6p97v",
+	},
+	{
+		id: 2,
+		title: "Blockfest Africa",
+		year: "2026",
+		role: "Official Community Partner",
+		description:
+			"Partnered with Blockfest Africa to sponsor 20 builder ticket scholarships for community members across the continent.",
+		link: "https://www.linkedin.com/posts/web3afrika_blockfest-africa-2026-is-calling-and-web3-activity-7514620679070068737-Fvyi",
+	},
+	{
+		id: 3,
+		title: "Somnia DevCircle Lagos Meetup",
+		year: "2025",
+		role: "Official Community Partner · Lagos",
+		description:
+			"Technical, builder-only Lagos gathering at The Zone supporting developers shipping production Web3 apps on Somnia.",
+		link: "https://web3afrika.substack.com/p/builders-link-up-somnia-devcircle",
+	},
+	{
+		id: 4,
+		title: "Hedera Hacks × Web3 Afrika ($1M Hackathon)",
+		year: "2025",
+		role: "Hackathon Partner",
+		description:
+			"Exclusive community onboarding and mentor-backed developer support for African teams competing in Hedera's global hackathon.",
+		link: "https://web3afrika.substack.com/p/1m-hackathon-opportunity-exclusive",
+	},
+	{
+		id: 5,
+		title: "OSCAFest & Hedera Developer Track",
+		year: "2025",
+		role: "Open-Source Partner · Lagos",
+		description:
+			"Sponsored OSCAFest tickets for African open-source contributors alongside a dedicated Hedera developer grant track.",
+		link: "https://www.linkedin.com/posts/web3afrika_web3afrika-africaintech-opensource-activity-7356979823681970176-qUQ9",
+	},
+	{
+		id: 6,
+		title: "Women in DeFi Summit",
+		year: "2025",
+		role: "Official Community Partner · Lagos",
+		description:
+			"Collaborated with sister community Women in DeFi to sponsor free tickets and expand access for women builders in blockchain.",
+		link: "https://web3afrika.substack.com/p/morph-momentum-building-africas-web3",
+	},
+	{
+		id: 7,
+		title: "Africa Deep Tech Challenge",
+		year: "2025",
+		role: "Ecosystem Partner",
+		description:
+			"Official community partner supporting pan-African founders competing for equity-free grants, mentorship, and investor access.",
+		link: "https://www.itweb.co.za/article/africa-deep-tech-challenge-2025-concludes-with-bold-innovations-inspiring-winners/P3gQ2qGAbEy7nRD1",
+	},
+	{
+		id: 8,
+		title: "Devcon Afrika: A Devcon Satellite Event",
+		year: "2024",
+		role: "Hosted Satellite Event",
+		description:
+			"Official in-person Devcon satellite event hosted by Web3 Afrika bringing Ethereum ecosystem conversations and workshops to local builders.",
+		link: "https://luma.com/pb90y2ai",
+	},
+	{
+		id: 9,
+		title: "Hashed College Mixer, Lagos",
+		year: "2024",
+		role: "Co-Hosted Community Partner · Lagos",
+		description:
+			"Partnered with Hashed Emergent, Polygon Guild Lagos, and Web3Bridge for Africa's first student-focused Web3 mixer in Lagos.",
+		link: "https://luma.com/hashedcollegemixerlagos",
 	},
 ];
 
@@ -419,27 +553,27 @@ export const mantleEvents = [
 // Ordered newest-first so visitors immediately see Web3 Afrika's latest events.
 export const majorEventsList = [
 	{
-		id: 5,
-		title: "Web3Afrika × Mantle",
-		date: "2026",
-		description:
-			"A collaborative event designed to onboard and support builders on the Mantle network, providing them with necessary skills and connections.",
-		images: mantleEvents,
-	},
-	{
 		id: 4,
 		title: "Monad Blitz × Web3Afrika",
-		date: "April 2026",
+		date: "2026",
 		description:
-			"An exciting collaboration between Monad and Web3Afrika to accelerate developer adoption and foster innovation in the Monad ecosystem.",
+			"An exciting collaboration between Monad Foundation, GIDA, and Web3 Afrika to accelerate developer adoption and foster innovation in the Monad ecosystem.",
 		images: monadEvents,
+	},
+	{
+		id: 5,
+		title: "Web3Afrika × Mantle",
+		date: "2025",
+		description:
+			"A collaborative developer meetup in Lagos designed to onboard and support builders on the Mantle network ahead of the Mantle Cookathon.",
+		images: mantleEvents,
 	},
 	{
 		id: 3,
 		title: "Build Afrika Event",
-		date: "May 2025",
+		date: "2025",
 		description:
-			"This event was designed to empower builders with the skills, knowledge, and connections needed to make a meaningful impact on the Web3 ecosystem.",
+			"Flagship pan-African builder summit featuring practical workshops, Morph Builder School sessions, and ecosystem panels in Lagos.",
 		images: events,
 	},
 	{
@@ -447,7 +581,7 @@ export const majorEventsList = [
 		title: "Web3 Afrika Builders Event + Arbitrum",
 		date: "2024",
 		description:
-			"This event was designed to empower builders with the skills, knowledge, and connections needed to make a meaningful impact on the Arbitrum ecosystem.",
+			"Hands-on developer workshops, mini-hackathons, and mentorship empowering builders to make a meaningful impact on the Arbitrum ecosystem.",
 		images: hackathons,
 	},
 	{
@@ -455,7 +589,7 @@ export const majorEventsList = [
 		title: "Web3 Afrika + Scroll (Scroll Community)",
 		date: "2024",
 		description:
-			"This event was designed to empower builders with the skills, knowledge, and connections needed to make a meaningful impact on the Scroll ecosystem.",
+			"Community meetup and technical sessions equipping African developers with the skills and connections to build on the Scroll ecosystem.",
 		images: conferences,
 	},
 ];

@@ -39,32 +39,48 @@ Over 4+ years of continuous operation, Web3 Afrika has grown to **12,500+ commun
 
 ## Flagship Events & Builder Programs (Newest First)
 
-1. **Web3 Afrika End-of-Year Hangout: Open Mic (Upcoming X Space, Dec 26, 2026 · 7:00 PM WAT):** Year-end community celebration, open mic, Secret Santa, and builder giveaways. Link: https://x.com/i/spaces/1MELggolmervLy
-2. **Web3Afrika × Mantle (2026):** Collaborative developer meetup onboarding African builders onto the Mantle L2 network with technical deep dives and grants guidance.
-3. **Monad Blitz × Web3Afrika (April 2026, Lagos):** High-energy developer blitz in partnership with Monad Foundation and GIDA accelerating adoption in the Monad ecosystem.
-4. **Build Afrika Event / Summit (May 2025):** Flagship pan-African builder summit covered by Techpoint Africa, bringing together developers, founders, and ecosystem leads (Morph, Gaia, and more).
-5. **Somnia DevCircle Lagos Meetup (December 2025):** Technical, builder-only gathering at The Zone, Lagos as official Community Partner.
-6. **Web3 Afrika Builders Event + Arbitrum & Oasis Onchain (2024, Lagos):** Hands-on L2 hackathon and builders event equipping African developers to build on Arbitrum.
-7. **Web3 Afrika + Scroll Community Meetup (2024):** Community meetup and technical collaboration with Scroll.
-8. **Build with Celo Hackathon:** Developer hackathon empowering African teams building on Celo.
+1. **Web3 Afrika End-of-Year Hangout: Open Mic (Upcoming X Space, 2026):** Year-end community celebration, open mic, Secret Santa, and builder giveaways. Link: https://x.com/i/spaces/1MELggolmervLy
+2. **Monad Blitz × Web3Afrika (2026, Lagos):** High-energy developer blitz in partnership with Monad Foundation and GIDA accelerating adoption in the Monad ecosystem. Link: https://luma.com/blitz-lagos-apr-2026
+3. **Monad Foundation × Web3 Afrika: Founder Mixer Dinner (2026, Lagos):** Invite-only dinner uniting 50 African Web3 founders, builders, and investors in Lagos ahead of Monad Blitz. Link: https://luma.com/spk6p97v
+4. **Blockfest Africa (2026):** Official Community Partner sponsoring 20 builder ticket scholarships.
+5. **Web3Afrika × Mantle Developer Meetup (2025, Lagos):** Collaborative developer meetup onboarding African builders onto Mantle L2 ahead of the Mantle Cookathon, covered by THISDAYLIVE. Link: https://luma.com/m8gyub14
+6. **Build Afrika Event / Summit (2025, Lagos):** Flagship pan-African builder summit covered by Techpoint Africa, featuring Morph Builder School sessions and ecosystem panels. Link: https://luma.com/rbl4pnla
+7. **Somnia DevCircle Lagos Meetup (2025, Lagos):** Technical, builder-only gathering at The Zone, Lagos as official Community Partner.
+8. **Hedera Hacks × Web3 Afrika ($1M Hackathon, 2025):** Exclusive hackathon partnership and mentorship track for African teams.
+9. **OSCAFest & Hedera Developer Track (2025, Lagos):** Open-source ticket scholarships and mentor-backed Hedera developer grant track.
+10. **Women in DeFi Summit (2025, Lagos) & Africa Deep Tech Challenge (2025):** Official community and ecosystem partner expanding builder access and grants across Africa.
+11. **Devcon Afrika: A Devcon Satellite Event (2024):** Official in-person Devcon satellite gathering hosted by Web3 Afrika. Link: https://luma.com/pb90y2ai
+12. **Web3 Afrika Builders Event + Arbitrum & Oasis Onchain (2024, Lagos):** Hands-on L2 hackathon and builders event equipping African developers to build on Arbitrum. Link: https://luma.com/c1qjbb32
+13. **Hashed College Mixer, Lagos (2024):** Co-hosted with Hashed Emergent, Polygon Guild Lagos, and Web3Bridge as Africa's first student-focused Web3 mixer in Lagos. Link: https://luma.com/hashedcollegemixerlagos
+14. **Web3 Afrika + Scroll Community Meetup (2024, Lagos):** Community meetup and technical collaboration with Scroll. Link: https://luma.com/q8avlm8g
 
-### Selected Technical Workshops & Sessions
-- *Web3 Afrika Turns 4: Building Web3 for Africans, by Africans* (May 2026) — https://x.com/web3afrika/status/2056343227066692075
-- *Introduction to Sui & Move w/ Goodness Ukeje* (Nov 2025) — https://web3afrika.substack.com/p/web3-afrika-workshop-introduction
-- *Verifying AI Agents on the Blockchain w/ Attest Protocol* (Oct 2025) — https://web3afrika.substack.com/p/web3-afrika-workshop-verifying-ai
-- *Web3 Afrika End-of-Year Party 2025* (Dec 2025) — https://www.youtube.com/watch?v=zEiZCthA0uE
-- *A Career Path in Web3 as a Developer — Idris Olubisi* — https://www.youtube.com/watch?v=zKS0DYVOGEA
-- *Getting Started with Account Abstraction — Rahat Chowdhury* — https://youtu.be/XeKgfaTucmw
-- *A Deep Dive into Zero Knowledge* — https://youtu.be/qnSerQo8jp8
-- *Visualizing Blockchain Transactions Using Shapes and Lines* — https://youtu.be/wapHkvdmi88
-- *Open Source on the Blockchain: How to Contribute* — https://youtu.be/CzePrvko9Q0
+### Selected Technical Workshops & Sessions (Archive: https://luma.com/user/usr-mtDoctanOoTM8s7)
+- *Web3 Afrika Turns 4: Building Web3 for Africans, by Africans* (2026): https://x.com/web3afrika/status/2056343227066692075
+- *Introduction to Sui & Move w/ Goodness Ukeje* (2025): https://luma.com/6uz3jpeb
+- *Web3 Builders Office Hours* (2025): https://luma.com/j7tipawq
+- *Verifying AI Agents on the Blockchain w/ Attest Protocol* (2025): https://luma.com/de12yv6a
+- *Build a WhatsApp Crypto Bot w/ Bread* (2025): https://luma.com/0999r0vb
+- *Postman for Smart Contracts w/ Bonadocs* (2025): https://luma.com/awsppmmi
+- *Accepting Stablecoin Payments in Your App w/ Blockradar* (2025): https://luma.com/ud26lor2
+- *Build and Deploy a Crypto AI Agent* (2025): https://luma.com/98ghsiz1
+- *Deploying and Interacting with EVM Contracts* (2025): https://web3afrika.substack.com/p/deploying-and-interacting-with-evm
+- *Building Technical Documentation from Scratch w/ Goodness* (2025): https://luma.com/icnp0a1k
+- *Visualizing Blockchain Transactions Using Shapes and Lines* (2024): https://youtu.be/wapHkvdmi88
+- *Onboard DApp Users on Kaia with Social Logins* (2024): https://luma.com/rgyh1s5x
+- *Contributing to Layer 1 Chains* (2024): https://youtu.be/-3vYWOqr1SM
+- *Open Source on the Blockchain: How to Contribute* (2024): https://youtu.be/CzePrvko9Q0
+- *Build with ZK in Your Next.js App w/ Raza* (2024): https://luma.com/wdqbvlyh
+- *Getting Started with Account Abstraction w/ Rahat* (2024): https://youtu.be/XeKgfaTucmw
+- *A Career Path in Web3 as a Developer with Idris Olubisi*: https://www.youtube.com/watch?v=zKS0DYVOGEA
+- *A Deep Dive into Zero Knowledge*: https://youtu.be/qnSerQo8jp8
 
 ---
 
 ## Independent Press & Media Coverage
 
 - **Business Insider Africa:** *Meet Idris Olubisi, the Nigerian Web3 pioneer building Africa's next generation of tech talent* — https://africa.businessinsider.com/local/lifestyle/meet-idris-olubisi-the-nigerian-web3-pioneer-building-africas-next-generation-of-tech/w89mmn5
-- **Techpoint Africa:** *The Build Afrika Summit Rallies Africa's Top Tech Talent to Build the Future of Decentralization* — https://techpoint.africa/brandpress/the-build-afrika-summit-rallies-africas-top-tech-talent-to-build-the-future-of-decentralization/
+- **Techpoint Africa:** *The Build Afrika Summit Rallies Africa's Top Tech Talent to Build the Future of Decentralization* (https://techpoint.africa/brandpress/the-build-afrika-summit-rallies-africas-top-tech-talent-to-build-the-future-of-decentralization/)
+- **THISDAYLIVE:** *Mantle Developer Meetup Spurs Momentum for Nigeria's Web3 Ecosystem* (https://www.thisdaylive.com/2025/08/02/mantle-developer-meetup-spurs-momentum-for-nigerias-web3-ecosystem/)
 - **Technext24:** *Idris Olubisi is championing Web3 inclusion in Africa beyond limits* — https://technext24.com/founders-spotlight/idris-olubisi-championing-web3-africa/
 - **Developer DAO (DevNTell):** *DevNTell — Web3 Afrika: Empowering African Web3 Builders* — https://www.youtube.com/watch?v=CS9BSzfiMLo
 - **Business Africa Online:** *Idris Olubisi: From Code to Catalyst in Africa's Tech Communities* — https://businessafricaonline.com/idris-olubisi/

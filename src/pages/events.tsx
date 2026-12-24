@@ -6,7 +6,11 @@ import { ArrowRight } from "../components/icons";
 import JsonLd from "../components/JsonLd";
 import Seo from "../components/Seo";
 import UpcomingEventBanner from "../components/UpcomingEventBanner";
-import { majorEventsList, upcomingEvents } from "../constants";
+import {
+	coOrganizedEvents,
+	majorEventsList,
+	upcomingEvents,
+} from "../constants";
 import {
 	breadcrumbSchema,
 	eventsListSchema,
@@ -82,6 +86,14 @@ export default function Events() {
 							>
 								Host a Workshop
 							</a>
+							<a
+								href="https://luma.com/user/usr-mtDoctanOoTM8s7"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-[#E5E4E4] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
+							>
+								View Event Archive on Luma
+							</a>
 						</div>
 					</div>
 
@@ -137,10 +149,59 @@ export default function Events() {
 						</div>
 					</FadeIn>
 				))}
+				{/* Co-Organized, Satellite & Ecosystem Partner Events */}
+				<div className="mb-16 md:mb-20">
+					<div className="mb-6 flex flex-col justify-between gap-2 md:mb-10 md:flex-row md:items-end">
+						<div>
+							<p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
+								Co-Hosted &amp; Partner Programs
+							</p>
+							<AnimatedText
+								el="h2"
+								text={["Co-Organized & Ecosystem Events"]}
+								once
+								className="text-base font-medium text-[#292929] dark:text-[#E5E4E4] md:text-3xl"
+							/>
+						</div>
+					</div>
+					<FadeIn className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+						{coOrganizedEvents.map(event => (
+							<a
+								key={event.id}
+								href={event.link}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group flex flex-col justify-between rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-5 transition-all duration-200 hover:border-[#0C6E5F] dark:border-[#222222] dark:bg-[#0E0E0E] dark:hover:border-[#4FD1B5]"
+							>
+								<div className="space-y-2.5">
+									<div className="flex flex-wrap items-center justify-between gap-2">
+										<span className="text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+											{event.role}
+										</span>
+										<span className="rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
+											{event.year}
+										</span>
+									</div>
+									<h3 className="text-base font-semibold leading-snug text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5]">
+										{event.title}
+									</h3>
+									<p className="text-xs leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-sm">
+										{event.description}
+									</p>
+								</div>
+								<span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+									<span>View Event</span>
+									<span aria-hidden="true">&rarr;</span>
+								</span>
+							</a>
+						))}
+					</FadeIn>
+				</div>
+
 				<div>
 					<AnimatedText
 						el="h2"
-						text={["Other Events"]}
+						text={["Workshops, X Spaces & Community Sessions"]}
 						once
 						className="mb-6 text-base text-[#292929] dark:text-white md:mb-12 md:text-3xl"
 					/>
