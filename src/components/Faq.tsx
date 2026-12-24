@@ -10,31 +10,34 @@ import { FadeIn, FadeInStagger } from "./FadeIn";
 const Faq = () => {
 	return (
 		<section className="container mx-auto w-11/12 py-14 md:py-20">
-			<div className="mb-8 text-start md:mb-12">
-				<p className="text-sm text-[#9E9E9E] md:mb-4 md:text-base">
+			<div className="mb-8 text-start md:mb-10">
+				<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 					Frequently Asked Questions
 				</p>
 				<AnimatedText
 					el="h2"
 					text={["What People Ask About", "Web3 Afrika"]}
 					once
-					className="mb-4 text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl"
+					className="text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
 				/>
 			</div>
 
-			<FadeInStagger className="max-w-4xl space-y-4">
+			<FadeInStagger className="max-w-4xl space-y-3.5">
 				{faqs.map(faq => (
 					<FadeIn key={faq.question}>
-						<details className="group rounded-lg border-[1.5px] border-[#F2F2F2] p-6 dark:border-[#272727] dark:bg-[#090909]">
-							<summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#292929] dark:text-white md:text-2xl">
-								<h3 className="text-base font-medium md:text-2xl">
+						<details className="group rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-5 transition-colors open:border-[#0C6E5F]/40 dark:border-[#222222] dark:bg-[#0B0B0B] dark:open:border-[#4FD1B5]/40 md:p-6">
+							<summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[#1F1F1F] dark:text-white">
+								<h3 className="text-base font-medium leading-snug md:text-lg">
 									{faq.question}
 								</h3>
-								<span className="shrink-0 text-2xl text-[#757575] transition-transform duration-200 group-open:rotate-45">
+								<span
+									aria-hidden="true"
+									className="shrink-0 text-2xl leading-none text-[#0C6E5F] transition-transform duration-200 group-open:rotate-45 dark:text-[#4FD1B5]"
+								>
 									+
 								</span>
 							</summary>
-							<p className="mt-4 text-sm text-[#757575] dark:text-[#CFCFCF] md:text-lg">
+							<p className="mt-3.5 text-sm leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-base">
 								{faq.answer}
 							</p>
 						</details>

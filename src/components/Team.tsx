@@ -17,36 +17,33 @@ const TeamMemberCard = ({
 	linkedinLink: string;
 }) => {
 	return (
-		<FadeIn className="w-full items-start space-y-4 rounded-lg border border-gray-200 p-3 text-left dark:border-0 dark:bg-[#0A0A0A] md:p-6">
-			{/* <img
-				src={image}
-				alt={name}
-				className="size-24 rounded-lg object-cover grayscale"
-			/> */}
-			<div className="size-16 rounded-lg bg-gray-200 dark:bg-gray-800 md:size-24">
-				<img
-					src={image}
-					alt={name}
-					loading="lazy"
-					decoding="async"
-					className="size-16 rounded-lg object-cover md:size-24"
-				/>
+		<FadeIn className="flex h-full w-full flex-col justify-between gap-4 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 text-left transition-colors hover:border-[#0C6E5F]/40 dark:border-[#222222] dark:bg-[#0D0D0D] dark:hover:border-[#4FD1B5]/40 md:p-5">
+			<div className="space-y-3.5">
+				<div className="size-16 overflow-hidden rounded-xl bg-gray-200 ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10 md:size-20">
+					<img
+						src={image}
+						alt={name}
+						loading="lazy"
+						decoding="async"
+						className="h-full w-full object-cover object-top"
+					/>
+				</div>
+				<div className="space-y-1">
+					<h3 className="text-sm font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-lg">
+						{name}
+					</h3>
+					<p className="text-xs text-[#525252] dark:text-[#A8A8A8] md:text-sm">
+						{role}
+					</p>
+				</div>
 			</div>
-			<div className="space-y-1.5">
-				<h3 className="text-sm font-medium text-[#292929] dark:text-[#FFFFFF] md:text-2xl">
-					{name}
-				</h3>
-				<p className="text-xs text-[#757575] dark:text-[#9E9E9E] md:text-2xl">
-					{role}
-				</p>
-			</div>
-			<div className="flex space-x-4">
+			<div className="flex items-center gap-2.5 pt-1">
 				<a
 					href={twitterLink}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label={`${name} on X`}
-					className="flex size-8 items-center justify-center rounded-md border transition hover:opacity-75 dark:border-[#121212] dark:bg-[#121212] md:size-10"
+					className="flex size-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-white transition-colors hover:border-[#0C6E5F] dark:border-[#272727] dark:bg-[#161616] dark:hover:border-[#4FD1B5] md:size-9"
 				>
 					<X />
 				</a>
@@ -55,7 +52,7 @@ const TeamMemberCard = ({
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label={`${name} on LinkedIn`}
-					className="flex size-8 items-center justify-center rounded-md border transition hover:opacity-75 dark:border-[#121212] dark:bg-[#121212] md:size-10"
+					className="flex size-8 items-center justify-center rounded-lg border border-[#E5E5E5] bg-white transition-colors hover:border-[#0C6E5F] dark:border-[#272727] dark:bg-[#161616] dark:hover:border-[#4FD1B5] md:size-9"
 				>
 					<LinkedIn />
 				</a>
@@ -66,23 +63,22 @@ const TeamMemberCard = ({
 
 const TeamSection = () => {
 	return (
-		<div className="container mx-auto w-11/12 space-y-6 py-14 md:space-y-12 md:py-20">
-			<div className="space-y-2 text-start md:space-y-4">
-				<p className="text-sm text-[#9E9E9E] md:text-base">Our Team</p>
+		<section className="container mx-auto w-11/12 space-y-8 py-14 md:space-y-10 md:py-20">
+			<div className="space-y-2 text-start">
+				<p className="text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+					Our Team
+				</p>
 				<AnimatedText
 					el="h2"
 					text={["Meet the Visionaries Driving", "Web3 Afrika Forward"]}
 					once
-					className="max-w-3xl text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl"
+					className="max-w-3xl text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
 				/>
-				{/* <h2 className="max-w-3xl text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl">
-					Meet the Visionaries Driving Web3 Afrika Forward
-				</h2> */}
 			</div>
-			<FadeInStagger className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-				{teamMembers.map((member, index) => (
+			<FadeInStagger className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
+				{teamMembers.map(member => (
 					<TeamMemberCard
-						key={index}
+						key={member.name}
 						name={member.name}
 						role={member.role}
 						image={member.image}
@@ -91,7 +87,7 @@ const TeamSection = () => {
 					/>
 				))}
 			</FadeInStagger>
-		</div>
+		</section>
 	);
 };
 
