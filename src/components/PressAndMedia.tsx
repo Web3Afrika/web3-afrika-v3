@@ -170,8 +170,12 @@ const PressAndMedia = ({
 							Impact
 						</h3>
 						<p className="max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#C4C4C4]">
-							Originating as a Developer DAO spin-off (web3afrika.eth), Web3
-							Afrika keeps education, hackathons, and mentorship free and
+							Originating as a Developer DAO spin-off (web3afrika.eth) and
+							powered by{" "}
+							<strong className="font-medium text-[#1F1F1F] dark:text-white">
+								Innovanza Empowerment Foundation
+							</strong>
+							, Web3 Afrika keeps education, hackathons, and mentorship free and
 							accessible for African builders, supported by transparent on-chain
 							donations and 22+ ecosystem partners.
 						</p>

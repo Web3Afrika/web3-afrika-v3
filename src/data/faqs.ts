@@ -48,7 +48,7 @@ export const faqs: Faq[] = [
 	{
 		question: "Is Web3 Afrika a non-profit organization (NGO)?",
 		answer:
-			"Yes. Web3 Afrika (web3afrika.eth) operates as a pan-African non-profit community initiative focused on open-access Web3 education and public goods. Community membership, Discord mentorship, technical workshops, and most educational programs are free for African builders, sustained through ecosystem sponsorships, grants, and transparent on-chain donations.",
+			"Yes. Web3Afrika is a trademark of Web3Afrika Community, powered by Innovanza Empowerment Foundation, a pan-African non-profit initiative focused on open-access Web3 education and public goods. Community membership, Discord mentorship, technical workshops, and most educational programs are free for African builders, sustained through ecosystem sponsorships, grants, and transparent on-chain donations.",
 	},
 	{
 		question:

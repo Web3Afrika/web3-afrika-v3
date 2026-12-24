@@ -141,9 +141,19 @@ const Footer = () => {
 					</div>
 
 					<div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#ECECEC] pt-6 text-sm text-[#666666] dark:border-[#1E1E1E] dark:text-[#9E9E9E] md:mt-12 md:flex-row">
-						<span>
-							Copyright &copy; {currentYear} Web3 Afrika. All rights reserved.
-						</span>
+						<div className="space-y-1 text-center md:text-left">
+							<p>
+								Copyright &copy; {currentYear} Web3 Afrika. All rights reserved.
+							</p>
+							<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
+								Web3Afrika&trade; is a trademark of Web3Afrika Community,
+								powered by{" "}
+								<strong className="font-medium text-[#525252] dark:text-[#C4C4C4]">
+									Innovanza Empowerment Foundation
+								</strong>
+								.
+							</p>
+						</div>
 						<span>
 							Designed by <u>On Visual Matters</u>
 						</span>

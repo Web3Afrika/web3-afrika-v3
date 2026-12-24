@@ -32,7 +32,18 @@ export function organizationSchema() {
 		"@type": ["Organization", "EducationalOrganization", "NGO"],
 		"@id": ORG_ID,
 		name: SITE_NAME,
-		alternateName: ["Web3Afrika", "web3afrika.eth"],
+		legalName: "Innovanza Empowerment Foundation",
+		alternateName: ["Web3Afrika", "Web3Afrika Community", "web3afrika.eth"],
+		brand: {
+			"@type": "Brand",
+			name: "Web3Afrika",
+			description:
+				"Web3Afrika is a trademark of Web3Afrika Community, powered by Innovanza Empowerment Foundation.",
+		},
+		parentOrganization: {
+			"@type": "NGO",
+			name: "Innovanza Empowerment Foundation",
+		},
 		url: SITE_URL,
 		logo: absoluteUrl("/web3afrika-logo.png"),
 		image: DEFAULT_OG_IMAGE,
