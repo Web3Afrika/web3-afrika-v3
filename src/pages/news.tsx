@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedText } from "../components/animated-text";
 import { FadeIn } from "../components/FadeIn";
 import JsonLd from "../components/JsonLd";
@@ -83,15 +83,31 @@ function NewsCover({
 	wrapperClassName?: string;
 	eager?: boolean;
 }) {
+	const imgRef = useRef<HTMLImageElement>(null);
+	const validImage = image && /^https?:\/\//i.test(image) ? image : "";
 	const [loaded, setLoaded] = useState(false);
-	const [failed, setFailed] = useState(!image);
+	const [failed, setFailed] = useState(!validImage);
 
 	useEffect(() => {
-		setFailed(!image);
-		setLoaded(false);
-	}, [image]);
+		if (!validImage) {
+			setFailed(true);
+			setLoaded(false);
+			return;
+		}
+		setFailed(false);
+		const img = imgRef.current;
+		if (img && img.complete) {
+			if (img.naturalWidth > 0) {
+				setLoaded(true);
+			} else {
+				setFailed(true);
+			}
+		} else {
+			setLoaded(false);
+		}
+	}, [validImage]);
 
-	if (failed || !image) {
+	if (failed || !validImage) {
 		return (
 			<div
 				className={cn(
@@ -129,7 +145,8 @@ function NewsCover({
 				/>
 			)}
 			<img
-				src={image}
+				ref={imgRef}
+				src={validImage}
 				alt={title}
 				loading={eager ? "eager" : "lazy"}
 				decoding="async"
