@@ -3,33 +3,30 @@ import { FadeIn, FadeInStagger } from "./FadeIn";
 
 const PurposeSection = () => {
 	return (
-		<div className="container mx-auto w-11/12 py-14 md:py-20">
-			<div className="mb-12 text-start">
-				<p className="text-sm text-[#9E9E9E] md:mb-4 md:text-base">
+		<section className="container mx-auto w-11/12 py-14 md:py-20">
+			<div className="mb-10 text-start md:mb-12">
+				<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 					Mission and Vision Statement
 				</p>
 				<AnimatedText
 					el="h2"
 					text={["Our Purpose and Vision"]}
 					once
-					className="mb-4 text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl"
+					className="mb-4 text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
 				/>
-				{/* <h2 className="mb-4 text-xl text-[#292929] dark:text-[#E5E4E4] md:text-5xl">
-					Our Purpose and Vision
-				</h2> */}
-				<p className="max-w-5xl text-sm text-[#757575] dark:text-[#CFCFCF] md:text-2xl">
+				<p className="max-w-4xl text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-xl">
 					Our mission at Web3 Afrika is to empower African innovators and
 					communities through education, opportunities, and inclusivity in the
-					web3 space. Guided by our vision, we strive to position Africa and its
-					diaspora at the forefront of global web3 innovation, shaping a
+					Web3 space. Guided by our vision, we strive to position Africa and its
+					diaspora at the forefront of global Web3 innovation, shaping a
 					decentralized future that is diverse, equitable, and transformative.
 				</p>
 			</div>
 
-			<FadeInStagger className="grid gap-8 md:grid-cols-2">
-				<FadeIn className="space-y-6 rounded-lg border-[1.5px] p-6 dark:bg-[#090909] md:rounded-none md:border-transparent md:bg-[#FAFAFA]">
+			<FadeInStagger className="grid gap-6 md:grid-cols-2 md:gap-8">
+				<FadeIn className="rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-8">
 					<DetailTitle title="Empowerment" supText="Mission" />
-					<div className="space-y-4">
+					<div className="mt-6 divide-y divide-[#EAEAEA] dark:divide-[#1E1E1E]">
 						<Detail
 							title="Access to Education"
 							description="Provides resources and training to help individuals understand and excel in Web3 technologies like blockchain, NFTs, DeFi, and DAOs."
@@ -53,9 +50,9 @@ const PurposeSection = () => {
 					</div>
 				</FadeIn>
 
-				<FadeIn className="space-y-6 rounded-lg border-[1.5px] p-6 dark:bg-[#090909] md:rounded-none md:border-transparent md:bg-[#FAFAFA]">
+				<FadeIn className="rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-8">
 					<DetailTitle title="Innovation" supText="Vision" />
-					<div className="space-y-4">
+					<div className="mt-6 divide-y divide-[#EAEAEA] dark:divide-[#1E1E1E]">
 						<Detail
 							title="Global Leadership"
 							description="Envisions Africa and its diaspora leading innovations in Web3 technologies on the global stage."
@@ -79,7 +76,7 @@ const PurposeSection = () => {
 					</div>
 				</FadeIn>
 			</FadeInStagger>
-		</div>
+		</section>
 	);
 };
 
@@ -90,9 +87,9 @@ const DetailTitle = ({
 	title: string;
 	supText: string;
 }) => (
-	<h3 className="flex items-center space-x-2 text-xl font-medium text-[#292929] dark:text-white md:text-3xl">
+	<h3 className="flex items-center gap-3 text-xl font-semibold text-[#1F1F1F] dark:text-white md:text-3xl">
 		<span>{title}</span>
-		<span className="rounded border-[1.25px] border-[#F2F2F2] bg-[#F7F7F7] p-1 text-xs font-normal text-[#6C6C6C] md:text-sm">
+		<span className="rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
 			{supText}
 		</span>
 	</h3>
@@ -106,11 +103,11 @@ const Detail = ({
 	description: string;
 }) => {
 	return (
-		<div className="space-y-4">
-			<h4 className="text-base font-medium text-[#1F1F1F] dark:text-[#F0F0F0] md:text-2xl">
+		<div className="py-4 first:pt-0 last:pb-0">
+			<h4 className="mb-1.5 text-base font-semibold text-[#1F1F1F] dark:text-[#F0F0F0] md:text-lg">
 				{title}
 			</h4>
-			<p className="text-sm text-[#525252] dark:text-[#BDBDBD] md:text-xl">
+			<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-base">
 				{description}
 			</p>
 		</div>
