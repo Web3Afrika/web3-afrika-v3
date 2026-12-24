@@ -15,10 +15,9 @@ import {
 } from "../lib/schema";
 import { DISCORD_URL } from "../lib/site";
 
-const EVENTS_TITLE =
-	"Web3 Afrika Events — Hackathons, Workshops & X Spaces Across Africa";
+const EVENTS_TITLE = "Web3 Afrika Events — Hackathons, Workshops & X Spaces";
 const EVENTS_DESCRIPTION =
-	"Join Web3 Afrika's upcoming X Spaces, hackathons, developer sprints (Mantle, Monad, Arbitrum, Scroll, Build Afrika), and free workshops across Africa.";
+	"Join Web3 Afrika X Spaces, hackathons, developer sprints (Mantle, Monad, Arbitrum, Scroll), and free workshops in Africa.";
 
 export default function Events() {
 	return (

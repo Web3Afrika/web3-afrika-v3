@@ -10,9 +10,9 @@ import TeamSection from "../components/Team";
 import { faqs } from "../data/faqs";
 import { breadcrumbSchema, faqSchema, webPageSchema } from "../lib/schema";
 
-const ABOUT_TITLE = "About Web3 Afrika — Pan-African Non-Profit Web3 Community";
+const ABOUT_TITLE = "About Web3 Afrika — Non-Profit Web3 Builder Community";
 const ABOUT_DESCRIPTION =
-	"Meet the team behind Web3 Afrika (web3afrika.eth), founded in April 2022 by Idris Olubisi to empower 12,500+ African Web3 builders through free education.";
+	"Meet the Web3 Afrika team, founded in April 2022 by Idris Olubisi to empower 12,500+ African builders with free education.";
 
 export default function About() {
 	return (
