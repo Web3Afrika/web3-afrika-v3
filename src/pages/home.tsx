@@ -5,6 +5,7 @@ import HeroDetails from "../components/HeroDetails";
 import HomeStats from "../components/HomeStats";
 import JsonLd from "../components/JsonLd";
 import Partners from "../components/Partners";
+import PressAndMedia from "../components/PressAndMedia";
 import Seo from "../components/Seo";
 import UpcomingEventBanner from "../components/UpcomingEventBanner";
 import { breadcrumbSchema, upcomingEventSchema } from "../lib/schema";
@@ -28,6 +29,7 @@ export default function Home() {
 			<HomeStats />
 			<Hackathon />
 			<Partners />
+			<PressAndMedia showPartnerships />
 			<CommunityVoice />
 			<BlogHighlights partial />
 		</>

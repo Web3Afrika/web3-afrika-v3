@@ -6,6 +6,7 @@ import {
 	teamMembers,
 	upcomingEvents,
 } from "../constants";
+import { pressMentions } from "../data/press";
 import {
 	absoluteUrl,
 	CALENDAR_URL,
@@ -26,10 +27,10 @@ const FOUNDER_ID = `${SITE_URL}/#idris-olubisi`;
 export function organizationSchema() {
 	return {
 		"@context": "https://schema.org",
-		"@type": ["Organization", "EducationalOrganization"],
+		"@type": ["Organization", "EducationalOrganization", "NGO"],
 		"@id": ORG_ID,
 		name: SITE_NAME,
-		alternateName: "Web3Afrika",
+		alternateName: ["Web3Afrika", "web3afrika.eth"],
 		url: SITE_URL,
 		logo: absoluteUrl("/web3afrika-logo.png"),
 		image: absoluteUrl("/og-image.png"),
@@ -55,6 +56,15 @@ export function organizationSchema() {
 			"Hackathons",
 		],
 		sameAs: ORG_SAME_AS,
+		subjectOf: pressMentions.map(item => ({
+			"@type": "Article",
+			headline: item.title,
+			url: item.url,
+			publisher: {
+				"@type": "Organization",
+				name: item.publication,
+			},
+		})),
 		founder: { "@id": FOUNDER_ID },
 		member: teamMembers.map(m =>
 			// Reference the founder's canonical Person node (defined by
