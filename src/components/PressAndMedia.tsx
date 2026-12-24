@@ -1,4 +1,5 @@
 import { partnershipHighlights, pressMentions } from "../data/press";
+import { cn } from "../util";
 import CollabButton from "./CollabButton";
 import { FadeIn, FadeInStagger } from "./FadeIn";
 
@@ -13,21 +14,32 @@ const PressAndMedia = ({
 }) => {
 	return (
 		<section className="container mx-auto w-11/12 py-14 md:py-20">
-			{/* As Featured In strip */}
-			<div className="mb-10 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] px-5 py-6 dark:border-[#1E1E1E] dark:bg-[#0B0B0B] md:px-8">
-				<p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#666666] dark:text-[#9E9E9E]">
+			{/* As Featured In logo strip */}
+			<div className="mb-12 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] px-5 py-7 dark:border-[#1E1E1E] dark:bg-[#0B0B0B] md:px-8 md:py-8">
+				<p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#666666] dark:text-[#9E9E9E]">
 					Recognized &amp; Featured Across Media and Ecosystems
 				</p>
-				<div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
 					{pressMentions.map(item => (
 						<a
 							key={item.url}
 							href={item.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-sm font-semibold tracking-tight text-[#525252] transition-colors hover:text-[#0C6E5F] dark:text-[#BDBDBD] dark:hover:text-[#4FD1B5] md:text-base"
+							aria-label={`Read Web3 Afrika feature on ${item.publication}`}
+							title={item.publication}
+							className="group flex h-16 items-center justify-center rounded-xl border border-[#E8E8E8] bg-white px-4 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0C6E5F]/50 hover:shadow-md dark:border-[#222222] dark:bg-white dark:hover:border-[#4FD1B5]"
 						>
-							{item.publication}
+							<img
+								src={item.logo}
+								alt={`${item.publication} logo`}
+								loading="lazy"
+								decoding="async"
+								className={cn(
+									"object-contain opacity-95 transition-opacity duration-200 group-hover:opacity-100",
+									item.logoClassName || "h-9 w-auto max-w-[130px]",
+								)}
+							/>
 						</a>
 					))}
 				</div>
