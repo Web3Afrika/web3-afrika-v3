@@ -1,0 +1,20 @@
+[build]
+	command = "npm run build"
+	publish = "dist"
+
+[functions]
+	directory = "netlify/functions"
+
+[[redirects]]
+	from = "/workshop-interest"
+	to = "https://docs.google.com/forms/d/1UBgNbERexuKsxU30v-0hInA9R7HZ9JSjqoWN1gdGpQI/viewform"
+	status = 301
+	force = true
+
+# Vite puts a content hash in every filename under /assets, so browsers can
+# keep these files for good. A changed file gets a new name.
+[[headers]]
+	for = "/assets/*"
+
+	[headers.values]
+		Cache-Control = "public, max-age=31536000, immutable"

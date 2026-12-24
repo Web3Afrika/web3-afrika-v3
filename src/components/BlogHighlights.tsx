@@ -55,7 +55,7 @@ const BlogHighlights = ({
 			// nothing to show yet.
 			setError(null);
 
-			const apiUrl = "https://redesign-review.vercel.app/api/rss";
+			const apiUrl = "/api/rss";
 
 			try {
 				const response = await fetch(apiUrl, {

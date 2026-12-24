@@ -6,10 +6,10 @@ export default defineConfig({
 	plugins: [react()], // Include other plugins you use
 	server: {
 		proxy: {
+			// /api/rss is a Netlify Function, so local dev reads it from the live site.
 			"/api": {
-				target: "http://localhost:3000", // Matches the port in your api-dev-server.ts
-				changeOrigin: true, // Correctly handles CORS issues by changing the origin header
-				rewrite: path => path.replace(/^\/api/, "/api"), // Ensures the /api path is included in the forwarded request URL
+				target: "https://www.web3afrika.com",
+				changeOrigin: true,
 			},
 		},
 	},
