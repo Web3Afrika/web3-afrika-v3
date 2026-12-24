@@ -3,14 +3,18 @@ import { parseStringPromise } from "xml2js";
 const FEED_URL = "https://blog.web3afrika.com/rss.xml";
 
 interface FeedItem {
-	guid: { _: string }[];
+	guid?: (string | { _: string })[];
 	title?: string[];
 	link?: string[];
-	pubDate: string[];
-	description?: string[];
+	pubDate?: string[];
+	description?: unknown[];
 	"dc:creator"?: string[];
 	"hashnode:coverImage"?: string[];
 }
+
+// xml2js returns a plain string for a <guid> that has no attributes.
+const getGuid = ({ guid }: FeedItem) =>
+	typeof guid?.[0] === "string" ? guid[0] : guid?.[0]._;
 
 // Serves the Hashnode feed as JSON for BlogHighlights. Same response shape as
 // api/rss.ts, the Vercel version of this endpoint.
@@ -32,11 +36,12 @@ export default async () => {
 		const items: FeedItem[] = feed.rss.channel[0].item ?? [];
 
 		const articles = items.map(item => ({
-			id: item.guid[0]._,
+			id: getGuid(item) || item.link?.[0] || "#",
 			title: item.title?.[0] || "Untitled Article",
 			link: item.link?.[0] || "#",
-			date: item.pubDate[0],
-			content: item.description?.[0] ?? "",
+			date: item.pubDate?.[0] ?? "",
+			content:
+				typeof item.description?.[0] === "string" ? item.description[0] : "",
 			author: item["dc:creator"]?.[0] ?? "Unknown Author",
 			imageUrl: item["hashnode:coverImage"]?.[0] ?? "",
 		}));
