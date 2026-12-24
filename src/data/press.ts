@@ -1,5 +1,11 @@
 // Verified third-party press features, media interviews, and community/ecosystem
 // partnership highlights for Web3 Afrika. Used by PressAndMedia.tsx and schema.ts.
+import DeveloperDaoLogo from "../assets/partners/d_d.svg";
+import AccrueLogo from "../assets/press/accrue.svg";
+import BusinessAfricaOnlineLogo from "../assets/press/business-africa-online.png";
+import BusinessInsiderAfricaLogo from "../assets/press/business-insider-africa.svg";
+import TechnextLogo from "../assets/press/technext-1.png";
+import TechpointAfricaLogo from "../assets/press/techpoint-africa.png";
 
 export interface PressMention {
 	publication: string;
@@ -7,6 +13,9 @@ export interface PressMention {
 	title: string;
 	summary: string;
 	url: string;
+	logo: string;
+	/** Optional optical sizing adjustment so wide and square marks feel balanced. */
+	logoClassName?: string;
 }
 
 export interface PartnershipHighlight {
@@ -26,6 +35,8 @@ export const pressMentions: PressMention[] = [
 		summary:
 			"Profiles Web3 Afrika's growth into one of Africa's largest blockchain developer communities empowering thousands of builders across the continent.",
 		url: "https://africa.businessinsider.com/local/lifestyle/meet-idris-olubisi-the-nigerian-web3-pioneer-building-africas-next-generation-of-tech/w89mmn5",
+		logo: BusinessInsiderAfricaLogo,
+		logoClassName: "h-12 w-auto",
 	},
 	{
 		publication: "Techpoint Africa",
@@ -35,6 +46,8 @@ export const pressMentions: PressMention[] = [
 		summary:
 			"Covers Web3 Afrika's Build Afrika Summit bringing together African developers, founders, and ecosystem leaders from Morph, Gaia, and beyond.",
 		url: "https://techpoint.africa/brandpress/the-build-afrika-summit-rallies-africas-top-tech-talent-to-build-the-future-of-decentralization/",
+		logo: TechpointAfricaLogo,
+		logoClassName: "h-12 w-12",
 	},
 	{
 		publication: "Technext24",
@@ -44,6 +57,8 @@ export const pressMentions: PressMention[] = [
 		summary:
 			"Spotlights Web3 Afrika's mission to make blockchain education open, practical, and inclusive for developers and creators across Africa.",
 		url: "https://technext24.com/founders-spotlight/idris-olubisi-championing-web3-africa/",
+		logo: TechnextLogo,
+		logoClassName: "h-7 w-auto max-w-[116px] sm:max-w-[130px]",
 	},
 	{
 		publication: "Developer DAO · DevNTell",
@@ -52,6 +67,8 @@ export const pressMentions: PressMention[] = [
 		summary:
 			"Official Developer DAO showcase highlighting Web3 Afrika's origin as a Developer DAO spin-off and its pan-African developer onboarding programs.",
 		url: "https://www.youtube.com/watch?v=CS9BSzfiMLo",
+		logo: DeveloperDaoLogo,
+		logoClassName: "h-11 w-11",
 	},
 	{
 		publication: "Business Africa Online",
@@ -60,6 +77,8 @@ export const pressMentions: PressMention[] = [
 		summary:
 			"Explores how Web3 Afrika bridges African engineering talent with global decentralized protocols, mentorship, and open-source opportunities.",
 		url: "https://businessafricaonline.com/idris-olubisi/",
+		logo: BusinessAfricaOnlineLogo,
+		logoClassName: "h-10 w-auto",
 	},
 	{
 		publication: "Accrue",
@@ -68,6 +87,8 @@ export const pressMentions: PressMention[] = [
 		summary:
 			"In-depth conversation on Web3 Afrika's educational mission, developer relations, and building global Web3 careers from Africa.",
 		url: "https://blog.useaccrue.com/how-idris-olubisi-built-a-global-web3-career-from-nigeria",
+		logo: AccrueLogo,
+		logoClassName: "h-[20px] w-auto max-w-[128px]",
 	},
 ];
 
