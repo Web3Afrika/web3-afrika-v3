@@ -7,7 +7,6 @@ import JsonLd from "../components/JsonLd";
 import Seo from "../components/Seo";
 import UpcomingEventBanner from "../components/UpcomingEventBanner";
 import { majorEventsList, upcomingEvents } from "../constants";
-import Layout from "../layout";
 import {
 	breadcrumbSchema,
 	eventsListSchema,
@@ -17,7 +16,7 @@ import { DISCORD_URL } from "../lib/site";
 
 export default function Events() {
 	return (
-		<Layout>
+		<>
 			<Seo
 				title="Web3 Afrika Events — Workshops, Hackathons & Summits"
 				description="Explore Web3 Afrika's hackathons, conferences, workshops, and community events empowering African builders across the continent."
@@ -168,6 +167,6 @@ export default function Events() {
 					</FadeIn>
 				</div>
 			</section>
-		</Layout>
+		</>
 	);
 }

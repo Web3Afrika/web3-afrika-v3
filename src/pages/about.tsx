@@ -7,12 +7,11 @@ import Seo from "../components/Seo";
 import Stats from "../components/Stats";
 import TeamSection from "../components/Team";
 import { faqs } from "../data/faqs";
-import Layout from "../layout";
 import { breadcrumbSchema, faqSchema } from "../lib/schema";
 
 export default function About() {
 	return (
-		<Layout>
+		<>
 			<Seo
 				title="About Web3 Afrika & Founder Idris Olubisi"
 				description="Meet the team behind Web3 Afrika, led by founder Idris Olubisi. Learn our mission to make Web3 education open, practical, and inclusive across Africa."
@@ -33,6 +32,6 @@ export default function About() {
 			<TeamSection />
 			<Faq />
 			<CommunitySection />
-		</Layout>
+		</>
 	);
 }

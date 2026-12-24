@@ -4,7 +4,6 @@ import JsonLd from "../components/JsonLd";
 import Seo from "../components/Seo";
 import blogFeed from "../data/blog-feed.json";
 import newsletterFeed from "../data/newsletter-feed.json";
-import Layout from "../layout";
 import { blogListSchema, breadcrumbSchema } from "../lib/schema";
 import { NEWSLETTER_URL } from "../lib/site";
 import { formatDate } from "../util";
@@ -13,7 +12,7 @@ const latestIssues = newsletterFeed.items.slice(0, 3);
 
 export default function Blog() {
 	return (
-		<Layout>
+		<>
 			<Seo
 				title="Web3 Afrika Blog — Web3 & Blockchain Insights for Africa"
 				description="Tutorials, guides, and insights on Web3, blockchain, and smart-contract development from the Web3 Afrika community."
@@ -93,6 +92,6 @@ export default function Blog() {
 				</div>
 			</section>
 			<BlogHighlights noDescription />
-		</Layout>
+		</>
 	);
 }

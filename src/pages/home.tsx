@@ -7,12 +7,11 @@ import JsonLd from "../components/JsonLd";
 import Partners from "../components/Partners";
 import Seo from "../components/Seo";
 import UpcomingEventBanner from "../components/UpcomingEventBanner";
-import Layout from "../layout";
 import { breadcrumbSchema, upcomingEventSchema } from "../lib/schema";
 
 export default function Home() {
 	return (
-		<Layout>
+		<>
 			<Seo
 				title="Web3 Afrika — Africa's Leading Web3 Builder Community"
 				description="Web3 Afrika is a pan-African community empowering the next wave of Web3 builders through education, hackathons, mentorship, and events. Founded by Idris Olubisi."
@@ -31,6 +30,6 @@ export default function Home() {
 			<Partners />
 			<CommunityVoice />
 			<BlogHighlights partial />
-		</Layout>
+		</>
 	);
 }

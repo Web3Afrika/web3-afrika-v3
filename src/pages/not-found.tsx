@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
-import Layout from "../layout";
 
 export default function NotFound() {
 	return (
-		<Layout>
+		<>
 			<Seo
 				title="Page Not Found — Web3 Afrika"
 				description="The page you are looking for could not be found on Web3 Afrika."
@@ -49,6 +48,6 @@ export default function NotFound() {
 					</Link>
 				</div>
 			</section>
-		</Layout>
+		</>
 	);
 }
