@@ -6,6 +6,7 @@ import { cn, formatDate } from "../util"; // Assuming cn and formatDate are in u
 import { AnimatedText } from "./animated-text"; // Assuming AnimatedText component
 import { FadeIn, FadeInStagger } from "./FadeIn"; // Assuming FadeIn/FadeInStagger components
 import { ChevronRight } from "./icons"; // Assuming ChevronRight icon component
+import { SkeletonImage } from "./SkeletonImage";
 
 interface RSSItem {
 	id: string;
@@ -106,24 +107,44 @@ const BlogHighlights = ({
 		fetchRSS();
 	}, []);
 
-	// Show loading state
+	// Show empty skeleton frames while articles load so layout stays instant and smooth
 	if (isLoading) {
 		return (
-			<section className="container mx-auto w-11/12 py-8">
+			<section
+				aria-busy="true"
+				aria-label="Loading blog articles"
+				className="container mx-auto w-11/12 py-10 md:py-20"
+			>
 				{!noDescription && (
-					<div className="mb-8 text-start">
-						<AnimatedText
-							text={["Insights and Updates"]}
-							once
-							className="text-4xl font-semibold text-[#292929] dark:text-white"
-						/>
-						<p className="mt-4 max-w-3xl text-xl text-[#9E9E9E]">
-							Loading the latest news and updates...
-						</p>
+					<div className="mb-8 space-y-3 text-start">
+						<div className="h-8 w-64 animate-pulse rounded-lg bg-[#EAEAEA] dark:bg-[#1A1A1A]" />
+						<div className="h-4 w-full max-w-xl animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1A1A1A]" />
 					</div>
 				)}
-				<div className="grid h-64 place-items-center">
-					<div className="h-12 w-12 animate-spin rounded-full border-4 border-[#0C6E5F] border-t-transparent"></div>
+				<div className="grid gap-6 md:gap-8">
+					<div className="grid grid-cols-1 gap-6 rounded-lg bg-[#FAFAFA] p-6 dark:bg-[#121212] md:grid-cols-9 md:gap-8 md:p-8">
+						<div className="aspect-video animate-pulse rounded-lg bg-[#EAEAEA] dark:bg-[#1C1C1C] md:col-span-5" />
+						<div className="flex flex-col justify-center space-y-3 md:col-span-4">
+							<div className="h-4 w-24 animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+							<div className="h-6 w-5/6 animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+							<div className="h-4 w-full animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+							<div className="h-4 w-4/5 animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+							<div className="mt-2 h-9 w-32 animate-pulse rounded-full bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+						</div>
+					</div>
+					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+						{[0, 1].map(idx => (
+							<div
+								key={idx}
+								className="space-y-3 rounded-lg bg-[#FAFAFA] p-6 dark:bg-[#121212] md:p-8"
+							>
+								<div className="aspect-video animate-pulse rounded-lg bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+								<div className="h-4 w-24 animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+								<div className="h-5 w-4/5 animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+								<div className="h-4 w-full animate-pulse rounded bg-[#EAEAEA] dark:bg-[#1C1C1C]" />
+							</div>
+						))}
+					</div>
 				</div>
 			</section>
 		);
@@ -218,20 +239,20 @@ const BlogHighlights = ({
 	const otherArticles = displayArticles.slice(1);
 
 	return (
-		<section className="container mx-auto w-11/12 py-14 md:py-20">
+		<section className="container mx-auto w-11/12 py-10 md:py-20">
 			{!noDescription && (
 				<div className="mb-8 text-start">
 					<AnimatedText
 						el="h2"
 						text={["Insights and Updates"]}
 						once
-						className="text-4xl font-semibold text-[#292929] dark:text-white"
+						className="text-2xl font-semibold text-[#292929] dark:text-white sm:text-3xl md:text-4xl"
 					/>
-					<p className="mt-4 max-w-3xl text-base text-[#525252] dark:text-[#BDBDBD] md:text-xl">
+					<p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base md:mt-4 md:text-xl">
 						Stay informed with the latest news, trends, and stories shaping Web3
 						innovation across Africa and the diaspora.
 					</p>
-					<div className="mt-4 flex flex-wrap items-center gap-5">
+					<div className="mt-4 flex flex-wrap items-center gap-4">
 						<Link
 							to="/blog"
 							className="inline-flex items-center gap-2 font-medium text-[#0C6E5F] transition-colors hover:underline dark:text-[#4FD1B5]"
@@ -253,22 +274,14 @@ const BlogHighlights = ({
 
 			<FadeInStagger className="grid gap-6 md:gap-8">
 				{featuredArticle && (
-					<FadeIn className="grid grid-cols-1 gap-6 rounded-lg bg-[#FAFAFA] p-6 dark:bg-[#121212] md:col-span-3 md:grid-cols-9 md:gap-8 md:p-8">
-						<div className="flex aspect-video items-center justify-center overflow-hidden rounded-lg md:col-span-5 md:aspect-auto">
-							<img
-								src={featuredArticle.imageUrl || "/og-image.png"}
-								alt={featuredArticle.title}
-								className="h-full w-full object-cover"
-								loading="lazy"
-								decoding="async"
-								onError={e => {
-									const target = e.currentTarget;
-									if (target.dataset.fallbackApplied) return;
-									target.dataset.fallbackApplied = "true";
-									target.src = "/og-image.png";
-								}}
-							/>
-						</div>
+					<FadeIn className="grid grid-cols-1 gap-5 rounded-lg bg-[#FAFAFA] p-5 dark:bg-[#121212] md:col-span-3 md:grid-cols-9 md:gap-8 md:p-8">
+						<SkeletonImage
+							src={featuredArticle.imageUrl || "/og-image-v4.jpg"}
+							fallbackSrc="/og-image-v4.jpg"
+							alt={featuredArticle.title}
+							wrapperClassName="aspect-video w-full rounded-lg md:col-span-5 md:h-full md:aspect-auto"
+							className="h-full w-full object-cover"
+						/>
 						<div className="flex flex-col justify-center md:col-span-4">
 							<span className="mb-2 text-sm text-[#9E9E9E] md:text-base">
 								{formatDate(featuredArticle.date)}
@@ -307,25 +320,13 @@ const BlogHighlights = ({
 								key={article.id}
 								className="flex flex-col overflow-hidden rounded-lg bg-[#FAFAFA] p-6 dark:bg-[#121212] md:p-8"
 							>
-								<div
-									className={cn(
-										"relative mb-4 box-border block aspect-video w-full overflow-hidden rounded-lg",
-									)}
-								>
-									<img
-										src={article.imageUrl || "/og-image.png"}
-										alt={article.title}
-										className="absolute left-0 top-0 h-full w-full object-cover"
-										loading="lazy"
-										decoding="async"
-										onError={e => {
-											const target = e.currentTarget;
-											if (target.dataset.fallbackApplied) return;
-											target.dataset.fallbackApplied = "true";
-											target.src = "/og-image.png";
-										}}
-									/>
-								</div>
+								<SkeletonImage
+									src={article.imageUrl || "/og-image-v4.jpg"}
+									fallbackSrc="/og-image-v4.jpg"
+									alt={article.title}
+									wrapperClassName={cn("mb-4 aspect-video w-full rounded-lg")}
+									className="h-full w-full object-cover"
+								/>
 
 								<span className="mb-2 text-sm text-[#9E9E9E]">
 									{formatDate(article.date)}

@@ -8,6 +8,7 @@ import { DISCORD_URL } from "../lib/site";
 import { cn } from "../util";
 import { AnimatedText } from "./animated-text";
 import { FadeIn } from "./FadeIn";
+import { SkeletonImage } from "./SkeletonImage";
 
 const heroMoments = [
 	{
@@ -37,8 +38,8 @@ const HeroDetails = () => {
 		<section className="relative mt-4 transition-all duration-300 md:mt-10">
 			<div className="container mx-auto w-11/12">
 				{/* Dedicated hero frame so the 3D Web3 Afrika logo background renders completely unobstructed */}
-				<div className="relative flex min-h-[320px] items-center py-6 md:min-h-[540px] md:py-16 lg:min-h-[600px]">
-					<FadeIn className="relative z-20 max-w-2xl space-y-5">
+				<div className="relative flex min-h-[280px] items-center py-5 md:min-h-[540px] md:py-16 lg:min-h-[600px]">
+					<FadeIn className="relative z-20 max-w-2xl space-y-4 md:space-y-5">
 						<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
 							<span
 								className="size-2 animate-pulse rounded-full bg-[#0C6E5F] dark:bg-[#4FD1B5]"
@@ -51,31 +52,31 @@ const HeroDetails = () => {
 							el="h1"
 							text={[
 								"Empowering the next",
-								"generation of African web3",
+								"generation of African Web3",
 								"innovators",
 							]}
 							once
-							className="text-3xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:text-5xl"
+							className="text-[1.75rem] font-semibold leading-[1.2] tracking-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:text-5xl md:leading-tight"
 						/>
 
-						<p className="max-w-xl text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-lg">
+						<p className="max-w-xl text-[15px] leading-relaxed text-[#525252] dark:text-[#C4C4C4] sm:text-base md:text-lg">
 							Equipping African developers, creators, and founders with open
 							Web3 education, hands-on hackathons, mentorship, and global
 							ecosystem opportunities.
 						</p>
 
-						<div className="flex flex-wrap items-center gap-3 pt-2">
+						<div className="grid grid-cols-1 gap-3 pt-2 sm:flex sm:flex-wrap sm:items-center">
 							<a
 								target="_blank"
 								rel="noopener noreferrer"
 								href={DISCORD_URL}
-								className="inline-flex items-center justify-center rounded-full bg-[#0C6E5F] px-6 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] md:text-base"
+								className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-6 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto md:text-base"
 							>
 								Join 12,500+ Builders
 							</a>
 							<Link
 								to="/events"
-								className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] md:text-base"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto md:text-base"
 							>
 								Explore Events
 							</Link>
@@ -92,16 +93,17 @@ const HeroDetails = () => {
 				</div>
 
 				{/* Community photo strip spaced cleanly below the full hero logo */}
-				<div className="relative z-20 mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:mt-20 md:gap-5 lg:grid-cols-4">
+				<div className="relative z-20 mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-20 md:gap-5 lg:grid-cols-4">
 					{heroMoments.map(moment => (
 						<figure
 							key={moment.label}
-							className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#ECECEC] bg-[#F5F5F5] dark:border-[#222222] dark:bg-[#111111]"
+							className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#ECECEC] dark:border-[#222222]"
 						>
-							<img
+							<SkeletonImage
 								src={moment.src}
 								alt={moment.alt}
-								decoding="async"
+								loading="eager"
+								wrapperClassName="h-full w-full"
 								className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
 							/>
 							<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 py-2 text-xs font-medium text-white md:text-sm">

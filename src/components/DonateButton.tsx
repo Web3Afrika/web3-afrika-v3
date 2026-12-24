@@ -103,17 +103,17 @@ const Modal = ({
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="donate-modal-title"
-			className={cn("fixed inset-0 top-0 z-30", className)}
+			className={cn("fixed inset-0 top-0 z-50", className)}
 		>
 			<div
 				className={cn(
-					"fixed inset-0 top-0 z-20 !m-0 bg-black bg-opacity-50 transition-opacity duration-200",
+					"fixed inset-0 top-0 z-40 !m-0 bg-black/60 backdrop-blur-[1px] transition-opacity duration-200",
 					className,
 				)}
 				onClick={modalOpenHandler}
 				aria-hidden="true"
 			></div>
-			<div className="relative top-24 z-50 mx-auto w-11/12 max-w-4xl space-y-6 overflow-hidden rounded-2xl bg-white p-6 shadow-lg dark:bg-[#121212]">
+			<div className="relative top-12 z-50 mx-auto max-h-[85vh] w-11/12 max-w-2xl space-y-5 overflow-y-auto rounded-2xl border border-[#ECECEC] bg-white p-5 shadow-xl dark:border-[#222222] dark:bg-[#121212] sm:top-20 md:p-8">
 				<div className="flex items-center justify-between">
 					<Logo className="fill-black dark:fill-white" />
 					<button
@@ -126,69 +126,87 @@ const Modal = ({
 						<CloseSquare />
 					</button>
 				</div>
-				<div className="rounded-lg border border-gray-200 px-4 py-6">
+				<div className="rounded-xl border border-[#E5E5E5] px-4 py-5 dark:border-[#272727] md:px-6 md:py-6">
 					<div>
-						<h2 id="donate-modal-title" className="dark:text-white">
+						<h2
+							id="donate-modal-title"
+							className="text-lg font-semibold text-[#1F1F1F] dark:text-white md:text-xl"
+						>
 							Donation
 						</h2>
-						<p className="text-gray-400">
+						<p className="mt-1 text-sm text-[#525252] dark:text-[#BDBDBD]">
 							Donations are to be made to our Ethereum address.
 						</p>
 					</div>
 
-					<h3 className="mt-6 dark:text-white">Supported Networks</h3>
-					<div className="my-4 mb-2 flex space-x-4">
-						<div className="rounded-full border p-2">
+					<h3 className="mt-5 text-sm font-medium text-[#1F1F1F] dark:text-white">
+						Supported Networks
+					</h3>
+					<div className="my-3 flex flex-wrap gap-3">
+						<div className="flex size-11 items-center justify-center rounded-full border border-[#E5E5E5] bg-white p-2 dark:border-[#333333]">
 							<img
 								src={EthLogo}
 								alt="Ethereum"
-								className="size-8 rounded-full"
+								className="size-6 object-contain"
 							/>
 						</div>
-						<div className="rounded-full border p-2">
-							<img src={Scroll} alt="Scroll" className="size-8 rounded-full" />
+						<div className="flex size-11 items-center justify-center rounded-full border border-[#E5E5E5] bg-white p-2 dark:border-[#333333]">
+							<img
+								src={Scroll}
+								alt="Scroll"
+								className="size-6 object-contain"
+							/>
 						</div>
-						<div className="rounded-full border p-2">
+						<div className="flex size-11 items-center justify-center rounded-full border border-[#E5E5E5] bg-white p-2 dark:border-[#333333]">
 							<img
 								src={Optimism}
 								alt="Optimism"
-								className="size-8 rounded-full"
+								className="size-6 object-contain"
 							/>
 						</div>
-						<div className="rounded-full border p-2">
+						<div className="flex size-11 items-center justify-center rounded-full border border-[#E5E5E5] bg-white p-2 dark:border-[#333333]">
 							<img
 								src={Arbitrum}
 								alt="Arbitrum"
-								className="size-8 rounded-full"
+								className="size-6 object-contain"
 							/>
 						</div>
 					</div>
 					<span
 						className={cn(
-							"text-sm transition duration-300 dark:text-gray-400",
+							"block text-xs font-medium text-[#0C6E5F] transition duration-300 dark:text-[#4FD1B5]",
 							isAddressCopied ? "opacity-100" : "opacity-0",
 						)}
 					>
 						Address copied to clipboard.
 					</span>
-					<div className="flex flex-col gap-2 sm:flex-row">
+					<div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
 						<input
 							type="text"
 							readOnly
 							aria-label="Ethereum donation wallet address"
 							value="0x4BaF3334dF86FB791A6DF6Cf4210C685ab6A1766"
-							className="flex-1 rounded-lg border border-gray-200 bg-transparent p-2 text-gray-400"
+							className="min-w-0 flex-1 truncate rounded-lg border border-[#E5E5E5] bg-transparent px-3 py-2 font-mono text-xs text-[#525252] dark:border-[#272727] dark:text-[#C4C4C4] sm:text-sm"
 						/>
 						<button
 							type="button"
-							className="flex w-full items-center justify-center gap-4 rounded-lg border border-gray-200 bg-transparent px-8 py-2 text-gray-400 transition duration-300 md:w-fit"
+							className="flex w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E5E5E5] bg-transparent px-5 py-2 text-sm font-medium text-[#525252] transition duration-200 hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#272727] dark:text-[#C4C4C4] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-fit"
 							onClick={copyAddress}
-							ref={lastFocusableRef}
 						>
 							<Copy />
 							<span>Copy</span>
 						</button>
 					</div>
+				</div>
+				<div className="flex justify-end">
+					<button
+						type="button"
+						ref={lastFocusableRef}
+						onClick={modalOpenHandler}
+						className="w-full rounded-full border border-[#DCDCDC] px-5 py-2 text-sm font-medium text-[#525252] transition-colors hover:border-[#1F1F1F] hover:text-[#1F1F1F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-white dark:hover:text-white sm:w-auto"
+					>
+						Cancel
+					</button>
 				</div>
 			</div>
 		</div>

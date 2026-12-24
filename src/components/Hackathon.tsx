@@ -5,6 +5,7 @@ import MantlePhoto from "../assets/events/WEB3AfrikaXMantle-2.jpg";
 import { DISCORD_URL } from "../lib/site";
 import { FadeIn, FadeInStagger } from "./FadeIn";
 import { ChevronRight } from "./icons";
+import { SkeletonImage } from "./SkeletonImage";
 
 const featuredPrograms = [
 	{
@@ -97,11 +98,10 @@ const Hackathon = () => {
 						className="flex h-full flex-col overflow-hidden rounded-xl border border-[#ECECEC] bg-[#FAFAFA] dark:border-[#222222] dark:bg-[#111111]"
 					>
 						<div className="relative aspect-[16/10] w-full overflow-hidden">
-							<img
+							<SkeletonImage
 								src={program.image}
 								alt={program.alt}
-								loading="lazy"
-								decoding="async"
+								wrapperClassName="h-full w-full"
 								className="h-full w-full object-cover"
 							/>
 							<span

@@ -36,9 +36,9 @@ export default function Blog() {
 				<div className="text-start">
 					<AnimatedText
 						el="h1"
-						text={["Learning the Decentralized", "Future One Step at A Time"]}
+						text={["Learning the Decentralized", "Future One Step at a Time"]}
 						once
-						className="max-w-xs text-2xl font-semibold text-[#1F1F1F] dark:text-white md:max-w-3xl md:text-5xl"
+						className="text-2xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:max-w-3xl md:text-5xl"
 					/>
 				</div>
 

@@ -2,6 +2,7 @@ import { teamMembers } from "../constants";
 import { AnimatedText } from "./animated-text";
 import { FadeIn, FadeInStagger } from "./FadeIn";
 import { LinkedIn, X } from "./icons";
+import { SkeletonImage } from "./SkeletonImage";
 
 const TeamMemberCard = ({
 	image,
@@ -19,15 +20,12 @@ const TeamMemberCard = ({
 	return (
 		<FadeIn className="flex h-full w-full flex-col justify-between gap-4 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 text-left transition-colors hover:border-[#0C6E5F]/40 dark:border-[#222222] dark:bg-[#0D0D0D] dark:hover:border-[#4FD1B5]/40 md:p-5">
 			<div className="space-y-3.5">
-				<div className="size-16 overflow-hidden rounded-xl bg-gray-200 ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10 md:size-20">
-					<img
-						src={image}
-						alt={name}
-						loading="lazy"
-						decoding="async"
-						className="h-full w-full object-cover object-top"
-					/>
-				</div>
+				<SkeletonImage
+					src={image}
+					alt={name}
+					wrapperClassName="size-16 rounded-xl ring-1 ring-black/5 dark:ring-white/10 md:size-20"
+					className="h-full w-full object-cover object-top"
+				/>
 				<div className="space-y-1">
 					<h3 className="text-sm font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-lg">
 						{name}

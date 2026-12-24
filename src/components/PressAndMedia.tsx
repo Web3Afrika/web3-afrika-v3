@@ -13,7 +13,7 @@ const PressAndMedia = ({
 	showPartnerships?: boolean;
 }) => {
 	return (
-		<section className="container mx-auto w-11/12 py-14 md:py-20">
+		<section className="container mx-auto w-11/12 py-10 md:py-20">
 			{/* As Featured In logo strip */}
 			<div className="mb-12 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] px-5 py-7 dark:border-[#1E1E1E] dark:bg-[#0B0B0B] md:px-8 md:py-8">
 				<p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#666666] dark:text-[#9E9E9E]">
@@ -76,7 +76,7 @@ const PressAndMedia = ({
 								<span className="text-xs font-semibold uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
 									{item.publication}
 								</span>
-								<span className="rounded-full border border-[#E5E5E5] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#525252] dark:border-[#2A2A2A] dark:bg-[#1A1A1A] dark:text-[#BDBDBD]">
+								<span className="shrink-0 whitespace-nowrap rounded-full border border-[#E5E5E5] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#525252] dark:border-[#2A2A2A] dark:bg-[#1A1A1A] dark:text-[#BDBDBD]">
 									{item.category}
 								</span>
 							</div>

@@ -4,6 +4,7 @@ import MonadGroupPhoto from "../assets/events/Monad_7.jpg";
 import MantleGroupPhoto from "../assets/events/WEB3AfrikaXMantle-10.jpg";
 import { AnimatedText } from "./animated-text";
 import { FadeIn } from "./FadeIn";
+import { SkeletonImage } from "./SkeletonImage";
 
 const communityGroupPhotos = [
 	{
@@ -51,13 +52,15 @@ const AboutOverview = () => {
 
 			{/* Community group photo gallery */}
 			<div className="container mx-auto mt-10 w-11/12 space-y-4">
-				<figure className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#ECECEC] bg-[#F5F5F5] dark:border-[#222222] dark:bg-[#111111] md:aspect-[21/10]">
-					<img
+				<figure className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#ECECEC] dark:border-[#222222] md:aspect-[21/10]">
+					<SkeletonImage
 						src={BuildAfrikaGroupPhoto}
 						alt="Hundreds of African Web3 builders smiling together at the Build Afrika community event"
+						loading="eager"
+						wrapperClassName="h-full w-full"
 						className="h-full w-full object-cover object-center"
 					/>
-					<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-5 py-4 text-xs font-medium text-white md:px-6 md:text-sm">
+					<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 py-3 text-xs font-medium text-white md:px-6 md:py-4 md:text-sm">
 						Build Afrika: Hundreds of African developers, founders, and creators
 						building together in Lagos
 					</figcaption>
@@ -67,13 +70,12 @@ const AboutOverview = () => {
 					{communityGroupPhotos.map(photo => (
 						<figure
 							key={photo.caption}
-							className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-[#ECECEC] bg-[#F5F5F5] dark:border-[#222222] dark:bg-[#111111]"
+							className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-[#ECECEC] dark:border-[#222222]"
 						>
-							<img
+							<SkeletonImage
 								src={photo.src}
 								alt={photo.alt}
-								loading="lazy"
-								decoding="async"
+								wrapperClassName="h-full w-full"
 								className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
 							/>
 							<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent px-4 py-2.5 text-xs font-medium text-white md:text-sm">

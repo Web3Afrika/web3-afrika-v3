@@ -5,6 +5,7 @@ import { FadeIn } from "../components/FadeIn";
 import { ArrowRight } from "../components/icons";
 import JsonLd from "../components/JsonLd";
 import Seo from "../components/Seo";
+import { SkeletonImage } from "../components/SkeletonImage";
 import UpcomingEventBanner from "../components/UpcomingEventBanner";
 import {
 	coOrganizedEvents,
@@ -53,7 +54,7 @@ export default function Events() {
 						el="h1"
 						text={["Building a Decentralized", "Future Together"]}
 						once
-						className="max-w-xs text-2xl font-semibold text-[#1F1F1F] dark:text-white md:max-w-3xl md:text-5xl"
+						className="text-2xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:max-w-3xl md:text-5xl"
 					/>
 
 					<UpcomingEventBanner variant="card" />
@@ -69,12 +70,12 @@ export default function Events() {
 								announcements or partner with us to host a workshop.
 							</p>
 						</div>
-						<div className="flex flex-wrap gap-3">
+						<div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
 							<a
 								href={DISCORD_URL}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center justify-center rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E]"
+								className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
 							>
 								Get Event Alerts
 							</a>
@@ -82,7 +83,7 @@ export default function Events() {
 								href="/workshop-interest"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center justify-center rounded-full border border-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
 							>
 								Host a Workshop
 							</a>
@@ -90,7 +91,7 @@ export default function Events() {
 								href="https://luma.com/user/usr-mtDoctanOoTM8s7"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center justify-center rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-[#E5E4E4] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-[#E5E4E4] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 							>
 								View Event Archive on Luma
 							</a>
@@ -110,21 +111,24 @@ export default function Events() {
 						key={eventItem.id}
 						className="mb-14 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:mb-20 md:p-8"
 					>
-						<div className="mb-2 flex flex-wrap items-center gap-3">
-							<h3 className="text-base font-semibold text-[#1F1F1F] dark:text-white md:text-3xl">
+						<div className="mb-2 flex items-start justify-between gap-3">
+							<h3 className="text-lg font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-3xl">
 								{eventItem.title}
 							</h3>
-							<span className="rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
+							<span className="shrink-0 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
 								{eventItem.date}
 							</span>
 						</div>
-						<p className="max-w-4xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-lg">
+						<p className="max-w-4xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] md:text-lg">
 							{eventItem.description}
 						</p>
-						<div className="mt-4 md:mt-6">
+						<p className="mt-3 text-[11px] font-medium uppercase tracking-wider text-[#757575] dark:text-[#8E8E8E] md:hidden">
+							Swipe to explore photos &rarr;
+						</p>
+						<div className="mt-2 md:mt-6">
 							<Swiper
 								slidesPerView={"auto"}
-								spaceBetween={20}
+								spaceBetween={14}
 								autoplay={{
 									delay: 2500,
 									disableOnInteraction: false,
@@ -134,15 +138,12 @@ export default function Events() {
 							>
 								{eventItem.images.map(img => (
 									<SwiperSlide key={img.id} className="w-fit">
-										<div className="size-48 rounded-sm md:size-72 lg:size-[375px]">
-											<img
-												src={img.src}
-												alt={`${eventItem.title} photo ${img.id}`}
-												loading="lazy"
-												decoding="async"
-												className="h-full w-full rounded-lg object-cover"
-											/>
-										</div>
+										<SkeletonImage
+											src={img.src}
+											alt={`${eventItem.title} photo ${img.id}`}
+											wrapperClassName="size-48 rounded-lg md:size-72 lg:size-[375px]"
+											className="h-full w-full object-cover"
+										/>
 									</SwiperSlide>
 								))}
 							</Swiper>
