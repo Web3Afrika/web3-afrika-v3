@@ -27,14 +27,10 @@ const communityGroupPhotos = [
 const AboutOverview = () => {
 	return (
 		<section className="relative mt-6 pb-4 transition-all duration-300 md:mt-10 md:pb-6">
-			<FadeIn className="container mx-auto w-11/12 space-y-5 text-start">
-				<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
-					<span>Pan-African Non-Profit &bull; Est. April 2022</span>
-				</div>
-
+			<FadeIn className="container mx-auto w-11/12 space-y-4 text-start">
 				<AnimatedText
 					el="h1"
-					text={["Building Africa’s Web3", "Future Together"]}
+					text={["About Web3 Afrika"]}
 					once
 					className="max-w-2xl text-3xl font-semibold leading-tight text-[#1F1F1F] dark:text-white md:text-5xl"
 				/>
@@ -42,11 +38,9 @@ const AboutOverview = () => {
 				<div className="border-b border-[#ECECEC] dark:border-[#222222]"></div>
 
 				<p className="max-w-4xl text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-xl">
-					Web3 Afrika is dedicated to equipping African innovators, builders,
-					and creators with access to education, opportunities, and resources in
-					the Web3 space. Our platform champions diversity and inclusion,
-					ensuring African voices lead the global conversation on blockchain,
-					DeFi, NFTs, and beyond.
+					Founded in April 2022, Web3 Afrika equips African innovators,
+					builders, and creators with free education, opportunities, and
+					resources across blockchain, DeFi, and Web3.
 				</p>
 			</FadeIn>
 

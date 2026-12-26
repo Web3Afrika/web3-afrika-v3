@@ -257,31 +257,33 @@ const BlogHighlights = ({
 			)}
 		>
 			{!noDescription && (
-				<div className="mb-6 text-start">
-					<AnimatedText
-						el="h2"
-						text={["Insights and Updates"]}
-						once
-						className="text-2xl font-semibold text-[#292929] dark:text-white sm:text-3xl md:text-4xl"
-					/>
-					<p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base">
-						Stories, tutorials, and Web3 updates from Africa and the diaspora.
-					</p>
-					<div className="mt-4 flex flex-wrap items-center gap-4">
+				<div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+					<div>
+						<AnimatedText
+							el="h2"
+							text={["Blog and newsletter"]}
+							once
+							className="text-2xl font-semibold text-[#1F1F1F] dark:text-white sm:text-3xl md:text-4xl"
+						/>
+						<p className="mt-1.5 text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base">
+							Stories, tutorials, and Web3 updates from Africa and the diaspora.
+						</p>
+					</div>
+					<div className="flex flex-wrap items-center gap-3 sm:gap-4">
 						<Link
 							to="/blog"
-							className="inline-flex items-center gap-2 font-medium text-[#0C6E5F] transition-colors hover:underline dark:text-[#4FD1B5]"
+							className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#0C6E5F] transition-colors hover:underline dark:text-[#4FD1B5]"
 						>
-							<span>Enter Blog</span>
-							<ChevronRight className="h-5 w-5" />
+							<span>Read all articles</span>
+							<ChevronRight className="size-4" />
 						</Link>
 						<a
 							href={NEWSLETTER_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center justify-center rounded-full border border-[#0C6E5F] px-4 py-1.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
+							className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-4 py-2 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
 						>
-							Read Our Newsletter
+							Read newsletter &rarr;
 						</a>
 					</div>
 				</div>
@@ -289,100 +291,90 @@ const BlogHighlights = ({
 
 			<FadeInStagger className="grid gap-6 md:gap-8">
 				{featuredArticle && (
-					<FadeIn className="grid grid-cols-1 gap-5 rounded-lg bg-[#FAFAFA] p-5 dark:bg-[#121212] md:col-span-3 md:grid-cols-9 md:gap-8 md:p-8">
-						<SkeletonImage
-							src={featuredArticle.imageUrl || "/og-image-v4.jpg"}
-							fallbackSrc="/og-image-v4.jpg"
-							alt={featuredArticle.title}
-							wrapperClassName="aspect-video w-full rounded-lg md:col-span-5 md:h-full md:aspect-auto"
-							className="h-full w-full object-cover"
-						/>
-						<div className="flex flex-col justify-center md:col-span-4">
-							<span className="mb-2 text-sm text-[#9E9E9E] md:text-base">
-								{formatDate(featuredArticle.date)}
-							</span>
-							<h2 className="mb-3 text-xl font-semibold leading-tight text-[#5D5D5D] dark:text-white md:text-2xl">
-								<a
-									href={featuredArticle.link}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="transition-colors hover:text-[#0C6E5F] dark:hover:text-[#469F92]"
-								>
+					<FadeIn className="md:col-span-3">
+						<a
+							target="_blank"
+							rel="noopener noreferrer"
+							href={featuredArticle.link}
+							className="group grid grid-cols-1 gap-5 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-5 transition-colors hover:border-[#0C6E5F] dark:border-[#222222] dark:bg-[#121212] dark:hover:border-[#4FD1B5] md:grid-cols-9 md:gap-8 md:p-7"
+						>
+							<SkeletonImage
+								src={featuredArticle.imageUrl || "/og-image-v4.jpg"}
+								fallbackSrc="/og-image-v4.jpg"
+								alt={featuredArticle.title}
+								wrapperClassName="aspect-video w-full rounded-lg md:col-span-5 md:h-full md:aspect-auto"
+								className="h-full w-full object-cover"
+							/>
+							<div className="flex flex-col justify-center md:col-span-4">
+								<span className="mb-2 text-xs text-[#757575] dark:text-[#9E9E9E] sm:text-sm">
+									{formatDate(featuredArticle.date)}
+								</span>
+								<h3 className="mb-2.5 text-xl font-semibold leading-tight text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5] md:text-2xl">
 									{featuredArticle.title}
-								</a>
-							</h2>
-							<p
-								className={cn(
-									"mb-4 text-sm text-[#9E9E9E] md:text-base",
-									partial ? "line-clamp-2" : "line-clamp-3",
-								)}
-							>
-								{featuredArticle.content}
-							</p>
-							<span className="mb-5 block text-xs text-[#5D5D5D] dark:text-gray-400 md:text-sm">
-								By {featuredArticle.author}
-							</span>
-							<a
-								target="_blank"
-								rel="noopener noreferrer"
-								href={featuredArticle.link}
-								className="inline-block w-fit rounded-full border border-[#0C6E5F] px-5 py-2 text-sm font-medium text-[#0C6E5F] shadow-md shadow-[#469F92]/20 transition-all duration-200 hover:bg-[#0C6E5F] hover:text-white hover:shadow-lg active:scale-95 dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
-							>
-								Read Article
-							</a>
-						</div>
+								</h3>
+								<p
+									className={cn(
+										"mb-3 text-sm text-[#525252] dark:text-[#BDBDBD]",
+										partial ? "line-clamp-2" : "line-clamp-3",
+									)}
+								>
+									{featuredArticle.content}
+								</p>
+								<span className="mb-4 block text-xs text-[#757575] dark:text-[#9E9E9E] sm:text-sm">
+									By {featuredArticle.author}
+								</span>
+								<span className="inline-flex w-fit items-center gap-1 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+									<span>Read article</span>
+									<span aria-hidden="true">&rarr;</span>
+								</span>
+							</div>
+						</a>
 					</FadeIn>
 				)}
 				{otherArticles.length > 0 && (
 					<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:col-span-3 md:gap-6">
 						{otherArticles.map(article => (
-							<FadeIn
-								key={article.id}
-								className="flex flex-col overflow-hidden rounded-lg bg-[#FAFAFA] p-6 dark:bg-[#121212] md:p-8"
-							>
-								<SkeletonImage
-									src={article.imageUrl || "/og-image-v4.jpg"}
-									fallbackSrc="/og-image-v4.jpg"
-									alt={article.title}
-									wrapperClassName={cn("mb-4 aspect-video w-full rounded-lg")}
-									className="h-full w-full object-cover"
-								/>
+							<FadeIn key={article.id}>
+								<a
+									target="_blank"
+									rel="noopener noreferrer"
+									href={article.link}
+									className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-5 transition-colors hover:border-[#0C6E5F] dark:border-[#222222] dark:bg-[#121212] dark:hover:border-[#4FD1B5] md:p-6"
+								>
+									<SkeletonImage
+										src={article.imageUrl || "/og-image-v4.jpg"}
+										fallbackSrc="/og-image-v4.jpg"
+										alt={article.title}
+										wrapperClassName={cn("mb-4 aspect-video w-full rounded-lg")}
+										className="h-full w-full object-cover"
+									/>
 
-								<span className="mb-2 text-sm text-[#9E9E9E]">
-									{formatDate(article.date)}
-								</span>
-
-								<div className="flex flex-grow flex-col">
-									<div className="flex-grow">
-										<h2 className="mb-2 text-lg font-semibold leading-tight text-[#5D5D5D] dark:text-white md:text-xl">
-											<a
-												href={article.link}
-												target="_blank"
-												rel="noopener noreferrer"
-												className="line-clamp-3 transition-colors hover:text-[#0C6E5F] dark:hover:text-[#469F92]"
-											>
-												{article.title}
-											</a>
-										</h2>
-										{!partial && (
-											<p className="mb-3 line-clamp-2 text-xs text-[#9E9E9E] md:text-sm">
-												{article.content}
-											</p>
-										)}
-									</div>
-
-									<span className="mb-4 mt-auto block text-xs text-[#5D5D5D] dark:text-gray-400 md:text-sm">
-										By {article.author}
+									<span className="mb-1.5 text-xs text-[#757575] dark:text-[#9E9E9E] sm:text-sm">
+										{formatDate(article.date)}
 									</span>
-									<a
-										target="_blank"
-										rel="noopener noreferrer"
-										href={article.link}
-										className="mt-auto inline-block w-fit rounded-full border border-[#0C6E5F] px-5 py-2 text-sm font-medium text-[#0C6E5F] shadow-md shadow-[#469F92]/20 transition-all duration-200 hover:bg-[#0C6E5F] hover:text-white hover:shadow-lg active:scale-95 dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black"
-									>
-										Read Article
-									</a>
-								</div>
+
+									<div className="flex flex-grow flex-col">
+										<div className="flex-grow">
+											<h3 className="mb-2 line-clamp-3 text-lg font-semibold leading-tight text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5] md:text-xl">
+												{article.title}
+											</h3>
+											{!partial && (
+												<p className="mb-3 line-clamp-2 text-xs text-[#525252] dark:text-[#BDBDBD] md:text-sm">
+													{article.content}
+												</p>
+											)}
+										</div>
+
+										<div className="mt-4 flex items-center justify-between border-t border-[#EAEAEA] pt-3 text-xs dark:border-[#1E1E1E]">
+											<span className="text-[#525252] dark:text-[#9E9E9E]">
+												By {article.author}
+											</span>
+											<span className="font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+												Read article &rarr;
+											</span>
+										</div>
+									</div>
+								</a>
 							</FadeIn>
 						))}
 					</div>
@@ -390,17 +382,14 @@ const BlogHighlights = ({
 			</FadeInStagger>
 
 			{!partial && articles.length > INITIAL_BLOG_COUNT && (
-				<div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
-					<p className="text-xs text-[#757575] dark:text-[#8E8E8E] sm:text-sm">
-						Showing {displayArticles.length} of {articles.length} articles
-					</p>
+				<div className="mt-8 flex justify-center">
 					{hasMoreBlog ? (
 						<button
 							type="button"
 							onClick={() => setVisibleCount(prev => prev + BLOG_LOAD_STEP)}
-							className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-7 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+							className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 						>
-							Load More Articles ({remainingBlog} more)
+							Show more articles ({remainingBlog} left)
 						</button>
 					) : (
 						<button
@@ -408,7 +397,7 @@ const BlogHighlights = ({
 							onClick={() => setVisibleCount(INITIAL_BLOG_COUNT)}
 							className="inline-flex items-center justify-center rounded-full border border-[#DCDCDC] px-5 py-2 text-xs font-medium text-[#525252] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
 						>
-							Show Less
+							Show fewer
 						</button>
 					)}
 				</div>

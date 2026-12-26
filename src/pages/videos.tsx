@@ -92,26 +92,17 @@ export default function Videos() {
 
 			<section className="container mx-auto mt-6 w-11/12 pb-8 md:mt-10 md:pb-12">
 				<div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
-					<div className="space-y-3">
-						<div className="inline-flex items-center gap-2 rounded-full border border-[#E4212A]/30 bg-[#E4212A]/10 px-3.5 py-1 text-xs font-medium text-[#C81B23] dark:border-[#FF5B62]/35 dark:bg-[#E4212A]/15 dark:text-[#FF7A80]">
-							<span
-								className="size-1.5 rounded-full bg-[#E4212A]"
-								aria-hidden="true"
-							/>
-							<span>Web3 Afrika YouTube Library</span>
-						</div>
-
+					<div className="space-y-2.5">
 						<AnimatedText
 							el="h1"
-							text={["Workshops, Developer Talks", "& Community Recaps"]}
+							text={["Workshops and talks"]}
 							once
 							className="text-2xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:max-w-3xl md:text-5xl"
 						/>
 
 						<p className="max-w-2xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base md:text-lg">
-							Watch hands-on technical workshops, smart contract sessions,
-							builder office hours, and event highlights straight from the Web3
-							Afrika YouTube channel.
+							Technical workshops, smart contract sessions, office hours, and
+							event recaps from the Web3 Afrika YouTube channel.
 						</p>
 					</div>
 
@@ -119,7 +110,7 @@ export default function Videos() {
 						href={YOUTUBE_CHANNEL_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E4212A] px-5 py-2.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#C61A22] sm:w-auto md:px-6 md:py-3"
+						className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#E4212A] hover:text-[#E4212A] dark:border-[#333333] dark:text-white dark:hover:border-[#FF7A80] dark:hover:text-[#FF7A80] sm:w-auto md:px-6 md:py-3"
 					>
 						Subscribe on YouTube &rarr;
 					</a>
@@ -170,9 +161,6 @@ export default function Videos() {
 
 							<div className="flex flex-col justify-between p-5 lg:col-span-4 lg:p-7">
 								<div className="space-y-3">
-									<span className="inline-block rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-2.5 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
-										Featured Session
-									</span>
 									<h2 className="text-xl font-semibold leading-snug text-[#1F1F1F] dark:text-white">
 										{activeVideo.title}
 									</h2>
@@ -189,7 +177,7 @@ export default function Videos() {
 											onClick={() => setIsPlaying(true)}
 											className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
 										>
-											Play Video
+											Play video
 										</button>
 									)}
 									<a
@@ -278,27 +266,23 @@ export default function Videos() {
 				</div>
 
 				{videos.length > INITIAL_VIDEOS && (
-					<div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
-						<p className="text-xs text-[#757575] dark:text-[#8E8E8E] sm:text-sm">
-							Showing {Math.min(visibleCount, videos.length)} of {videos.length}{" "}
-							videos
-						</p>
+					<div className="mt-8 flex justify-center">
 						{visibleCount < videos.length ? (
 							<button
 								type="button"
 								onClick={() => setVisibleCount(prev => prev + LOAD_MORE_VIDEOS)}
-								className="inline-flex w-full items-center justify-center rounded-full bg-[#0C6E5F] px-7 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 							>
-								Load More Videos ({videos.length - visibleCount} more)
+								Show more videos ({videos.length - visibleCount} more)
 							</button>
 						) : (
 							<a
 								href={YOUTUBE_CHANNEL_URL}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex w-full items-center justify-center rounded-full border border-[#E4212A] px-6 py-2.5 text-sm font-medium text-[#E4212A] transition-colors hover:bg-[#E4212A] hover:text-white dark:border-[#FF7A80] dark:text-[#FF7A80] dark:hover:bg-[#E4212A] dark:hover:text-white sm:w-auto"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#E4212A] hover:text-[#E4212A] dark:border-[#333333] dark:text-white dark:hover:border-[#FF7A80] dark:hover:text-[#FF7A80] sm:w-auto"
 							>
-								Watch All Videos on YouTube &rarr;
+								Watch all videos on YouTube &rarr;
 							</a>
 						)}
 					</div>

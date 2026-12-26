@@ -66,7 +66,7 @@ export function SkeletonImage({
 			{!loaded && (
 				<div
 					aria-hidden="true"
-					className="absolute inset-0 animate-pulse bg-gradient-to-r from-[#E8E8E8] via-[#F3F3F3] to-[#E8E8E8] dark:from-[#161616] dark:via-[#222222] dark:to-[#161616]"
+					className="absolute inset-0 bg-[#ECECEC] dark:bg-[#171717]"
 				/>
 			)}
 			<img

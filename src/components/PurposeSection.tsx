@@ -5,27 +5,23 @@ const PurposeSection = () => {
 	return (
 		<section className="container mx-auto w-11/12 py-8 md:py-12">
 			<div className="mb-6 text-start md:mb-8">
-				<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
-					Mission and Vision Statement
-				</p>
 				<AnimatedText
 					el="h2"
-					text={["Our Purpose and Vision"]}
+					text={["Mission and vision"]}
 					once
-					className="mb-4 text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
+					className="mb-3 text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
 				/>
-				<p className="max-w-4xl text-base leading-relaxed text-[#525252] dark:text-[#C4C4C4] md:text-xl">
-					Our mission at Web3 Afrika is to empower African innovators and
-					communities through education, opportunities, and inclusivity in the
-					Web3 space. Guided by our vision, we strive to position Africa and its
-					diaspora at the forefront of global Web3 innovation, shaping a
-					decentralized future that is diverse, equitable, and transformative.
+				<p className="max-w-4xl text-sm leading-relaxed text-[#525252] dark:text-[#C4C4C4] sm:text-base md:text-lg">
+					We empower African builders and communities through free education,
+					opportunities, and open participation in Web3.
 				</p>
 			</div>
 
 			<FadeInStagger className="grid gap-6 md:grid-cols-2 md:gap-8">
 				<FadeIn className="rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-8">
-					<DetailTitle title="Empowerment" supText="Mission" />
+					<h3 className="text-xl font-semibold text-[#1F1F1F] dark:text-white md:text-2xl">
+						Mission
+					</h3>
 					<div className="mt-6 divide-y divide-[#EAEAEA] dark:divide-[#1E1E1E]">
 						<Detail
 							title="Access to Education"
@@ -51,7 +47,9 @@ const PurposeSection = () => {
 				</FadeIn>
 
 				<FadeIn className="rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0B0B0B] md:p-8">
-					<DetailTitle title="Innovation" supText="Vision" />
+					<h3 className="text-xl font-semibold text-[#1F1F1F] dark:text-white md:text-2xl">
+						Vision
+					</h3>
 					<div className="mt-6 divide-y divide-[#EAEAEA] dark:divide-[#1E1E1E]">
 						<Detail
 							title="Global Leadership"
@@ -79,21 +77,6 @@ const PurposeSection = () => {
 		</section>
 	);
 };
-
-const DetailTitle = ({
-	title,
-	supText,
-}: {
-	title: string;
-	supText: string;
-}) => (
-	<h3 className="flex items-center gap-3 text-xl font-semibold text-[#1F1F1F] dark:text-white md:text-3xl">
-		<span>{title}</span>
-		<span className="rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
-			{supText}
-		</span>
-	</h3>
-);
 
 const Detail = ({
 	title,

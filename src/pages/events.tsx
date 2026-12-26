@@ -70,24 +70,18 @@ export default function Events() {
 				<div className="mb-6 space-y-5 text-start md:mb-8">
 					<AnimatedText
 						el="h1"
-						text={["Building a Decentralized", "Future Together"]}
+						text={["Events and workshops"]}
 						once
 						className="text-2xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:max-w-3xl md:text-5xl"
 					/>
 
 					<UpcomingEventBanner variant="card" />
 
-					<div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#ECECEC] bg-[#FAFAFA] p-6 dark:border-[#222222] dark:bg-[#0D0D0D] md:flex-row md:items-center">
-						<div className="space-y-1">
-							<p className="text-xs font-medium uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
-								Ongoing Programs &amp; Collaborations
-							</p>
-							<p className="max-w-2xl text-sm text-[#525252] dark:text-[#C4C4C4] md:text-base">
-								We run hackathons, technical workshops, X Spaces, and in-person
-								builder meetups across Africa. Join Discord for event
-								announcements or partner with us to host a workshop.
-							</p>
-						</div>
+					<div className="flex flex-col justify-between gap-4 border-y border-[#ECECEC] py-5 dark:border-[#1E1E1E] md:flex-row md:items-center">
+						<p className="max-w-2xl text-sm text-[#525252] dark:text-[#C4C4C4] md:text-base">
+							Hackathons, technical workshops, X Spaces, and in-person builder
+							meetups across Africa.
+						</p>
 						<div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
 							<a
 								href={DISCORD_URL}
@@ -95,15 +89,15 @@ export default function Events() {
 								rel="noopener noreferrer"
 								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto sm:px-5 sm:text-sm"
 							>
-								Get Event Alerts
+								Get event alerts
 							</a>
 							<a
 								href="/workshop-interest"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0C6E5F] px-4 py-2.5 text-xs font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto sm:px-5 sm:text-sm"
+								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-4 py-2.5 text-xs font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto sm:px-5 sm:text-sm"
 							>
-								Host a Workshop
+								Host a workshop
 							</a>
 							<a
 								href="https://luma.com/user/usr-mtDoctanOoTM8s7"
@@ -111,16 +105,16 @@ export default function Events() {
 								rel="noopener noreferrer"
 								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-4 py-2.5 text-xs font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-[#E5E4E4] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto sm:px-5 sm:text-sm"
 							>
-								View Event Archive on Luma
+								Luma archive
 							</a>
 						</div>
 					</div>
 
 					<AnimatedText
 						el="h2"
-						text={["Past Events"]}
+						text={["Past events"]}
 						once
-						className="mb-4 text-base font-medium text-[#292929] dark:text-[#E5E4E4] md:text-3xl"
+						className="mb-4 text-xl font-semibold text-[#1F1F1F] dark:text-white md:text-3xl"
 					/>
 				</div>
 
@@ -129,11 +123,11 @@ export default function Events() {
 						key={eventItem.id}
 						className="mb-8 rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-4 dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:mb-10 md:p-7"
 					>
-						<div className="mb-2 flex items-start justify-between gap-3">
+						<div className="mb-2 flex items-baseline justify-between gap-3">
 							<h3 className="text-lg font-semibold leading-snug text-[#1F1F1F] dark:text-white md:text-3xl">
 								{eventItem.title}
 							</h3>
-							<span className="shrink-0 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3 py-0.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
+							<span className="shrink-0 text-sm font-medium text-[#757575] dark:text-[#9E9E9E]">
 								{eventItem.date}
 							</span>
 						</div>
@@ -170,18 +164,13 @@ export default function Events() {
 				))}
 				{/* Co-Organized, Satellite & Ecosystem Partner Events */}
 				<div className="mb-10 md:mb-12">
-					<div className="mb-5 flex flex-col justify-between gap-2 md:mb-6 md:flex-row md:items-end">
-						<div>
-							<p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#0C6E5F] dark:text-[#4FD1B5]">
-								Co-Hosted &amp; Partner Programs
-							</p>
-							<AnimatedText
-								el="h2"
-								text={["Co-Organized & Ecosystem Events"]}
-								once
-								className="text-base font-medium text-[#292929] dark:text-[#E5E4E4] md:text-3xl"
-							/>
-						</div>
+					<div className="mb-5 md:mb-6">
+						<AnimatedText
+							el="h2"
+							text={["Co-organized and partner events"]}
+							once
+							className="text-xl font-semibold text-[#1F1F1F] dark:text-white md:text-3xl"
+						/>
 					</div>
 					<FadeIn className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 						{visibleCoOrganized.map(event => (
@@ -190,14 +179,14 @@ export default function Events() {
 								href={event.link}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="group flex flex-col justify-between rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-5 transition-all duration-200 hover:border-[#0C6E5F] dark:border-[#222222] dark:bg-[#0E0E0E] dark:hover:border-[#4FD1B5]"
+								className="group flex flex-col justify-between rounded-xl border border-[#ECECEC] bg-[#FAFAFA] p-5 transition-colors hover:border-[#0C6E5F] dark:border-[#222222] dark:bg-[#0E0E0E] dark:hover:border-[#4FD1B5]"
 							>
-								<div className="space-y-2.5">
-									<div className="flex flex-wrap items-center justify-between gap-2">
-										<span className="text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
-											{event.role}
+								<div className="space-y-2">
+									<div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+										<span className="font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
+											{event.role.replace(" · ", ", ")}
 										</span>
-										<span className="rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]">
+										<span className="text-[#757575] dark:text-[#9E9E9E]">
 											{event.year}
 										</span>
 									</div>
@@ -209,7 +198,7 @@ export default function Events() {
 									</p>
 								</div>
 								<span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
-									<span>View Event</span>
+									<span>View event</span>
 									<span aria-hidden="true">&rarr;</span>
 								</span>
 							</a>
@@ -220,11 +209,11 @@ export default function Events() {
 							<button
 								type="button"
 								onClick={() => setShowAllCoOrganized(prev => !prev)}
-								className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 							>
 								{showAllCoOrganized
-									? "Show Less"
-									: `Load More Events (${coOrganizedEvents.length - INITIAL_CO_ORGANIZED} more)`}
+									? "Show fewer"
+									: `Show more events (${coOrganizedEvents.length - INITIAL_CO_ORGANIZED} more)`}
 							</button>
 						</div>
 					)}
@@ -233,52 +222,49 @@ export default function Events() {
 				<div>
 					<AnimatedText
 						el="h2"
-						text={["Workshops, X Spaces & Community Sessions"]}
+						text={["Workshops, X Spaces, and sessions"]}
 						once
-						className="mb-5 text-base text-[#292929] dark:text-white md:mb-6 md:text-3xl"
+						className="mb-5 text-xl font-semibold text-[#1F1F1F] dark:text-white md:mb-6 md:text-3xl"
 					/>
 					<FadeIn className="mb-6 divide-y divide-[#F2F2F2] border-b border-t border-[#F2F2F2] dark:divide-[#272727] dark:border-[#272727] md:divide-[#E5E5E5] md:border-[#E5E5E5]">
-						{visibleSessions.map(item => (
-							<div
-								key={item.id}
-								className="flex items-center gap-3 px-2 py-4 transition-colors hover:bg-gray-50 dark:hover:bg-[#111111] md:grid md:grid-cols-4"
-							>
-								<div className="col-span-2 flex-1 text-sm text-[#292929] dark:text-[#E5E5E5] sm:text-base">
-									<span>{item.name}</span>
-									<span className="mt-0.5 block text-xs text-[#525252] dark:text-[#9E9E9E] md:hidden">
-										{item.platform}
-									</span>
-								</div>
-								<div className="hidden text-sm text-[#525252] dark:text-[#BDBDBD] md:block">
-									{item.platform}
-								</div>
-								<div className="flex shrink-0 justify-end">
-									<a
-										href={item.link}
-										target="_blank"
-										rel="noopener noreferrer"
-										aria-label={`View ${item.name} on ${item.platform}`}
-										className="inline-flex items-center text-black dark:text-[#C1C1C1]"
-									>
-										<ArrowRight className="dark:text-[#C1C1C1]" />
-									</a>
-								</div>
-							</div>
-						))}
+						{visibleSessions.map(item => {
+							const [kind, year] = item.platform.split(" · ");
+							return (
+								<a
+									key={item.id}
+									href={item.link}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="group flex items-center gap-3 rounded-lg px-2 py-4 transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#141414] md:grid md:grid-cols-12"
+								>
+									<div className="flex-1 text-sm font-medium text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-[#E5E5E5] dark:group-hover:text-[#4FD1B5] sm:text-base md:col-span-6">
+										<span>{item.name}</span>
+										<span className="mt-0.5 block text-xs font-normal text-[#666666] dark:text-[#9E9E9E] md:hidden">
+											{year ? `${kind}, ${year}` : kind}
+										</span>
+									</div>
+									<div className="hidden text-sm text-[#525252] dark:text-[#BDBDBD] md:col-span-3 md:block">
+										{kind}
+									</div>
+									<div className="hidden text-sm text-[#757575] dark:text-[#8E8E8E] md:col-span-2 md:block">
+										{year || ""}
+									</div>
+									<div className="flex shrink-0 justify-end text-[#525252] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#0C6E5F] dark:text-[#A8A8A8] dark:group-hover:text-[#4FD1B5] md:col-span-1">
+										<ArrowRight />
+									</div>
+								</a>
+							);
+						})}
 					</FadeIn>
 					{upcomingEvents.length > INITIAL_SESSIONS && (
-						<div className="mb-4 flex flex-col items-center justify-center gap-2 text-center">
-							<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
-								Showing {visibleSessions.length} of {upcomingEvents.length}{" "}
-								sessions
-							</p>
+						<div className="mb-4 flex justify-center">
 							{remainingSessions > 0 ? (
 								<button
 									type="button"
 									onClick={() => setVisibleSessionsCount(prev => prev + 10)}
-									className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+									className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 								>
-									Load More Sessions ({remainingSessions} more)
+									Show more sessions ({remainingSessions} more)
 								</button>
 							) : (
 								<button
@@ -286,7 +272,7 @@ export default function Events() {
 									onClick={() => setVisibleSessionsCount(INITIAL_SESSIONS)}
 									className="inline-flex items-center justify-center rounded-full border border-[#DCDCDC] px-5 py-2 text-xs font-medium text-[#525252] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
 								>
-									Show Less
+									Show fewer
 								</button>
 							)}
 						</div>

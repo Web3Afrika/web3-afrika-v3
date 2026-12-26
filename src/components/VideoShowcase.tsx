@@ -25,23 +25,20 @@ const VideoShowcase = () => {
 			<FadeIn>
 				<div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
 					<div>
-						<p className="mb-2 text-sm font-medium text-[#C81B23] dark:text-[#FF7A80]">
-							YouTube Workshops &amp; Recaps
-						</p>
 						<h2 className="text-2xl font-semibold text-[#1F1F1F] dark:text-white sm:text-3xl md:text-4xl">
-							Watch Builders Learn &amp; Ship
+							Workshops and talks
 						</h2>
-						<p className="mt-2 max-w-2xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
-							Explore recorded developer workshops, smart contract deep dives,
-							and community highlights from our YouTube channel.
+						<p className="mt-1.5 text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
+							Recorded developer workshops, smart contract sessions, and event
+							recaps.
 						</p>
 					</div>
 					<div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
 						<Link
 							to="/videos"
-							className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+							className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 						>
-							<span>Explore All Videos</span>
+							<span>View all videos</span>
 							<ChevronRight className="size-4" />
 						</Link>
 						<a
@@ -50,7 +47,7 @@ const VideoShowcase = () => {
 							rel="noopener noreferrer"
 							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#E4212A] hover:text-[#E4212A] dark:border-[#333333] dark:text-white dark:hover:border-[#FF7A80] dark:hover:text-[#FF7A80] sm:w-auto"
 						>
-							YouTube Channel &rarr;
+							YouTube channel &rarr;
 						</a>
 					</div>
 				</div>

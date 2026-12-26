@@ -8,20 +8,17 @@ const DonateSection = () => {
 		<FadeIn className="partner container relative z-10 mx-auto mb-8 mt-4 w-11/12 rounded-2xl bg-black bg-contain bg-right bg-no-repeat dark:border dark:border-[#1E1E1E] dark:bg-[#0A0A0A] md:-mb-24 md:mt-6 md:py-8">
 			<div className="p-6 md:px-10 md:py-6">
 				<div className="col-span-full flex max-w-2xl flex-col justify-center space-y-5 md:col-span-1">
-					<p className="text-xs font-semibold uppercase tracking-wider text-[#4FD1B5]">
-						Partner, Sponsor, Donate, or Build With Us
-					</p>
 					<h2 className="max-w-lg text-2xl font-semibold leading-snug text-white md:text-4xl">
-						Ready to Shape Africa&apos;s Web3 Future Together?
+						Support African Web3 builders
 					</h2>
 					<p className="max-w-md text-sm leading-relaxed text-[#E6E6E6] sm:text-base">
 						Co-host events, sponsor builder programs, donate to free Web3
-						education, or join 12,500+ African builders.
+						education, or join the community.
 					</p>
 					<div className="grid grid-cols-1 gap-3 pt-1 sm:flex sm:flex-wrap sm:items-center">
-						<DonateButton label="Donate Now" />
+						<DonateButton label="Donate" />
 						<CollabButton
-							label="Partner or Sponsor"
+							label="Partner or sponsor"
 							fullWidthMobile
 							className="border-white/35 bg-white/10 px-6 py-2.5 text-white shadow-none hover:border-white hover:bg-white hover:text-black dark:border-white/35 dark:bg-white/10 dark:text-white dark:hover:bg-white dark:hover:text-black sm:py-3 sm:text-base md:py-3"
 						/>
@@ -29,7 +26,7 @@ const DonateSection = () => {
 							href={DISCORD_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#4FD1B5]/40 px-6 py-2.5 text-sm font-medium text-[#4FD1B5] transition-colors hover:bg-[#4FD1B5]/15 sm:w-auto sm:py-3 sm:text-base"
+							className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-white/25 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10 sm:w-auto sm:py-3 sm:text-base"
 						>
 							Join Discord
 						</a>

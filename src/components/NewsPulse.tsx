@@ -18,29 +18,9 @@ interface NewsItem {
 	image: string;
 }
 
-const BADGE_STYLES: Record<NewsTopic, string> = {
-	Blockchain:
-		"border-[#0C6E5F]/30 bg-[#0C6E5F]/10 text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]",
-	Stablecoins:
-		"border-[#0E7490]/30 bg-[#0E7490]/10 text-[#0E7490] dark:border-[#38BDF8]/35 dark:bg-[#0E7490]/20 dark:text-[#38BDF8]",
-	AI: "border-[#EB9122]/35 bg-[#EB9122]/10 text-[#B86A08] dark:border-[#EB9122]/35 dark:bg-[#EB9122]/15 dark:text-[#F6B254]",
-	Tech: "border-[#E4212A]/30 bg-[#E4212A]/10 text-[#C81B23] dark:border-[#FF5B62]/35 dark:bg-[#E4212A]/15 dark:text-[#FF7A80]",
-	Finance:
-		"border-[#6D28D9]/30 bg-[#6D28D9]/10 text-[#6D28D9] dark:border-[#A78BFA]/35 dark:bg-[#6D28D9]/20 dark:text-[#C4B5FD]",
-};
-
-const FALLBACK_GRADIENTS: Record<NewsTopic, string> = {
-	Blockchain: "from-[#0C6E5F]/30 via-[#0B1F1C] to-[#080808]",
-	Stablecoins: "from-[#0E7490]/30 via-[#0B1B24] to-[#080808]",
-	AI: "from-[#EB9122]/30 via-[#22180A] to-[#080808]",
-	Tech: "from-[#E4212A]/30 via-[#220B0D] to-[#080808]",
-	Finance: "from-[#6D28D9]/30 via-[#181028] to-[#080808]",
-};
-
 function pickBalancedStories(all: NewsItem[]): NewsItem[] {
 	const picks: NewsItem[] = [];
 	const used = new Set<string>();
-	// Prefer stories with real cover photos across diverse categories
 	const withImages = all.filter(item => Boolean(item.image));
 	const pool = withImages.length >= 3 ? withImages : all;
 
@@ -89,16 +69,11 @@ function TeaserCover({ story }: { story: NewsItem }) {
 
 	if (failed || !validImage) {
 		return (
-			<div
-				className={cn(
-					"flex aspect-[16/9] w-full flex-col justify-between bg-gradient-to-br p-4 text-white",
-					FALLBACK_GRADIENTS[story.category],
-				)}
-			>
-				<span className="w-fit rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider">
+			<div className="flex aspect-[16/9] w-full flex-col justify-between bg-[#141414] p-4 text-white">
+				<span className="text-xs font-medium text-[#A8A8A8]">
 					{story.source}
 				</span>
-				<p className="line-clamp-2 text-sm font-semibold text-white/90">
+				<p className="line-clamp-2 text-sm font-semibold text-white">
 					{story.title}
 				</p>
 			</div>
@@ -110,7 +85,7 @@ function TeaserCover({ story }: { story: NewsItem }) {
 			{!loaded && (
 				<div
 					aria-hidden="true"
-					className="absolute inset-0 animate-pulse bg-gradient-to-r from-[#E8E8E8] via-[#F3F3F3] to-[#E8E8E8] dark:from-[#161616] dark:via-[#222222] dark:to-[#161616]"
+					className="absolute inset-0 bg-[#ECECEC] dark:bg-[#171717]"
 				/>
 			)}
 			<img
@@ -132,7 +107,7 @@ function TeaserCover({ story }: { story: NewsItem }) {
 
 /**
  * Compact homepage teaser surfacing the latest Blockchain, Stablecoins, AI,
- * Tech, and Finance headlines with a direct path to the dedicated /news hub.
+ * Tech, and Finance headlines with a direct path to /news.
  */
 const NewsPulse = () => {
 	if (topStories.length === 0) return null;
@@ -142,22 +117,19 @@ const NewsPulse = () => {
 			<FadeIn>
 				<div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
 					<div>
-						<p className="mb-2 text-sm font-medium text-[#B86A08] dark:text-[#F6B254]">
-							Live News Desk
-						</p>
 						<h2 className="text-2xl font-semibold text-[#1F1F1F] dark:text-white sm:text-3xl md:text-4xl">
-							Latest in Blockchain, Stablecoins, AI &amp; Finance
+							Latest news
 						</h2>
-						<p className="mt-2 max-w-2xl text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
-							Curated real-time updates across Web3, stablecoins, AI, tech, and
-							global finance so African builders stay ahead.
+						<p className="mt-1.5 text-sm text-[#525252] dark:text-[#BDBDBD] md:text-base">
+							Curated stories across blockchain, stablecoins, AI, tech, and
+							finance.
 						</p>
 					</div>
 					<Link
 						to="/news"
-						className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0C6E5F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+						className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4D4D4] px-5 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 					>
-						<span>Explore All News</span>
+						<span>View all news</span>
 						<ChevronRight className="size-4" />
 					</Link>
 				</div>
@@ -174,16 +146,11 @@ const NewsPulse = () => {
 							<TeaserCover story={story} />
 							<div className="flex flex-1 flex-col justify-between p-5">
 								<div className="space-y-2">
-									<div className="flex items-center justify-between gap-2">
-										<span
-											className={cn(
-												"shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
-												BADGE_STYLES[story.category],
-											)}
-										>
+									<div className="flex items-center justify-between gap-2 text-xs">
+										<span className="font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 											{story.category}
 										</span>
-										<span className="text-xs text-[#757575] dark:text-[#8E8E8E]">
+										<span className="text-[#757575] dark:text-[#8E8E8E]">
 											{formatDate(story.pubDate)}
 										</span>
 									</div>

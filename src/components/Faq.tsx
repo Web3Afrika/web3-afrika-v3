@@ -16,13 +16,10 @@ const Faq = () => {
 
 	return (
 		<section className="container mx-auto w-11/12 py-8 md:py-12">
-			<div className="mb-8 text-start md:mb-10">
-				<p className="mb-2 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
-					Frequently Asked Questions
-				</p>
+			<div className="mb-6 text-start md:mb-8">
 				<AnimatedText
 					el="h2"
-					text={["What People Ask About", "Web3 Afrika"]}
+					text={["Frequently asked questions"]}
 					once
 					className="text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
 				/>
@@ -56,9 +53,9 @@ const Faq = () => {
 					<button
 						type="button"
 						onClick={() => setShowAll(prev => !prev)}
-						className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+						className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 					>
-						{showAll ? "Show Fewer FAQs" : `Load More FAQs (${remaining} more)`}
+						{showAll ? "Show fewer" : `Show more questions (${remaining} more)`}
 					</button>
 				</div>
 			)}
