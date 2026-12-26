@@ -40,14 +40,6 @@ const HeroDetails = () => {
 				{/* Dedicated hero frame so the 3D Web3 Afrika logo background renders completely unobstructed */}
 				<div className="relative flex min-h-[260px] items-center py-4 md:min-h-[460px] md:py-12 lg:min-h-[520px]">
 					<FadeIn className="relative z-20 max-w-2xl space-y-4 md:space-y-5">
-						<div className="inline-flex items-center gap-2 rounded-full border border-[#0C6E5F]/30 bg-[#0C6E5F]/10 px-3.5 py-1.5 text-xs font-medium text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5] md:text-sm">
-							<span
-								className="size-2 animate-pulse rounded-full bg-[#0C6E5F] dark:bg-[#4FD1B5]"
-								aria-hidden="true"
-							/>
-							<span>Active Pan-African Community</span>
-						</div>
-
 						<AnimatedText
 							el="h1"
 							text={[
@@ -60,9 +52,9 @@ const HeroDetails = () => {
 						/>
 
 						<p className="max-w-xl text-[15px] leading-relaxed text-[#525252] dark:text-[#C4C4C4] sm:text-base md:text-lg">
-							Equipping African developers, creators, and founders with open
-							Web3 education, hands-on hackathons, mentorship, and global
-							ecosystem opportunities.
+							Open Web3 education, hands-on hackathons, mentorship, and
+							ecosystem opportunities for African developers, creators, and
+							founders.
 						</p>
 
 						<div className="grid grid-cols-1 gap-3 pt-2 sm:flex sm:flex-wrap sm:items-center">
@@ -70,15 +62,15 @@ const HeroDetails = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 								href={DISCORD_URL}
-								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto md:px-7 md:py-3 md:text-base"
+								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0A5A4E] sm:w-auto md:px-7 md:py-3 md:text-base"
 							>
-								Join 12,500+ Builders
+								Join Discord
 							</a>
 							<Link
 								to="/events"
 								className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D4D4D4] bg-white/80 px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:bg-[#111111]/80 dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto md:px-7 md:py-3 md:text-base"
 							>
-								Explore Events
+								Explore events
 							</Link>
 						</div>
 					</FadeIn>

@@ -30,9 +30,7 @@ const CollabButton = ({
 				onClick={handleOpen}
 				className={cn(
 					"inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#EE3C22] bg-transparent font-medium text-[#EE3C22] transition duration-200 hover:bg-[#EE3C22] hover:text-white dark:border-[#FF4D33] dark:bg-black dark:text-[#FF4D33] dark:hover:bg-[#FF4D33] dark:hover:text-white",
-					compact
-						? "px-4 py-2 text-sm"
-						: "px-5 py-2 text-sm shadow-primary md:px-6 md:py-2.5",
+					compact ? "px-4 py-2 text-sm" : "px-5 py-2 text-sm md:px-6 md:py-2.5",
 					fullWidthMobile && "w-full sm:w-auto",
 					className,
 				)}

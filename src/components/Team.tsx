@@ -71,13 +71,10 @@ const TeamSection = () => {
 
 	return (
 		<section className="container mx-auto w-11/12 space-y-6 py-8 md:space-y-8 md:py-12">
-			<div className="space-y-2 text-start">
-				<p className="text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
-					Our Team
-				</p>
+			<div className="text-start">
 				<AnimatedText
 					el="h2"
-					text={["Meet the Visionaries Driving", "Web3 Afrika Forward"]}
+					text={["Team"]}
 					once
 					className="max-w-3xl text-2xl font-semibold text-[#1F1F1F] dark:text-white md:text-4xl"
 				/>
@@ -95,16 +92,13 @@ const TeamSection = () => {
 				))}
 			</FadeInStagger>
 			{teamMembers.length > INITIAL_TEAM && (
-				<div className="flex flex-col items-center justify-center gap-2 pt-2 text-center">
-					<p className="text-xs text-[#757575] dark:text-[#8E8E8E]">
-						Showing {visibleTeam.length} of {teamMembers.length} team members
-					</p>
+				<div className="flex justify-center pt-2">
 					<button
 						type="button"
 						onClick={() => setShowAll(prev => !prev)}
-						className="inline-flex w-full items-center justify-center rounded-full border border-[#0C6E5F] px-6 py-2.5 text-sm font-medium text-[#0C6E5F] transition-colors hover:bg-[#0C6E5F] hover:text-white dark:border-[#4FD1B5] dark:text-[#4FD1B5] dark:hover:bg-[#4FD1B5] dark:hover:text-black sm:w-auto"
+						className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 					>
-						{showAll ? "Show Less" : `Load More Team (${remaining} more)`}
+						{showAll ? "Show fewer" : `Show more team (${remaining} more)`}
 					</button>
 				</div>
 			)}

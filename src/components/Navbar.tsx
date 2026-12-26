@@ -156,8 +156,9 @@ const Modal = ({
 							>
 								<span
 									className={cn(
+										"font-medium",
 										isActive
-											? "font-semibold text-[#0C6E5F] dark:text-[#4FD1B5]"
+											? "text-[#0C6E5F] dark:text-[#4FD1B5]"
 											: "text-[#525252] dark:text-[#BDBDBD]",
 									)}
 								>

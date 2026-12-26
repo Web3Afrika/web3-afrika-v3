@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AnimatedText } from "../components/animated-text";
 import { FadeIn } from "../components/FadeIn";
 import JsonLd from "../components/JsonLd";
@@ -36,7 +37,7 @@ const CATEGORIES: NewsFilter[] = [
 	"Finance",
 ];
 
-// 1 featured + 18 grid cards = 19 initially (fills exact 2-col and 3-col rows).
+const VALID_CATEGORIES = new Set<string>(CATEGORIES);
 const INITIAL_VISIBLE = 19;
 const LOAD_MORE_STEP = 18;
 
@@ -44,30 +45,6 @@ const NEWS_TITLE = "Web3 Afrika News | Blockchain, Stablecoins, AI & Finance";
 const NEWS_DESCRIPTION =
 	"Read live blockchain, stablecoin, AI, tech, and finance headlines curated for African Web3 builders from open news feeds.";
 
-const CATEGORY_BADGE_STYLES: Record<NewsTopic, string> = {
-	Blockchain:
-		"border-[#0C6E5F]/30 bg-[#0C6E5F]/10 text-[#0C6E5F] dark:border-[#4FD1B5]/30 dark:bg-[#4FD1B5]/10 dark:text-[#4FD1B5]",
-	Stablecoins:
-		"border-[#0E7490]/30 bg-[#0E7490]/10 text-[#0E7490] dark:border-[#38BDF8]/35 dark:bg-[#0E7490]/20 dark:text-[#38BDF8]",
-	AI: "border-[#EB9122]/35 bg-[#EB9122]/10 text-[#B86A08] dark:border-[#EB9122]/35 dark:bg-[#EB9122]/15 dark:text-[#F6B254]",
-	Tech: "border-[#E4212A]/30 bg-[#E4212A]/10 text-[#C81B23] dark:border-[#FF5B62]/35 dark:bg-[#E4212A]/15 dark:text-[#FF7A80]",
-	Finance:
-		"border-[#6D28D9]/30 bg-[#6D28D9]/10 text-[#6D28D9] dark:border-[#A78BFA]/35 dark:bg-[#6D28D9]/20 dark:text-[#C4B5FD]",
-};
-
-const FALLBACK_GRADIENTS: Record<NewsTopic, string> = {
-	Blockchain: "from-[#0C6E5F]/30 via-[#0B1F1C] to-[#080808]",
-	Stablecoins: "from-[#0E7490]/30 via-[#0B1B24] to-[#080808]",
-	AI: "from-[#EB9122]/30 via-[#22180A] to-[#080808]",
-	Tech: "from-[#E4212A]/30 via-[#220B0D] to-[#080808]",
-	Finance: "from-[#6D28D9]/30 via-[#181028] to-[#080808]",
-};
-
-/**
- * Renders the article's real editorial photo with a shimmer skeleton while
- * loading. If a remote image is missing or fails to load, falls back to a
- * unique typographic source/category cover instead of repeating a generic image.
- */
 function NewsCover({
 	image,
 	title,
@@ -111,20 +88,15 @@ function NewsCover({
 		return (
 			<div
 				className={cn(
-					"relative flex flex-col justify-between overflow-hidden bg-gradient-to-br p-5 text-white",
-					FALLBACK_GRADIENTS[category],
+					"relative flex flex-col justify-between overflow-hidden bg-[#141414] p-5 text-white",
 					wrapperClassName,
 				)}
 			>
-				<div className="flex items-center justify-between gap-2">
-					<span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/90">
-						{category}
-					</span>
-					<span className="text-[11px] font-semibold uppercase tracking-widest text-white/60">
-						{source}
-					</span>
+				<div className="flex items-center justify-between gap-2 text-xs text-[#A8A8A8]">
+					<span>{category}</span>
+					<span>{source}</span>
 				</div>
-				<p className="line-clamp-3 text-sm font-semibold leading-snug text-white/90 sm:text-base">
+				<p className="line-clamp-3 text-sm font-semibold leading-snug text-white sm:text-base">
 					{title}
 				</p>
 			</div>
@@ -141,7 +113,7 @@ function NewsCover({
 			{!loaded && (
 				<div
 					aria-hidden="true"
-					className="absolute inset-0 animate-pulse bg-gradient-to-r from-[#E8E8E8] via-[#F3F3F3] to-[#E8E8E8] dark:from-[#161616] dark:via-[#222222] dark:to-[#161616]"
+					className="absolute inset-0 bg-[#ECECEC] dark:bg-[#171717]"
 				/>
 			)}
 			<img
@@ -164,8 +136,18 @@ function NewsCover({
 const snapshotNews = newsFeed.items as NewsItem[];
 
 export default function News() {
-	const [items, setItems] = useState<NewsItem[]>(snapshotNews);
+	const [searchParams, setSearchParams] = useSearchParams();
 	const [activeCategory, setActiveCategory] = useState<NewsFilter>("All");
+
+	// Sync from URL search params after hydration so SSR HTML always matches cleanly.
+	useEffect(() => {
+		const urlTopic = searchParams.get("topic") || "All";
+		if (VALID_CATEGORIES.has(urlTopic)) {
+			setActiveCategory(urlTopic as NewsFilter);
+		}
+	}, [searchParams]);
+
+	const [items, setItems] = useState<NewsItem[]>(snapshotNews);
 	const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 	const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -202,6 +184,15 @@ export default function News() {
 
 	const handleCategoryChange = (category: NewsFilter) => {
 		setActiveCategory(category);
+		setSearchParams(
+			prev => {
+				const next = new URLSearchParams(prev);
+				if (category === "All") next.delete("topic");
+				else next.set("topic", category);
+				return next;
+			},
+			{ replace: true, preventScrollReset: true },
+		);
 		setVisibleCount(INITIAL_VISIBLE);
 	};
 
@@ -235,33 +226,20 @@ export default function News() {
 			/>
 
 			<section className="container mx-auto mt-6 w-11/12 pb-8 md:mt-10 md:pb-12">
-				<div className="mb-8 space-y-4 md:mb-10">
-					<div className="inline-flex items-center gap-2 rounded-full border border-[#EB9122]/35 bg-[#EB9122]/10 px-3.5 py-1 text-xs font-medium text-[#B86A08] dark:border-[#EB9122]/35 dark:bg-[#EB9122]/15 dark:text-[#F6B254]">
-						<span
-							className="size-1.5 animate-pulse rounded-full bg-[#EB9122]"
-							aria-hidden="true"
-						/>
-						<span>Live Ecosystem News Desk</span>
-					</div>
-
+				<div className="mb-8 space-y-4">
 					<AnimatedText
 						el="h1"
-						text={[
-							"Latest Blockchain, Stablecoins,",
-							"AI, Tech & Finance News",
-						]}
+						text={["Ecosystem news"]}
 						once
-						className="text-2xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:max-w-4xl md:text-5xl"
+						className="text-2xl font-semibold leading-tight text-[#1F1F1F] dark:text-white sm:text-4xl md:text-5xl"
 					/>
 
 					<p className="max-w-3xl text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-base md:text-lg">
-						Curated real-time headlines across blockchain, stablecoins,
-						artificial intelligence, technology, and global finance from
-						CoinDesk, Decrypt, Cointelegraph, The Defiant, DL News, TechCrunch,
-						The Verge, CNBC, MIT Tech Review, and Nairametrics.
+						Curated headlines across blockchain, stablecoins, AI, technology,
+						and finance from open feeds.
 					</p>
 
-					<div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+					<div className="flex flex-wrap items-center justify-between gap-3 pt-1">
 						<div
 							role="tablist"
 							aria-label="Filter news by topic"
@@ -269,10 +247,6 @@ export default function News() {
 						>
 							{CATEGORIES.map(category => {
 								const isActive = activeCategory === category;
-								const count =
-									category === "All"
-										? items.length
-										: items.filter(i => i.category === category).length;
 								return (
 									<button
 										key={category}
@@ -281,30 +255,20 @@ export default function News() {
 										aria-selected={isActive}
 										onClick={() => handleCategoryChange(category)}
 										className={cn(
-											"inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm",
+											"inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm",
 											isActive
 												? "border-[#0C6E5F] bg-[#0C6E5F] text-white dark:border-[#4FD1B5] dark:bg-[#0C6E5F]"
 												: "border-[#E5E5E5] bg-white text-[#525252] hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#262626] dark:bg-[#111111] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]",
 										)}
 									>
-										<span>{category}</span>
-										<span
-											className={cn(
-												"text-[11px]",
-												isActive
-													? "text-white/80"
-													: "text-[#8A8A8A] dark:text-[#757575]",
-											)}
-										>
-											{count}
-										</span>
+										{category}
 									</button>
 								);
 							})}
 						</div>
 						{isRefreshing && (
 							<span className="text-xs text-[#757575] dark:text-[#8E8E8E]">
-								Updating live feeds...
+								Updating feeds...
 							</span>
 						)}
 					</div>
@@ -327,20 +291,15 @@ export default function News() {
 								wrapperClassName="aspect-video w-full rounded-xl md:col-span-6 md:h-full md:aspect-auto"
 							/>
 							<div className="flex flex-col justify-center space-y-3 md:col-span-6">
-								<div className="flex flex-wrap items-center gap-2">
-									<span
-										className={cn(
-											"rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
-											CATEGORY_BADGE_STYLES[featured.category],
-										)}
-									>
+								<div className="flex flex-wrap items-center gap-3 text-xs">
+									<span className="font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 										{featured.category}
 									</span>
-									<span className="text-xs font-medium text-[#525252] dark:text-[#BDBDBD]">
+									<span className="text-[#525252] dark:text-[#BDBDBD]">
 										{featured.source}
 									</span>
-									<span className="text-xs text-[#757575] dark:text-[#8E8E8E]">
-										&middot; {formatDate(featured.pubDate)}
+									<span className="text-[#757575] dark:text-[#8E8E8E]">
+										{formatDate(featured.pubDate)}
 									</span>
 								</div>
 								<h2 className="text-xl font-semibold leading-snug text-[#1F1F1F] transition-colors group-hover:text-[#0C6E5F] dark:text-white dark:group-hover:text-[#4FD1B5] md:text-2xl">
@@ -352,7 +311,7 @@ export default function News() {
 									</p>
 								)}
 								<span className="inline-flex w-fit items-center gap-1 pt-1 text-sm font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
-									Read Full Story &rarr;
+									Read full story &rarr;
 								</span>
 							</div>
 						</a>
@@ -376,17 +335,12 @@ export default function News() {
 								wrapperClassName="aspect-[16/9] w-full"
 							/>
 							<div className="flex flex-1 flex-col justify-between p-5">
-								<div className="space-y-2.5">
-									<div className="flex flex-wrap items-center justify-between gap-2">
-										<span
-											className={cn(
-												"shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
-												CATEGORY_BADGE_STYLES[article.category],
-											)}
-										>
+								<div className="space-y-2">
+									<div className="flex items-center justify-between gap-2 text-xs">
+										<span className="font-medium text-[#0C6E5F] dark:text-[#4FD1B5]">
 											{article.category}
 										</span>
-										<span className="text-xs text-[#757575] dark:text-[#8E8E8E]">
+										<span className="text-[#757575] dark:text-[#8E8E8E]">
 											{formatDate(article.pubDate)}
 										</span>
 									</div>
@@ -394,7 +348,7 @@ export default function News() {
 										{article.title}
 									</h3>
 									{article.summary && (
-										<p className="line-clamp-3 text-xs leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-sm">
+										<p className="line-clamp-2 text-xs leading-relaxed text-[#525252] dark:text-[#BDBDBD] sm:text-sm">
 											{article.summary}
 										</p>
 									)}
@@ -412,20 +366,23 @@ export default function News() {
 					))}
 				</div>
 
-				{/* Pagination: Show ~19 initially, let readers click See More */}
-				{filtered.length > 0 && (
-					<div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
-						<p className="text-xs text-[#757575] dark:text-[#8E8E8E] sm:text-sm">
-							Showing {visibleItems.length} of {filtered.length} stories
-						</p>
-						{hasMore && (
+				{filtered.length > INITIAL_VISIBLE && (
+					<div className="mt-8 flex justify-center">
+						{hasMore ? (
 							<button
 								type="button"
 								onClick={() => setVisibleCount(prev => prev + LOAD_MORE_STEP)}
-								className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0C6E5F] px-7 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#0A5A4E] sm:w-auto"
+								className="inline-flex w-full items-center justify-center rounded-full border border-[#D4D4D4] px-6 py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#333333] dark:text-white dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5] sm:w-auto"
 							>
-								<span>See More News ({remaining} more)</span>
-								<span aria-hidden="true">&darr;</span>
+								Show more news ({remaining} more)
+							</button>
+						) : (
+							<button
+								type="button"
+								onClick={() => setVisibleCount(INITIAL_VISIBLE)}
+								className="inline-flex items-center justify-center rounded-full border border-[#DCDCDC] px-5 py-2 text-xs font-medium text-[#525252] transition-colors hover:border-[#0C6E5F] hover:text-[#0C6E5F] dark:border-[#2E2E2E] dark:text-[#BDBDBD] dark:hover:border-[#4FD1B5] dark:hover:text-[#4FD1B5]"
+							>
+								Show fewer
 							</button>
 						)}
 					</div>
