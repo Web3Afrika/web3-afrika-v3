@@ -1,11 +1,19 @@
+import impactByTheNumbersCover from "../assets/videos/impact-by-the-numbers.jpg";
+
 export interface EvergreenVideoLike {
 	id: string;
 	title: string;
 	published?: string;
+	thumbnail: string;
 }
 
 const SEASONAL_RECAP_PATTERN =
 	/\b(end[- ]of[- ]year|wrapped|party\s*20\d\d)\b/i;
+
+// Custom branded 16:9 covers replacing low-res or auto-captured YouTube frames.
+const CUSTOM_VIDEO_COVERS: Record<string, string> = {
+	iGWjw4KrJ8w: impactByTheNumbersCover,
+};
 
 // Curated evergreen featured videos leading /videos and homepage showcase
 // until newer non-seasonal uploads are published on YouTube.
@@ -20,7 +28,8 @@ const EVERGREEN_FEATURED_PRIORITY = [
 /**
  * Orders YouTube videos so dated seasonal party videos (like
  * "End-of-Year Party 2025") never occupy the featured hero slot or top
- * homepage cards while remaining available in the full archive.
+ * homepage cards while remaining available in the full archive, and applies
+ * bespoke branded cover artwork where available.
  * Any brand-new non-seasonal upload published in 2026+ automatically leads.
  */
 export function prioritizeEvergreenVideos<T extends EvergreenVideoLike>(
@@ -30,7 +39,12 @@ export function prioritizeEvergreenVideos<T extends EvergreenVideoLike>(
 	const archiveEvergreen: T[] = [];
 	const seasonal: T[] = [];
 
-	for (const video of videos) {
+	for (const rawVideo of videos) {
+		const customCover = CUSTOM_VIDEO_COVERS[rawVideo.id];
+		const video = customCover
+			? { ...rawVideo, thumbnail: customCover }
+			: rawVideo;
+
 		if (SEASONAL_RECAP_PATTERN.test(video.title)) {
 			seasonal.push(video);
 			continue;
