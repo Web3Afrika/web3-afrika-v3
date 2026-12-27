@@ -6,6 +6,7 @@ import Seo from "../components/Seo";
 import { SkeletonImage } from "../components/SkeletonImage";
 import youtubeFeed from "../data/youtube-feed.json";
 import { breadcrumbSchema, webPageSchema } from "../lib/schema";
+import { prioritizeEvergreenVideos } from "../lib/videos";
 
 export interface YouTubeVideo {
 	id: string;
@@ -25,7 +26,9 @@ const VIDEOS_DESCRIPTION =
 const INITIAL_VIDEOS = 6;
 const LOAD_MORE_VIDEOS = 6;
 
-const snapshotVideos = youtubeFeed.items as YouTubeVideo[];
+const snapshotVideos = prioritizeEvergreenVideos(
+	youtubeFeed.items as YouTubeVideo[],
+);
 
 export default function Videos() {
 	const [videos, setVideos] = useState<YouTubeVideo[]>(snapshotVideos);
@@ -46,8 +49,9 @@ export default function Videos() {
 				if (!res.ok) return;
 				const fresh: YouTubeVideo[] = await res.json();
 				if (!cancelled && Array.isArray(fresh) && fresh.length > 0) {
-					setVideos(fresh);
-					setActiveVideo(prev => prev ?? fresh[0]);
+					const ordered = prioritizeEvergreenVideos(fresh);
+					setVideos(ordered);
+					setActiveVideo(prev => prev ?? ordered[0]);
 				}
 			} catch {
 				// Keep prerendered build snapshot.

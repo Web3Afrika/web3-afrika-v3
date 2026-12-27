@@ -13,9 +13,11 @@ const UpcomingEventBanner = ({
 }: {
 	variant?: "compact" | "card";
 }) => {
-	// Keep initial render deterministic across SSR & hydration; retire cleanly on
-	// the client if the event has passed or the visitor dismissed it.
-	const [isActive, setIsActive] = useState(true);
+	// Automatically hide once the event end time passes (including during SSR so
+	// past seasonal banners never flash or appear in prerendered HTML).
+	const [isActive, setIsActive] = useState(
+		() => Number.isNaN(EVENT_END_MS) || Date.now() <= EVENT_END_MS,
+	);
 
 	useEffect(() => {
 		if (!Number.isNaN(EVENT_END_MS) && Date.now() > EVENT_END_MS) {

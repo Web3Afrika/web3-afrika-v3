@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import youtubeFeed from "../data/youtube-feed.json";
+import { prioritizeEvergreenVideos } from "../lib/videos";
 import { FadeIn } from "./FadeIn";
 import { ChevronRight } from "./icons";
 import { SkeletonImage } from "./SkeletonImage";
@@ -8,10 +9,13 @@ interface VideoItem {
 	id: string;
 	title: string;
 	link: string;
+	published?: string;
 	thumbnail: string;
 }
 
-const latestVideos = (youtubeFeed.items as VideoItem[]).slice(0, 3);
+const latestVideos = prioritizeEvergreenVideos(
+	youtubeFeed.items as VideoItem[],
+).slice(0, 3);
 
 /**
  * Homepage YouTube video strip highlighting recent workshops & recaps

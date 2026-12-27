@@ -273,7 +273,7 @@ export const upcomingEvents = [
 	{
 		id: 1,
 		name: "Web3 Afrika End-of-Year Hangout: Open Mic",
-		platform: "Upcoming X Space · 2026",
+		platform: "X Space · 2026",
 		link: "https://x.com/i/spaces/1MELggolmervLy",
 	},
 	{
