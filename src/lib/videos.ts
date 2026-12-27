@@ -5,12 +5,12 @@ export interface EvergreenVideoLike {
 }
 
 const SEASONAL_RECAP_PATTERN =
-	/\b(end[- ]of[- ]year|year in (review|numbers)|wrapped|party\s*20\d\d)\b/i;
+	/\b(end[- ]of[- ]year|wrapped|party\s*20\d\d)\b/i;
 
-// Curated evergreen technical workshops with clean undated thumbnails to lead
-// the featured hero card and homepage showcase until newer non-seasonal
-// workshops are published on YouTube.
+// Curated evergreen featured videos leading /videos and homepage showcase
+// until newer non-seasonal uploads are published on YouTube.
 const EVERGREEN_FEATURED_PRIORITY = [
+	"iGWjw4KrJ8w", // Year in numbers: partnerships, workshops, scholarships
 	"RYGSzNircWg", // Verifying AI Agents on the Blockchain w/ Attest Protocol
 	"i6PrSJShmCw", // Introduction to SUI & MOVE
 	"CijO5pMsLms", // Accepting stablecoins payment in your app w/ Blockradar
@@ -18,10 +18,10 @@ const EVERGREEN_FEATURED_PRIORITY = [
 ];
 
 /**
- * Orders YouTube videos so seasonal/year-bound wrap-up videos (like
+ * Orders YouTube videos so dated seasonal party videos (like
  * "End-of-Year Party 2025") never occupy the featured hero slot or top
  * homepage cards while remaining available in the full archive.
- * Any brand-new non-seasonal upload published after 2025 automatically leads.
+ * Any brand-new non-seasonal upload published in 2026+ automatically leads.
  */
 export function prioritizeEvergreenVideos<T extends EvergreenVideoLike>(
 	videos: T[],

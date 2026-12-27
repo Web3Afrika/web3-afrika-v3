@@ -168,11 +168,10 @@ export default function Videos() {
 									<h2 className="text-xl font-semibold leading-snug text-[#1F1F1F] dark:text-white">
 										{activeVideo.title}
 									</h2>
-									{activeVideo.description && (
-										<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
-											{activeVideo.description}
-										</p>
-									)}
+									<p className="text-sm leading-relaxed text-[#525252] dark:text-[#BDBDBD]">
+										{activeVideo.description ||
+											"Highlights of Web3 Afrika's ecosystem partnerships, developer workshops, and community scholarships."}
+									</p>
 								</div>
 								<div className="mt-6 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
 									{!isPlaying && (
