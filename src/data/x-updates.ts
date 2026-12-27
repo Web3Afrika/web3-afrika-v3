@@ -13,10 +13,10 @@ export interface XCommunityUpdate {
 export const xCommunityUpdates: XCommunityUpdate[] = [
 	{
 		id: "eoy-hangout-2026",
-		tag: "Upcoming X Space",
+		tag: "X Space Recording",
 		date: "2026",
 		title: "Web3 Afrika End-of-Year Hangout: Open Mic",
-		body: "Join us live on X Spaces for our 2026 community wrap-up with open mic stories, Secret Santa, and builder giveaways.",
+		body: "Community wrap-up on X Spaces featuring open mic stories, Secret Santa, and builder giveaways.",
 		url: "https://x.com/i/spaces/1MELggolmervLy",
 	},
 	{
